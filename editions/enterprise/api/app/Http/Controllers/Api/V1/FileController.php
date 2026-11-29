@@ -9,7 +9,6 @@ use App\Models\FileAsset;
 use App\Models\FileComment;
 use App\Models\FileDeletionRequest;
 use App\Models\LookupType;
-use App\Models\SupportCase;
 use App\Services\AuditLogger;
 use App\Services\FileAccess;
 use App\Services\FileService;
@@ -21,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Lasabro\ServiceDesk\Models\SupportCase;
 
 class FileController extends Controller
 {

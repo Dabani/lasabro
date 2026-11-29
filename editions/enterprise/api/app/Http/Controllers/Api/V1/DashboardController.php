@@ -4,24 +4,24 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\ArchiveRecord;
-use App\Models\Asset;
 use App\Models\AuditFinding;
 use App\Models\AuditLog;
 use App\Models\BackupVerification;
 use App\Models\ComplianceObligation;
 use App\Models\DashboardWidget;
 use App\Models\Department;
-use App\Models\EquipmentMovement;
 use App\Models\FileAsset;
 use App\Models\FileDeletionRequest;
 use App\Models\LookupValue;
 use App\Models\Membership;
 use App\Models\Role;
-use App\Models\SupportCase;
 use App\Services\FileAccess;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
+use Lasabro\ServiceDesk\Models\Asset;
+use Lasabro\ServiceDesk\Models\EquipmentMovement;
+use Lasabro\ServiceDesk\Models\SupportCase;
 
 class DashboardController extends Controller
 {

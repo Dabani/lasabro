@@ -1,0 +1,44 @@
+{
+    "name": "lasabro/service-desk",
+    "description": "Support cases with SLA, comments and the support chat with its bot; IT assets, equipment movements with approval, the access register, and security incidents with SLA timers.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\ServiceDesk\\": "src/",
+            "Lasabro\\ServiceDesk\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.ServiceDesk",
+            "title": "Service desk and IT operations",
+            "tier": "domain",
+            "provider": "Lasabro\\ServiceDesk\\ServiceDeskServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu",
+                "widgets"
+            ]
+        }
+    }
+}

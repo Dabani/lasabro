@@ -1,0 +1,106 @@
+{
+  "plugin": "Lasabro.ServiceDesk",
+  "moved": {
+    "App\\Events\\ChatMessageSent": "Lasabro\\ServiceDesk\\Events\\ChatMessageSent",
+    "App\\Http\\Controllers\\Api\\V1\\AccessGrantController": "Lasabro\\ServiceDesk\\Http\\Controllers\\AccessGrantController",
+    "App\\Http\\Controllers\\Api\\V1\\AssetController": "Lasabro\\ServiceDesk\\Http\\Controllers\\AssetController",
+    "App\\Http\\Controllers\\Api\\V1\\CaseController": "Lasabro\\ServiceDesk\\Http\\Controllers\\CaseController",
+    "App\\Http\\Controllers\\Api\\V1\\ChatController": "Lasabro\\ServiceDesk\\Http\\Controllers\\ChatController",
+    "App\\Http\\Controllers\\Api\\V1\\IncidentController": "Lasabro\\ServiceDesk\\Http\\Controllers\\IncidentController",
+    "App\\Http\\Controllers\\Api\\V1\\MovementController": "Lasabro\\ServiceDesk\\Http\\Controllers\\MovementController",
+    "App\\Http\\Resources\\Api\\V1\\AccessGrantResource": "Lasabro\\ServiceDesk\\Http\\Resources\\AccessGrantResource",
+    "App\\Http\\Resources\\Api\\V1\\AssetResource": "Lasabro\\ServiceDesk\\Http\\Resources\\AssetResource",
+    "App\\Http\\Resources\\Api\\V1\\CaseResource": "Lasabro\\ServiceDesk\\Http\\Resources\\CaseResource",
+    "App\\Http\\Resources\\Api\\V1\\IncidentResource": "Lasabro\\ServiceDesk\\Http\\Resources\\IncidentResource",
+    "App\\Imports\\AssetsImport": "Lasabro\\ServiceDesk\\Imports\\AssetsImport",
+    "App\\Models\\AccessGrant": "Lasabro\\ServiceDesk\\Models\\AccessGrant",
+    "App\\Models\\Asset": "Lasabro\\ServiceDesk\\Models\\Asset",
+    "App\\Models\\AssetEvent": "Lasabro\\ServiceDesk\\Models\\AssetEvent",
+    "App\\Models\\BotIntent": "Lasabro\\ServiceDesk\\Models\\BotIntent",
+    "App\\Models\\BotIntentKeyword": "Lasabro\\ServiceDesk\\Models\\BotIntentKeyword",
+    "App\\Models\\BotIntentResponse": "Lasabro\\ServiceDesk\\Models\\BotIntentResponse",
+    "App\\Models\\CaseComment": "Lasabro\\ServiceDesk\\Models\\CaseComment",
+    "App\\Models\\CaseEvent": "Lasabro\\ServiceDesk\\Models\\CaseEvent",
+    "App\\Models\\ChatConversation": "Lasabro\\ServiceDesk\\Models\\ChatConversation",
+    "App\\Models\\ChatMessage": "Lasabro\\ServiceDesk\\Models\\ChatMessage",
+    "App\\Models\\EquipmentMovement": "Lasabro\\ServiceDesk\\Models\\EquipmentMovement",
+    "App\\Models\\IncidentDetail": "Lasabro\\ServiceDesk\\Models\\IncidentDetail",
+    "App\\Models\\SupportCase": "Lasabro\\ServiceDesk\\Models\\SupportCase",
+    "App\\Services\\AssetLog": "Lasabro\\ServiceDesk\\Services\\AssetLog",
+    "App\\Services\\BusinessDays": "Lasabro\\ServiceDesk\\Services\\BusinessDays",
+    "App\\Services\\CaseReference": "Lasabro\\ServiceDesk\\Services\\CaseReference",
+    "App\\Services\\ChatBot": "Lasabro\\ServiceDesk\\Services\\ChatBot",
+    "App\\Services\\IncidentService": "Lasabro\\ServiceDesk\\Services\\IncidentService",
+    "Database\\Seeders\\ITOperationsSeeder": "Lasabro\\ServiceDesk\\Database\\Seeders\\ITOperationsSeeder",
+    "Database\\Seeders\\ServiceDeskRolesSeeder": "Lasabro\\ServiceDesk\\Database\\Seeders\\ServiceDeskRolesSeeder",
+    "Database\\Seeders\\ServiceDeskSeeder": "Lasabro\\ServiceDesk\\Database\\Seeders\\ServiceDeskSeeder"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "DashboardWidget",
+      "Department",
+      "Language",
+      "Location",
+      "LookupType",
+      "LookupValue",
+      "Membership",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "Lookup",
+      "Realtime"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "Notifier",
+      "OrganizationContext",
+      "References"
+    ],
+    "App\\Exports": [
+      "ListExport"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Services\\Notifier.php": [
+      "Lasabro\\ServiceDesk\\Models\\SupportCase"
+    ],
+    "app\\Services\\ReportService.php": [
+      "Lasabro\\ServiceDesk\\Models\\Asset",
+      "Lasabro\\ServiceDesk\\Models\\CaseComment",
+      "Lasabro\\ServiceDesk\\Models\\EquipmentMovement",
+      "Lasabro\\ServiceDesk\\Models\\SupportCase"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\DashboardController.php": [
+      "Lasabro\\ServiceDesk\\Models\\Asset",
+      "Lasabro\\ServiceDesk\\Models\\EquipmentMovement",
+      "Lasabro\\ServiceDesk\\Models\\SupportCase"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\FileController.php": [
+      "Lasabro\\ServiceDesk\\Models\\SupportCase"
+    ],
+    "app\\Console\\Commands\\CheckDeadlines.php": [
+      "Lasabro\\ServiceDesk\\Models\\EquipmentMovement",
+      "Lasabro\\ServiceDesk\\Models\\IncidentDetail"
+    ],
+    "routes\\channels.php": [
+      "Lasabro\\ServiceDesk\\Models\\ChatConversation"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\ServiceDesk\\Database\\Seeders\\ITOperationsSeeder",
+      "Lasabro\\ServiceDesk\\Database\\Seeders\\ServiceDeskRolesSeeder",
+      "Lasabro\\ServiceDesk\\Database\\Seeders\\ServiceDeskSeeder"
+    ],
+    "database\\seeders\\FilesSeeder.php": [
+      "Lasabro\\ServiceDesk\\Models\\BotIntent"
+    ]
+  }
+}

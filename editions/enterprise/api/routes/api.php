@@ -95,26 +95,6 @@ Route::prefix('v1')->group(function () {
         Route::post('notifications/read-all', [V1\NotificationController::class, 'readAll']);
         Route::post('notifications/{id}/read', [V1\NotificationController::class, 'read']);
 
-        Route::get('cases', [V1\CaseController::class, 'index'])->middleware('perm:case.view_own,case.view_all');
-        Route::get('cases/assignees', [V1\CaseController::class, 'assignees'])->middleware('perm:case.assign');
-        Route::post('cases', [V1\CaseController::class, 'store'])->middleware('perm:case.create');
-        Route::get('cases/{id}', [V1\CaseController::class, 'show'])->middleware('perm:case.view_own,case.view_all');
-        Route::patch('cases/{id}', [V1\CaseController::class, 'update'])->middleware('perm:case.update_status,case.assign');
-        Route::post('cases/{id}/comments', [V1\CaseController::class, 'comment'])->middleware('perm:case.comment');
-
-        Route::middleware('perm:chat.use')->group(function () {
-            Route::get('chat/conversation', [V1\ChatController::class, 'mine']);
-            Route::post('chat/conversation/messages', [V1\ChatController::class, 'send'])->middleware('throttle:30,1');
-            Route::post('chat/conversation/escalate', [V1\ChatController::class, 'escalate']);
-            Route::post('chat/conversation/close', [V1\ChatController::class, 'close']);
-        });
-        Route::middleware('perm:chat.moderate')->prefix('chat/conversations')->group(function () {
-            Route::get('/', [V1\ChatController::class, 'agentIndex']);
-            Route::get('{id}', [V1\ChatController::class, 'agentShow']);
-            Route::post('{id}/messages', [V1\ChatController::class, 'agentSend'])->middleware('throttle:60,1');
-            Route::post('{id}/close', [V1\ChatController::class, 'agentClose']);
-        });
-
         // ---- files ---------------------------------------------------------------------------------
         Route::get('files', [V1\FileController::class, 'index'])->middleware('perm:file.view');
         Route::post('files', [V1\FileController::class, 'store'])->middleware('perm:file.upload');
@@ -135,36 +115,6 @@ Route::prefix('v1')->group(function () {
         Route::post('file-deletion-requests/{id}/reject', [V1\FileController::class, 'rejectDeletion'])->middleware('perm:file.view');
         Route::get('cases/{id}/attachments', [V1\FileController::class, 'caseAttachments'])->middleware('perm:case.view_own,case.view_all');
         Route::post('cases/{id}/attachments', [V1\FileController::class, 'caseUpload'])->middleware('perm:file.upload');
-
-        // ---- IT infrastructure: assets, equipment movement, access register, incidents -------------
-        Route::get('assets', [V1\AssetController::class, 'index'])->middleware('perm:asset.view');
-        Route::post('assets', [V1\AssetController::class, 'store'])->middleware('perm:asset.manage');
-        Route::post('assets/import', [V1\AssetController::class, 'import'])->middleware('perm:asset.manage');
-        Route::get('assets/{id}', [V1\AssetController::class, 'show'])->middleware('perm:asset.view');
-        Route::patch('assets/{id}', [V1\AssetController::class, 'update'])->middleware('perm:asset.manage');
-        Route::post('assets/{id}/assign', [V1\AssetController::class, 'assign'])->middleware('perm:asset.manage');
-        Route::post('assets/{id}/report-lost', [V1\AssetController::class, 'reportLost'])->middleware('perm:asset.view');
-
-        Route::get('equipment-movements', [V1\MovementController::class, 'index'])->middleware('perm:asset.request_movement,asset.approve_movement,asset.manage');
-        Route::get('equipment-movements/candidates', [V1\MovementController::class, 'candidates'])->middleware('perm:asset.request_movement');
-        Route::post('equipment-movements', [V1\MovementController::class, 'store'])->middleware('perm:asset.request_movement');
-        Route::get('equipment-movements/{id}', [V1\MovementController::class, 'show'])->middleware('perm:asset.request_movement,asset.approve_movement,asset.manage');
-        Route::get('equipment-movements/{id}/pdf', [V1\MovementController::class, 'pdf'])->middleware('perm:asset.request_movement,asset.approve_movement,asset.manage');
-        Route::post('equipment-movements/{id}/approve', [V1\MovementController::class, 'approve'])->middleware('perm:asset.approve_movement');
-        Route::post('equipment-movements/{id}/reject', [V1\MovementController::class, 'reject'])->middleware('perm:asset.approve_movement');
-        Route::post('equipment-movements/{id}/checkout', [V1\MovementController::class, 'checkout'])->middleware('perm:asset.manage');
-        Route::post('equipment-movements/{id}/return', [V1\MovementController::class, 'returnBack'])->middleware('perm:asset.manage');
-        Route::post('equipment-movements/{id}/cancel', [V1\MovementController::class, 'cancel'])->middleware('perm:asset.request_movement,asset.manage');
-
-        Route::get('access-grants', [V1\AccessGrantController::class, 'index'])->middleware('perm:access.view');
-        Route::post('access-grants', [V1\AccessGrantController::class, 'store'])->middleware('perm:access.manage');
-        Route::post('access-grants/{id}/revoke', [V1\AccessGrantController::class, 'revoke'])->middleware('perm:access.manage');
-        Route::post('access-grants/{id}/review', [V1\AccessGrantController::class, 'review'])->middleware('perm:access.manage');
-
-        Route::get('incidents', [V1\IncidentController::class, 'index'])->middleware('perm:case.view_own,case.view_all');
-        Route::post('incidents', [V1\IncidentController::class, 'store'])->middleware('perm:case.create');
-        Route::get('cases/{caseId}/incident', [V1\IncidentController::class, 'show'])->middleware('perm:case.view_own,case.view_all');
-        Route::put('cases/{caseId}/incident', [V1\IncidentController::class, 'update'])->middleware('perm:incident.manage');
 
         // ---- archive & records ---------------------------------------------------------------------
         Route::get('records', [V1\RecordController::class, 'index'])->middleware('perm:archive.view');

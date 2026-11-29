@@ -4,24 +4,24 @@ namespace App\Services;
 
 use App\Models\ArchiveAccessLog;
 use App\Models\ArchiveRecord;
-use App\Models\Asset;
 use App\Models\AuditFinding;
 use App\Models\BackupVerification;
-use App\Models\CaseComment;
 use App\Models\ComplianceAudit;
 use App\Models\ComplianceObligation;
-use App\Models\EquipmentMovement;
 use App\Models\LookupValue;
 use App\Models\Membership;
 use App\Models\NotificationDelivery;
 use App\Models\ObligationCompletion;
-use App\Models\SupportCase;
 use App\Models\TrainingSession;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Lasabro\ServiceDesk\Models\Asset;
+use Lasabro\ServiceDesk\Models\CaseComment;
+use Lasabro\ServiceDesk\Models\EquipmentMovement;
+use Lasabro\ServiceDesk\Models\SupportCase;
 
 /**
  * Cross-module reports.

@@ -6,13 +6,13 @@ use App\Events\AppNotificationCreated;
 use App\Jobs\DeliverNotification;
 use App\Models\AppNotification;
 use App\Models\NotificationDelivery;
-use App\Models\SupportCase;
 use App\Models\User;
 use App\Support\Lookup;
 use App\Support\Phone;
 use App\Support\Realtime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Lasabro\ServiceDesk\Models\SupportCase;
 
 /**
  * One call = in-app (live) notification + optional email + optional SMS, each in the recipient's own language.

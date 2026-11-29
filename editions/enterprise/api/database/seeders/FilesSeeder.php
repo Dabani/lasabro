@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\BotIntent;
 use App\Models\DashboardWidget;
 use App\Models\FileClassificationRule;
 use App\Models\Language;
@@ -13,6 +12,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\ServiceDesk\Models\BotIntent;
 
 /** Reference data. Idempotent. rw/sw text is first-pass and needs native review. */
 class FilesSeeder extends Seeder
