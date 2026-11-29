@@ -93,10 +93,10 @@
   ],
   "host_remove_lines": {
     "routes/api.php": [
-      "require __DIR__ \\. '/time\\.php';"
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/time\\.php['\\\"]\\s*\\)?\\s*;"
     ],
     "bootstrap/providers.php": [
-      "App\\\\Providers\\\\TimeServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?TimeServiceProvider::class,"
     ]
   }
 }
