@@ -96,11 +96,11 @@
   ],
   "host_remove_lines": {
     "routes/api.php": [
-      "require __DIR__ \\. '/portal\\.php';",
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/portal\\.php['\\\"]\\s*\\)?\\s*;",
       "require __DIR__ \\. '/portal\\-admin\\.php';"
     ],
     "bootstrap/providers.php": [
-      "App\\\\Providers\\\\PortalServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?PortalServiceProvider::class,"
     ]
   }
 }
