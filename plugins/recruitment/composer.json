@@ -1,0 +1,45 @@
+{
+    "name": "lasabro/recruitment",
+    "description": "Workforce requisitions with approval, vacancies, applicants, interviews, offers with PDF letters, applicant selection and onboarding.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Recruitment\\": "src/",
+            "Lasabro\\Recruitment\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Recruitment",
+            "title": "Recruitment",
+            "tier": "domain",
+            "provider": "Lasabro\\Recruitment\\RecruitmentServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Approvals": "^1.0",
+                "Lasabro.Hr": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu"
+            ]
+        }
+    }
+}

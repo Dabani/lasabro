@@ -1,0 +1,75 @@
+{
+  "plugin": "Lasabro.Recruitment",
+  "moved": {
+    "App\\Console\\Commands\\HrRetentionReview": "Lasabro\\Recruitment\\Console\\HrRetentionReview",
+    "App\\Http\\Controllers\\Api\\V1\\ApplicantController": "Lasabro\\Recruitment\\Http\\Controllers\\ApplicantController",
+    "App\\Http\\Controllers\\Api\\V1\\InterviewController": "Lasabro\\Recruitment\\Http\\Controllers\\InterviewController",
+    "App\\Http\\Controllers\\Api\\V1\\OfferController": "Lasabro\\Recruitment\\Http\\Controllers\\OfferController",
+    "App\\Http\\Controllers\\Api\\V1\\OnboardingController": "Lasabro\\Recruitment\\Http\\Controllers\\OnboardingController",
+    "App\\Http\\Controllers\\Api\\V1\\RecruitmentController": "Lasabro\\Recruitment\\Http\\Controllers\\RecruitmentController",
+    "App\\Models\\Applicant": "Lasabro\\Recruitment\\Models\\Applicant",
+    "App\\Models\\ApplicantStageHistory": "Lasabro\\Recruitment\\Models\\ApplicantStageHistory",
+    "App\\Models\\Interview": "Lasabro\\Recruitment\\Models\\Interview",
+    "App\\Models\\Offer": "Lasabro\\Recruitment\\Models\\Offer",
+    "App\\Models\\OnboardingItem": "Lasabro\\Recruitment\\Models\\OnboardingItem",
+    "App\\Models\\OnboardingTemplateItem": "Lasabro\\Recruitment\\Models\\OnboardingTemplateItem",
+    "App\\Models\\ReferenceCheck": "Lasabro\\Recruitment\\Models\\ReferenceCheck",
+    "App\\Models\\Requisition": "Lasabro\\Recruitment\\Models\\Requisition",
+    "App\\Models\\Scorecard": "Lasabro\\Recruitment\\Models\\Scorecard",
+    "App\\Models\\Vacancy": "Lasabro\\Recruitment\\Models\\Vacancy",
+    "App\\Services\\Hr\\OfferPdf": "Lasabro\\Recruitment\\Services\\OfferPdf",
+    "App\\Services\\Hr\\RecruitmentService": "Lasabro\\Recruitment\\Services\\RecruitmentService",
+    "App\\Services\\Hr\\RequisitionApprovalHandler": "Lasabro\\Recruitment\\Services\\RequisitionApprovalHandler",
+    "App\\Services\\Hr\\SelectionApprovalHandler": "Lasabro\\Recruitment\\Services\\SelectionApprovalHandler",
+    "Database\\Seeders\\HrRecruitmentSeeder": "Lasabro\\Recruitment\\Database\\Seeders\\HrRecruitmentSeeder"
+  },
+  "host_dependencies": {
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Rules": [
+      "RichTextMin"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ],
+    "App\\Support": [
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Html",
+      "Lookup",
+      "LookupRule"
+    ],
+    "App\\Models": [
+      "AppNotification",
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "AuditLog",
+      "Department",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "Membership",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Providers\\HrServiceProvider.php": [
+      "Lasabro\\Recruitment\\Console\\HrRetentionReview",
+      "Lasabro\\Recruitment\\Services\\RequisitionApprovalHandler",
+      "Lasabro\\Recruitment\\Services\\SelectionApprovalHandler"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Recruitment\\Database\\Seeders\\HrRecruitmentSeeder"
+    ]
+  }
+}

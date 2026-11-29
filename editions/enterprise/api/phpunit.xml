@@ -19,6 +19,7 @@
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>../../../plugins/recruitment/tests/Feature</directory>
             <directory>../../../plugins/hr/tests/Feature</directory>
             <directory>../../../plugins/meetings/tests/Feature</directory>
             <directory>../../../plugins/portal/tests/Feature</directory>
