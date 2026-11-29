@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Archive\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\ArchiveRecord;
-use App\Models\DisposalBatch;
 use App\Models\FileAsset;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
-use App\Services\RecordRules;
 use App\Services\References;
 use App\Support\Lookup;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Models\DisposalBatch;
+use Lasabro\Archive\Services\RecordRules;
 
 /** Retention-based disposal: propose -> second person approves -> execute (certificate). */
 class DisposalController extends Controller

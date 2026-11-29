@@ -4,9 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\LookupValue;
 use App\Models\Organization;
-use App\Models\RetentionRule;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Archive\Models\RetentionRule;
 use Lasabro\Compliance\Models\LegalReference;
 
 /**

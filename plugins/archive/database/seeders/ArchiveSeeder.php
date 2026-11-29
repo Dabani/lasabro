@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace Lasabro\Archive\Database\Seeders;
 
 use App\Models\DashboardWidget;
 use App\Models\Language;
@@ -9,10 +9,11 @@ use App\Models\LookupValue;
 use App\Models\MenuItem;
 use App\Models\Organization;
 use App\Models\Permission;
-use App\Models\RetentionRule;
 use App\Models\Role;
 use App\Support\Lookup;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
+use Lasabro\Archive\Models\RetentionRule;
 
 /** Reference data. Idempotent. rw/sw labels are first-pass and need native review. */
 class ArchiveSeeder extends Seeder

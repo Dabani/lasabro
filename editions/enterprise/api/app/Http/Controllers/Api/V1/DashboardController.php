@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\ArchiveRecord;
 use App\Models\AuditLog;
 use App\Models\DashboardWidget;
 use App\Models\Department;
@@ -16,6 +15,7 @@ use App\Services\FileAccess;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Compliance\Models\AuditFinding;
 use Lasabro\Compliance\Models\BackupVerification;
 use Lasabro\Compliance\Models\ComplianceObligation;

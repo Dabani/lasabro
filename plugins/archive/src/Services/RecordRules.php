@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Archive\Services;
 
-use App\Models\ArchiveRecord;
 use App\Models\LookupValue;
-use App\Models\RecordEvent;
-use App\Models\RetentionRule;
+use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Models\RecordEvent;
+use Lasabro\Archive\Models\RetentionRule;
 
 /** Everything date- and code-related about a record lives here so the rules stay consistent. */
 class RecordRules

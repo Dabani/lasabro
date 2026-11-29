@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Imports;
+namespace Lasabro\Archive\Imports;
 
-use App\Models\ArchiveRecord;
 use App\Models\Department;
 use App\Models\Location;
 use App\Models\LookupValue;
 use App\Services\OrganizationContext;
-use App\Services\RecordRules;
 use App\Services\References;
 use App\Support\Lookup;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Services\RecordRules;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 

@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\ArchiveAccessLog;
-use App\Models\ArchiveRecord;
 use App\Models\LookupValue;
 use App\Models\Membership;
 use App\Models\NotificationDelivery;
@@ -12,6 +10,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Lasabro\Archive\Models\ArchiveAccessLog;
+use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Compliance\Models\AuditFinding;
 use Lasabro\Compliance\Models\BackupVerification;
 use Lasabro\Compliance\Models\ComplianceAudit;

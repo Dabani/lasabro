@@ -1,11 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Archive\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\ArchiveRecord;
-use App\Models\InventoryCount;
-use App\Models\InventoryCountItem;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
@@ -13,6 +10,9 @@ use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Models\InventoryCount;
+use Lasabro\Archive\Models\InventoryCountItem;
 use Lasabro\Compliance\Services\ObligationService;
 
 /** Periodic inventory of physical records. Missing items are discrepancies reported to the compliance role. */

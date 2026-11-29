@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Archive\Http\Controllers;
 
 use App\Exports\ListExport;
 use App\Http\Controllers\Controller;
-use App\Models\ArchiveAccessLog;
-use App\Models\ArchiveRecord;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
-use App\Services\RecordRules;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
+use Lasabro\Archive\Models\ArchiveAccessLog;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Services\RecordRules;
 use Maatwebsite\Excel\Facades\Excel;
 
 /** Physical archive access register: request -> authorised by someone else -> returned. */

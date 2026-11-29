@@ -1,0 +1,80 @@
+{
+  "plugin": "Lasabro.Archive",
+  "moved": {
+    "App\\Http\\Controllers\\Api\\V1\\ArchiveAccessController": "Lasabro\\Archive\\Http\\Controllers\\ArchiveAccessController",
+    "App\\Http\\Controllers\\Api\\V1\\DisposalController": "Lasabro\\Archive\\Http\\Controllers\\DisposalController",
+    "App\\Http\\Controllers\\Api\\V1\\InventoryController": "Lasabro\\Archive\\Http\\Controllers\\InventoryController",
+    "App\\Http\\Controllers\\Api\\V1\\LegalReferenceController": "Lasabro\\Archive\\Http\\Controllers\\LegalReferenceController",
+    "App\\Http\\Controllers\\Api\\V1\\RecordController": "Lasabro\\Archive\\Http\\Controllers\\RecordController",
+    "App\\Http\\Controllers\\Api\\V1\\RetentionController": "Lasabro\\Archive\\Http\\Controllers\\RetentionController",
+    "App\\Http\\Resources\\Api\\V1\\RecordResource": "Lasabro\\Archive\\Http\\Resources\\RecordResource",
+    "App\\Imports\\RecordsImport": "Lasabro\\Archive\\Imports\\RecordsImport",
+    "App\\Models\\ArchiveAccessLog": "Lasabro\\Archive\\Models\\ArchiveAccessLog",
+    "App\\Models\\ArchiveRecord": "Lasabro\\Archive\\Models\\ArchiveRecord",
+    "App\\Models\\DisposalBatch": "Lasabro\\Archive\\Models\\DisposalBatch",
+    "App\\Models\\InventoryCount": "Lasabro\\Archive\\Models\\InventoryCount",
+    "App\\Models\\InventoryCountItem": "Lasabro\\Archive\\Models\\InventoryCountItem",
+    "App\\Models\\RecordEvent": "Lasabro\\Archive\\Models\\RecordEvent",
+    "App\\Models\\RetentionRule": "Lasabro\\Archive\\Models\\RetentionRule",
+    "App\\Services\\RecordRules": "Lasabro\\Archive\\Services\\RecordRules",
+    "Database\\Seeders\\ArchiveSeeder": "Lasabro\\Archive\\Database\\Seeders\\ArchiveSeeder"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "DashboardWidget",
+      "Department",
+      "FileAsset",
+      "FileClassificationRule",
+      "Language",
+      "Location",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "Lookup"
+    ],
+    "App\\Exports": [
+      "ListExport"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "FileAccess",
+      "FileService",
+      "Notifier",
+      "OrganizationContext",
+      "References",
+      "SettingsService"
+    ],
+    "App\\Http\\Resources\\Api\\V1": [
+      "FileResource"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Services\\ReportService.php": [
+      "Lasabro\\Archive\\Models\\ArchiveAccessLog",
+      "Lasabro\\Archive\\Models\\ArchiveRecord"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\DashboardController.php": [
+      "Lasabro\\Archive\\Models\\ArchiveRecord"
+    ],
+    "app\\Console\\Commands\\CheckDeadlines.php": [
+      "Lasabro\\Archive\\Models\\ArchiveRecord"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Archive\\Database\\Seeders\\ArchiveSeeder"
+    ],
+    "database\\seeders\\RwandaStarterSeeder.php": [
+      "Lasabro\\Archive\\Models\\RetentionRule"
+    ]
+  }
+}

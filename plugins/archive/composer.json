@@ -1,0 +1,46 @@
+{
+    "name": "lasabro/archive",
+    "description": "Records and retention schedules, legal references, access requests, inventory checks and disposal with approval.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Archive\\": "src/",
+            "Lasabro\\Archive\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Archive",
+            "title": "Archive and records",
+            "tier": "domain",
+            "provider": "Lasabro\\Archive\\ArchiveServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Files": "^1.0",
+                "Lasabro.Compliance": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu",
+                "widgets"
+            ]
+        }
+    }
+}

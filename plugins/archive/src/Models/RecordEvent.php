@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Archive\Models;
 
+use App\Models\LookupValue;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
 

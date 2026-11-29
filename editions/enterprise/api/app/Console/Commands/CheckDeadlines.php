@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
-use App\Models\ArchiveRecord;
 use App\Models\User;
 use App\Services\Notifier;
 use Illuminate\Console\Command;
+use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Compliance\Models\ComplianceObligation;
 use Lasabro\ServiceDesk\Models\EquipmentMovement;
 use Lasabro\ServiceDesk\Models\IncidentDetail;

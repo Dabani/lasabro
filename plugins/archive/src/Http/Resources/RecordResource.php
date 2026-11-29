@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Resources\Api\V1;
+namespace Lasabro\Archive\Http\Resources;
 
-use App\Services\RecordRules;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Lasabro\Archive\Services\RecordRules;
 
 class RecordResource extends JsonResource
 {

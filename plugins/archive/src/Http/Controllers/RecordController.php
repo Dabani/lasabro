@@ -1,13 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Archive\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\FileResource;
-use App\Http\Resources\Api\V1\RecordResource;
-use App\Imports\RecordsImport;
-use App\Models\ArchiveAccessLog;
-use App\Models\ArchiveRecord;
 use App\Models\Department;
 use App\Models\FileAsset;
 use App\Models\FileClassificationRule;
@@ -18,7 +14,6 @@ use App\Services\AuditLogger;
 use App\Services\FileAccess;
 use App\Services\FileService;
 use App\Services\OrganizationContext;
-use App\Services\RecordRules;
 use App\Services\References;
 use App\Support\AppliesListQuery;
 use App\Support\Lookup;
@@ -26,6 +21,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Archive\Http\Resources\RecordResource;
+use Lasabro\Archive\Imports\RecordsImport;
+use Lasabro\Archive\Models\ArchiveAccessLog;
+use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Archive\Services\RecordRules;
 use Maatwebsite\Excel\Facades\Excel;
 
 class RecordController extends Controller
