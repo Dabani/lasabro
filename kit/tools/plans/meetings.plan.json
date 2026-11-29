@@ -212,7 +212,7 @@
   ],
   "host_remove_lines": {
     "routes/api.php": [
-      "require __DIR__ \\. '/meetings\\.php';",
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/meetings\\.php['\\\"]\\s*\\)?\\s*;",
       "require __DIR__ \\. '/meetings\\-public\\.php';",
       "require __DIR__ \\. '/meetings\\-attendance\\.php';",
       "require __DIR__ \\. '/meetings\\-minutes\\.php';",
@@ -221,12 +221,12 @@
       "require __DIR__ \\. '/meetings\\-collab\\-public\\.php';",
       "require __DIR__ \\. '/meetings\\-online\\.php';",
       "require __DIR__ \\. '/meetings\\-online\\-public\\.php';",
-      "require __DIR__ \\. '/events\\.php';",
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/events\\.php['\\\"]\\s*\\)?\\s*;",
       "require __DIR__ \\. '/events\\-public\\.php';",
       "require __DIR__ \\. '/events\\-expenses\\.php';"
     ],
     "bootstrap/providers.php": [
-      "App\\\\Providers\\\\MeetingsServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?MeetingsServiceProvider::class,"
     ]
   }
 }
