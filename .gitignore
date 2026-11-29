@@ -22,3 +22,6 @@ bootstrap/cache/*.php
 *.bak
 .phpunit.cache/
 .phpunit.result.cache
+
+# https certificate
+.certs/

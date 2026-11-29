@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { sliceLanguage, type LangCode } from './src/i18n/slice';
 
 /** Serves `bundleNN.ts?lang=xx` / `patchNN.ts?lang=xx` as a flat dictionary of that one language (see src/i18n/index.ts). */
@@ -23,17 +23,24 @@ function i18nLanguageSlices(): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const api = env.VITE_API_URL || 'http://cops-web.test';
-
+  const api = env.VITE_API_URL || 'https://api.enterprise.lasabro.test';
+  const certFile = env.VITE_DEV_HTTPS_CERT;
+  const keyFile = env.VITE_DEV_HTTPS_KEY;
+  const https = certFile && keyFile && existsSync(certFile) && existsSync(keyFile)
+    ? { cert: readFileSync(certFile), key: readFileSync(keyFile) }
+    : undefined;
   return {
     resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
     server: {
       port: 5173,
+      host: true,
+      https,
+      allowedHosts: ['enterprise.lasabro.test'],   // Vite 7 blocks unknown hostnames otherwise
       // Same-origin in dev so Sanctum's cookie (SPA) authentication works without CORS.
       proxy: {
-        '/api': { target: api, changeOrigin: true, cookieDomainRewrite: 'localhost' },
-        '/sanctum': { target: api, changeOrigin: true, cookieDomainRewrite: 'localhost' },
-        '/broadcasting': { target: api, changeOrigin: true, cookieDomainRewrite: 'localhost' },
+        '/api':          { target: api, changeOrigin: true, cookieDomainRewrite: '' },
+        '/sanctum':      { target: api, changeOrigin: true, cookieDomainRewrite: '' },
+        '/broadcasting': { target: api, changeOrigin: true, cookieDomainRewrite: '' },
       },
     },
     build: {
