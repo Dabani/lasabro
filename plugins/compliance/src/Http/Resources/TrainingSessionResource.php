@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources\Api\V1;
+namespace Lasabro\Compliance\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

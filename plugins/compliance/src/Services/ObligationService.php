@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Compliance\Services;
 
-use App\Models\ComplianceObligation;
-use App\Models\ObligationCompletion;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Compliance\Models\ObligationCompletion;
 
 /** The compliance calendar engine: recurrence maths, completion, and automatic completion when the work is recorded elsewhere. */
 class ObligationService

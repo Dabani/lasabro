@@ -1,18 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Compliance\Http\Controllers;
 
 use App\Exports\ListExport;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\TrainingSessionResource;
 use App\Models\LookupType;
 use App\Models\Membership;
-use App\Models\TrainingAttendee;
-use App\Models\TrainingSession;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
-use App\Services\ObligationService;
 use App\Services\OrganizationContext;
 use App\Services\SettingsService;
 use App\Support\AppliesListQuery;
@@ -22,6 +18,10 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Compliance\Http\Resources\TrainingSessionResource;
+use Lasabro\Compliance\Models\TrainingAttendee;
+use Lasabro\Compliance\Models\TrainingSession;
+use Lasabro\Compliance\Services\ObligationService;
 use Maatwebsite\Excel\Facades\Excel;
 
 /** Mandatory training: sessions, attendance (recorded by the trainer, confirmed by the participant), retention, quarterly report. */

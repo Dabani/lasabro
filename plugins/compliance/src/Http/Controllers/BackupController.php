@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Compliance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\BackupResource;
 use App\Http\Resources\Api\V1\FileResource;
-use App\Models\BackupVerification;
 use App\Models\FileAsset;
 use App\Models\LookupType;
 use App\Models\LookupValue;
@@ -13,12 +11,14 @@ use App\Services\AuditLogger;
 use App\Services\FileAccess;
 use App\Services\FileService;
 use App\Services\Notifier;
-use App\Services\ObligationService;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Compliance\Http\Resources\BackupResource;
+use Lasabro\Compliance\Models\BackupVerification;
+use Lasabro\Compliance\Services\ObligationService;
 
 /** Backup Verification Register. */
 class BackupController extends Controller

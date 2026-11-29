@@ -1,8 +1,7 @@
 <?php
 
-namespace Database\Seeders;
+namespace Lasabro\Compliance\Database\Seeders;
 
-use App\Models\ComplianceObligation;
 use App\Models\DashboardWidget;
 use App\Models\Language;
 use App\Models\LookupType;
@@ -12,8 +11,10 @@ use App\Models\Organization;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Lasabro\Compliance\Models\ComplianceObligation;
 
 /** Reference data. Idempotent. rw/sw labels are first-pass and need native review. */
 class ComplianceSeeder extends Seeder

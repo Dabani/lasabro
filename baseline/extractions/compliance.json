@@ -1,0 +1,98 @@
+{
+  "plugin": "Lasabro.Compliance",
+  "moved": {
+    "App\\Http\\Controllers\\Api\\V1\\AuditController": "Lasabro\\Compliance\\Http\\Controllers\\AuditController",
+    "App\\Http\\Controllers\\Api\\V1\\BackupController": "Lasabro\\Compliance\\Http\\Controllers\\BackupController",
+    "App\\Http\\Controllers\\Api\\V1\\ManagementReportController": "Lasabro\\Compliance\\Http\\Controllers\\ManagementReportController",
+    "App\\Http\\Controllers\\Api\\V1\\ObligationController": "Lasabro\\Compliance\\Http\\Controllers\\ObligationController",
+    "App\\Http\\Controllers\\Api\\V1\\TrainingController": "Lasabro\\Compliance\\Http\\Controllers\\TrainingController",
+    "App\\Http\\Resources\\Api\\V1\\BackupResource": "Lasabro\\Compliance\\Http\\Resources\\BackupResource",
+    "App\\Http\\Resources\\Api\\V1\\TrainingSessionResource": "Lasabro\\Compliance\\Http\\Resources\\TrainingSessionResource",
+    "App\\Models\\AuditFinding": "Lasabro\\Compliance\\Models\\AuditFinding",
+    "App\\Models\\BackupVerification": "Lasabro\\Compliance\\Models\\BackupVerification",
+    "App\\Models\\ComplianceAudit": "Lasabro\\Compliance\\Models\\ComplianceAudit",
+    "App\\Models\\ComplianceObligation": "Lasabro\\Compliance\\Models\\ComplianceObligation",
+    "App\\Models\\LegalReference": "Lasabro\\Compliance\\Models\\LegalReference",
+    "App\\Models\\ManagementReport": "Lasabro\\Compliance\\Models\\ManagementReport",
+    "App\\Models\\ObligationCompletion": "Lasabro\\Compliance\\Models\\ObligationCompletion",
+    "App\\Models\\TrainingAttendee": "Lasabro\\Compliance\\Models\\TrainingAttendee",
+    "App\\Models\\TrainingSession": "Lasabro\\Compliance\\Models\\TrainingSession",
+    "App\\Services\\ObligationService": "Lasabro\\Compliance\\Services\\ObligationService",
+    "Database\\Seeders\\ComplianceSeeder": "Lasabro\\Compliance\\Database\\Seeders\\ComplianceSeeder"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "DashboardWidget",
+      "FileAsset",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "Membership",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Lookup"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "FileAccess",
+      "FileService",
+      "Notifier",
+      "OrganizationContext",
+      "References",
+      "SettingsService"
+    ],
+    "App\\Http\\Resources\\Api\\V1": [
+      "FileResource"
+    ],
+    "App\\Exports": [
+      "ListExport"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Models\\RetentionRule.php": [
+      "Lasabro\\Compliance\\Models\\LegalReference"
+    ],
+    "app\\Services\\ReportService.php": [
+      "Lasabro\\Compliance\\Models\\AuditFinding",
+      "Lasabro\\Compliance\\Models\\BackupVerification",
+      "Lasabro\\Compliance\\Models\\ComplianceAudit",
+      "Lasabro\\Compliance\\Models\\ComplianceObligation",
+      "Lasabro\\Compliance\\Models\\ObligationCompletion",
+      "Lasabro\\Compliance\\Models\\TrainingSession"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\DashboardController.php": [
+      "Lasabro\\Compliance\\Models\\AuditFinding",
+      "Lasabro\\Compliance\\Models\\BackupVerification",
+      "Lasabro\\Compliance\\Models\\ComplianceObligation"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\HealthController.php": [
+      "Lasabro\\Compliance\\Models\\BackupVerification"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\InventoryController.php": [
+      "Lasabro\\Compliance\\Services\\ObligationService"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\LegalReferenceController.php": [
+      "Lasabro\\Compliance\\Models\\LegalReference"
+    ],
+    "app\\Console\\Commands\\CheckDeadlines.php": [
+      "Lasabro\\Compliance\\Models\\ComplianceObligation"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Compliance\\Database\\Seeders\\ComplianceSeeder"
+    ],
+    "database\\seeders\\RwandaStarterSeeder.php": [
+      "Lasabro\\Compliance\\Models\\LegalReference"
+    ]
+  }
+}

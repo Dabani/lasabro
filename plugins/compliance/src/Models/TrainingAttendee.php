@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Compliance\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class TrainingAttendee extends Model

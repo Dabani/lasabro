@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Compliance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\ComplianceObligation;
 use App\Models\LookupType;
 use App\Services\AuditLogger;
-use App\Services\ObligationService;
 use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
+use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Compliance\Services\ObligationService;
 
 /** Compliance calendar: recurring duties with due dates, owners and completion evidence. */
 class ObligationController extends Controller

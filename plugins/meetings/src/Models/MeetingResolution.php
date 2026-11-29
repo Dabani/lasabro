@@ -2,7 +2,6 @@
 
 namespace Lasabro\Meetings\Models;
 
-use App\Models\ComplianceObligation;
 use App\Models\Department;
 use App\Models\LookupValue;
 use App\Models\User;
@@ -10,6 +9,7 @@ use App\Support\BelongsToOrganization;
 use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Compliance\Models\ComplianceObligation;
 use Lasabro\Projects\Models\Task;
 
 class MeetingResolution extends Model

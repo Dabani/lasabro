@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\LegalReference;
 use App\Models\LookupType;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Compliance\Models\LegalReference;
 
 /** The laws, regulations and standards the organization relies on. Each is "unreviewed" until someone qualified verifies it. */
 class LegalReferenceController extends Controller

@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Compliance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\ManagementReport;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
+use Lasabro\Compliance\Models\ManagementReport;
 
 /** The trail of what was formally reported to senior management. */
 class ManagementReportController extends Controller

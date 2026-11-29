@@ -8,12 +8,12 @@ use App\Models\InventoryCount;
 use App\Models\InventoryCountItem;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
-use App\Services\ObligationService;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Compliance\Services\ObligationService;
 
 /** Periodic inventory of physical records. Missing items are discrepancies reported to the compliance role. */
 class InventoryController extends Controller

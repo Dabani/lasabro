@@ -2,7 +2,7 @@
 
 Meetings with rooms, agendas, invitations, attendance, minutes, follow-ups, online sessions with chat and polls, and events with registration and expenses.
 
-> **Dependency notice:** Lasabro.Meetings requires **Lasabro.Core** `^1.0`, **Lasabro.Approvals** `^1.0`, **Lasabro.Files** `^1.0`, **Lasabro.Hr** `^1.0`, **Lasabro.Projects** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Approvals, Lasabro.Files, Lasabro.Hr, Lasabro.Projects are installed and active.
+> **Dependency notice:** Lasabro.Meetings requires **Lasabro.Core** `^1.0`, **Lasabro.Approvals** `^1.0`, **Lasabro.Files** `^1.0`, **Lasabro.Hr** `^1.0`, **Lasabro.Projects** `^1.0`, **Lasabro.Compliance** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Approvals, Lasabro.Files, Lasabro.Hr, Lasabro.Projects, Lasabro.Compliance are installed and active.
 
 ## Install
 

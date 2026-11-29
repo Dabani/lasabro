@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\BackupVerification;
 use App\Models\NotificationDelivery;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Lasabro\Compliance\Models\BackupVerification;
 
 /**
  * Health endpoints (developer guide 15.4): readiness without secrets, topology or customer data.

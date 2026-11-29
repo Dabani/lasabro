@@ -1,0 +1,45 @@
+{
+    "name": "lasabro/compliance",
+    "description": "Legal and regulatory obligations calendar, backup register, training, audits with findings and management reports.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Compliance\\": "src/",
+            "Lasabro\\Compliance\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Compliance",
+            "title": "Compliance",
+            "tier": "domain",
+            "provider": "Lasabro\\Compliance\\ComplianceServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Files": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu",
+                "widgets"
+            ]
+        }
+    }
+}
