@@ -1,0 +1,12 @@
+<?php
+
+return [
+    'portal_client_comment' => [
+        'title' => 'Maoni ya mteja: :title',
+        'body' => ':client ameandika maoni kwenye :title.',
+    ],
+    'portal_client_upload' => [
+        'title' => 'Faili ya mteja: :title',
+        'body' => ':client amepakia faili kwenye :title. Imekaguliwa virusi na iko kwenye faili za mradi.',
+    ],
+];

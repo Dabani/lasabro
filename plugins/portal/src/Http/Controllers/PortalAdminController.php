@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Portal\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\ClientIdentity;
 use App\Models\FileAsset;
-use App\Models\PortalFileShare;
-use App\Models\ProjectComment;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
-use App\Services\Portal\ClientInvitationService;
-use App\Services\Portal\PortalMfa;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Portal\Models\PortalFileShare;
+use Lasabro\Portal\Models\ProjectComment;
+use Lasabro\Portal\Services\ClientInvitationService;
+use Lasabro\Portal\Services\PortalMfa;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Services\ProjectAccess;
 

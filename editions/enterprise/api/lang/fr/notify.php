@@ -149,14 +149,6 @@ return [
     // COPS Phase 2a
     // COPS Phase 2b
     // COPS Phase 3
-    'portal_client_comment' => [
-        'title' => 'Commentaire du client : :title',
-        'body' => ':client a écrit un commentaire sur :title.',
-    ],
-    'portal_client_upload' => [
-        'title' => 'Fichier du client : :title',
-        'body' => ':client a déposé un fichier sur :title. Il a été analysé et se trouve dans les fichiers du projet.',
-    ],
     'meeting_invited' => [
         'title' => 'Invitation : :title (:ref)',
         'body' => ':organizer vous invite à « :title » le :when. Lieu : :where.',

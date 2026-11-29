@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace Lasabro\Portal\Database\Seeders;
 
 use App\Models\MenuItem;
 use App\Models\Permission;

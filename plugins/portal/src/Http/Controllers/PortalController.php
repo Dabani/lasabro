@@ -1,25 +1,25 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Portal\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\ClientContact;
 use App\Models\FileAsset;
-use App\Models\PortalFileShare;
-use App\Models\ProjectComment;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\ClientContext;
 use App\Services\FileService;
 use App\Services\Notifier;
-use App\Services\Portal\PortalAccess;
 use App\Services\SettingsService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Services\InvoicePdf;
+use Lasabro\Portal\Models\PortalFileShare;
+use Lasabro\Portal\Models\ProjectComment;
+use Lasabro\Portal\Services\PortalAccess;
 use Lasabro\Projects\Models\Milestone;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;

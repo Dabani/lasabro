@@ -149,14 +149,6 @@ return [
     // COPS Phase 2a
     // COPS Phase 2b
     // COPS Phase 3
-    'portal_client_comment' => [
-        'title' => 'Igitekerezo cy\'umukiriya: :title',
-        'body' => ':client yanditse igitekerezo kuri :title.',
-    ],
-    'portal_client_upload' => [
-        'title' => 'Dosiye y\'umukiriya: :title',
-        'body' => ':client yashyizeho dosiye kuri :title. Yasuzumwe virusi kandi iri mu madosiye y\'umushinga.',
-    ],
     'meeting_invited' => [
         'title' => 'Ubutumire: :title (:ref)',
         'body' => ':organizer arakwatiye ku ":title" ku wa :when. Ahabera: :where.',

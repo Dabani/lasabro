@@ -1,0 +1,71 @@
+{
+  "plugin": "Lasabro.Portal",
+  "moved": {
+    "App\\Console\\Commands\\ClientIdentityCreate": "Lasabro\\Portal\\Console\\ClientIdentityCreate",
+    "App\\Http\\Controllers\\Api\\V1\\PortalAdminController": "Lasabro\\Portal\\Http\\Controllers\\PortalAdminController",
+    "App\\Http\\Controllers\\Api\\V1\\PortalAuthController": "Lasabro\\Portal\\Http\\Controllers\\PortalAuthController",
+    "App\\Http\\Controllers\\Api\\V1\\PortalController": "Lasabro\\Portal\\Http\\Controllers\\PortalController",
+    "App\\Models\\ClientInvitation": "Lasabro\\Portal\\Models\\ClientInvitation",
+    "App\\Models\\ClientRecoveryCode": "Lasabro\\Portal\\Models\\ClientRecoveryCode",
+    "App\\Models\\PortalFileShare": "Lasabro\\Portal\\Models\\PortalFileShare",
+    "App\\Models\\ProjectComment": "Lasabro\\Portal\\Models\\ProjectComment",
+    "App\\Providers\\PortalServiceProvider": "Lasabro\\Portal\\PortalServiceProvider",
+    "App\\Services\\Portal\\ClientInvitationService": "Lasabro\\Portal\\Services\\ClientInvitationService",
+    "App\\Services\\Portal\\PortalAccess": "Lasabro\\Portal\\Services\\PortalAccess",
+    "App\\Services\\Portal\\PortalMfa": "Lasabro\\Portal\\Services\\PortalMfa",
+    "App\\Services\\Portal\\Totp": "Lasabro\\Portal\\Services\\Totp",
+    "Database\\Seeders\\PortalSeeder": "Lasabro\\Portal\\Database\\Seeders\\PortalSeeder"
+  },
+  "host_dependencies": {
+    "App\\Support": [
+      "BelongsToOrganization",
+      "Lookup",
+      "PasswordRules"
+    ],
+    "App\\Models": [
+      "Client",
+      "ClientContact",
+      "ClientIdentity",
+      "Department",
+      "Employee",
+      "FileAsset",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "User",
+      "UserDepartmentAssignment"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "ClientContext",
+      "FileService",
+      "Notifier",
+      "OrganizationContext",
+      "SettingsService"
+    ],
+    "App\\Mail": [
+      "UserInvitationMail"
+    ],
+    "App\\Http\\Middleware": [
+      "EnsurePortalMfa"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Providers\\CopsFoundationServiceProvider.php": [
+      "Lasabro\\Portal\\Console\\ClientIdentityCreate"
+    ],
+    "app\\Http\\Middleware\\EnsurePortalMfa.php": [
+      "Lasabro\\Portal\\Services\\PortalMfa"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Portal\\Database\\Seeders\\PortalSeeder"
+    ],
+    "bootstrap\\providers.php": [
+      "Lasabro\\Portal\\PortalServiceProvider"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace Lasabro\Portal\Console;
 
 use App\Models\Client;
 use App\Models\ClientIdentity;

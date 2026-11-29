@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\V1;
 use App\Http\Middleware\EnsurePortalMfa;
 use Illuminate\Support\Facades\Route;
+use Lasabro\Portal\Http\Controllers as V1;
 
 /*
- | External client portal. Required from routes/api.php inside Route::prefix('v1'), OUTSIDE the staff "org.context" group.
+ | External client portal. Loaded by this plugin's routes/api.php inside the authenticated "org.context" group.
  | Own guard ("client"), own throttling, two-factor gate, client-scoped data. Replaces the Bundle 08 version of this file.
  */
 Route::prefix('portal')->group(function () {

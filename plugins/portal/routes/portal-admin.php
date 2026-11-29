@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\V1;
 use Illuminate\Support\Facades\Route;
+use Lasabro\Portal\Http\Controllers as V1;
 
 /* Staff routes - required inside the authenticated "org.context" group by apply-bundle-12.py. */
 Route::middleware('perm:client.manage')->group(function () {

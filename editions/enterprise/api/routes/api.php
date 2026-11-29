@@ -4,7 +4,6 @@ use App\Http\Controllers\Api\V1;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    require __DIR__ . '/portal.php';          // External client portal (own guard)
     require __DIR__ . '/meetings-public.php'; // External guest RSVP (personal link, rate limited)
     require __DIR__ . '/meetings-online-public.php'; // Online meeting for external guests (personal link, rate limited)
     require __DIR__ . '/meetings-collab-public.php'; // Chat and polls for external guests
@@ -26,7 +25,6 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'org.context'])->group(function () {
         require __DIR__ . '/foundation.php';
         // Projects and tasks   // Approvals, rules, scope, employees, clients
-        require __DIR__ . '/portal-admin.php'; // Staff side of the client portal
         require __DIR__ . '/hr.php';           // Positions, grades, employment history, reviews
         require __DIR__ . '/recruitment.php';  // Requisitions, vacancies, applicants, interviews, offers, onboarding
         require __DIR__ . '/attendance.php';   // Clocking, shifts, schedules, holidays, imports, validation

@@ -1,0 +1,47 @@
+{
+    "name": "lasabro/portal",
+    "description": "Separate sign-in for external clients with two-factor authentication, and the screens through which they follow projects, files and invoices.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Portal\\": "src/",
+            "Lasabro\\Portal\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Portal",
+            "title": "Client portal",
+            "tier": "domain",
+            "provider": "Lasabro\\Portal\\PortalServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Clients": "^1.0",
+                "Lasabro.Files": "^1.0",
+                "Lasabro.Billing": "^1.0",
+                "Lasabro.Projects": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu"
+            ]
+        }
+    }
+}

@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Portal\Models;
 
+use App\Models\ClientIdentity;
+use App\Models\User;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;

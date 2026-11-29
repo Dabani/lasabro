@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Portal;
+namespace Lasabro\Portal\Services;
 
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;

@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Services\Portal\PortalAccess;
-use App\Services\Portal\Totp;
+use Lasabro\Portal\Services\PortalAccess;
+use Lasabro\Portal\Services\Totp;
 use PHPUnit\Framework\TestCase;
 
 class PortalPureLogicTest extends TestCase

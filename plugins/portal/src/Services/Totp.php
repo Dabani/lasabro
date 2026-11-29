@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Portal;
+namespace Lasabro\Portal\Services;
 
 /** RFC 6238 time-based one-time passwords (SHA-1, 30 s, 6 digits) - what Google Authenticator, Microsoft Authenticator, Authy and 2FAS expect. Pure, unit-tested. */
 class Totp

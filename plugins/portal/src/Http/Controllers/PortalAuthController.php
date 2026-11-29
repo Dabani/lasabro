@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Portal\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\ClientIdentity;
 use App\Models\Organization;
 use App\Services\AuditLogger;
-use App\Services\Portal\ClientInvitationService;
-use App\Services\Portal\PortalMfa;
 use App\Support\PasswordRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Portal\Services\ClientInvitationService;
+use Lasabro\Portal\Services\PortalMfa;
 
 /** Portal authentication boundary: password, invitation / reset, and two-factor. Uses the "client" session guard only. */
 class PortalAuthController extends Controller

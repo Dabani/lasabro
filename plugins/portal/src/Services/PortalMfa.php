@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Services\Portal;
+namespace Lasabro\Portal\Services;
 
 use App\Models\ClientIdentity;
-use App\Models\ClientRecoveryCode;
 use App\Services\AuditLogger;
 use App\Services\SettingsService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Portal\Models\ClientRecoveryCode;
 
 /** Two-factor authentication for client users (authenticator app + one-time recovery codes). Required by default (setting portal.mfa_required). */
 class PortalMfa

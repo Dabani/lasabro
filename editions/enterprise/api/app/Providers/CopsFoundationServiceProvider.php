@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Console\Commands\ApprovalsEscalate;
-use App\Console\Commands\ClientIdentityCreate;
 use App\Console\Commands\RulesExpire;
 use App\Events\ApprovalFinalised;
 use App\Services\Approvals\OutcomeDispatcher;
@@ -16,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Lasabro\Portal\Console\ClientIdentityCreate;
 
 /** . Registered in bootstrap/providers.php by scripts/apply-bundle-08.py. */
 class CopsFoundationServiceProvider extends ServiceProvider

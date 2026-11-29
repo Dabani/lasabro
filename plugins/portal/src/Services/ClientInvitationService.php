@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Services\Portal;
+namespace Lasabro\Portal\Services;
 
 use App\Mail\UserInvitationMail;
 use App\Models\ClientIdentity;
-use App\Models\ClientInvitation;
 use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Lasabro\Portal\Models\ClientInvitation;
 
 /**
  * Client onboarding reuses the staff activation design: a single-use token whose SHA-256 hash is stored, the raw token only in the e-mailed link,

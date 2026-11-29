@@ -2,10 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\Portal\PortalMfa;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Lasabro\Portal\Services\PortalMfa;
 
 /** Portal resources are unreachable until this session passed two-factor verification (when the organization requires it). */
 class EnsurePortalMfa
