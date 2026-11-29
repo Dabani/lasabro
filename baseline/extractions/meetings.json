@@ -1,0 +1,181 @@
+{
+  "plugin": "Lasabro.Meetings",
+  "moved": {
+    "App\\Console\\Commands\\MeetingsFollowups": "Lasabro\\Meetings\\Console\\MeetingsFollowups",
+    "App\\Console\\Commands\\MeetingsRemind": "Lasabro\\Meetings\\Console\\MeetingsRemind",
+    "App\\Http\\Controllers\\Api\\V1\\EventController": "Lasabro\\Meetings\\Http\\Controllers\\EventController",
+    "App\\Http\\Controllers\\Api\\V1\\EventExpenseController": "Lasabro\\Meetings\\Http\\Controllers\\EventExpenseController",
+    "App\\Http\\Controllers\\Api\\V1\\EventPublicController": "Lasabro\\Meetings\\Http\\Controllers\\EventPublicController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingAgendaController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingAgendaController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingAttendanceController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingAttendanceController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingCollabController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingCollabController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingCollabPublicController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingCollabPublicController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingFileController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingFileController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingFollowUpController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingFollowUpController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingInvitationController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingInvitationController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingMinutesController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingMinutesController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingOnlineController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingOnlineController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingOnlinePublicController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingOnlinePublicController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingPublicController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingPublicController",
+    "App\\Http\\Controllers\\Api\\V1\\MeetingRoomController": "Lasabro\\Meetings\\Http\\Controllers\\MeetingRoomController",
+    "App\\Http\\Resources\\Api\\V1\\EventRowResource": "Lasabro\\Meetings\\Http\\Resources\\EventRowResource",
+    "App\\Http\\Resources\\Api\\V1\\FollowUpRowResource": "Lasabro\\Meetings\\Http\\Resources\\FollowUpRowResource",
+    "App\\Http\\Resources\\Api\\V1\\MeetingRowResource": "Lasabro\\Meetings\\Http\\Resources\\MeetingRowResource",
+    "App\\Http\\Resources\\Api\\V1\\MinutesLibraryResource": "Lasabro\\Meetings\\Http\\Resources\\MinutesLibraryResource",
+    "App\\Models\\Event": "Lasabro\\Meetings\\Models\\Event",
+    "App\\Models\\EventAttendance": "Lasabro\\Meetings\\Models\\EventAttendance",
+    "App\\Models\\EventExpense": "Lasabro\\Meetings\\Models\\EventExpense",
+    "App\\Models\\EventRegistration": "Lasabro\\Meetings\\Models\\EventRegistration",
+    "App\\Models\\EventStatusHistory": "Lasabro\\Meetings\\Models\\EventStatusHistory",
+    "App\\Models\\Meeting": "Lasabro\\Meetings\\Models\\Meeting",
+    "App\\Models\\MeetingAction": "Lasabro\\Meetings\\Models\\MeetingAction",
+    "App\\Models\\MeetingAgendaItem": "Lasabro\\Meetings\\Models\\MeetingAgendaItem",
+    "App\\Models\\MeetingAttendance": "Lasabro\\Meetings\\Models\\MeetingAttendance",
+    "App\\Models\\MeetingAttendanceHistory": "Lasabro\\Meetings\\Models\\MeetingAttendanceHistory",
+    "App\\Models\\MeetingChatMessage": "Lasabro\\Meetings\\Models\\MeetingChatMessage",
+    "App\\Models\\MeetingFollowupHistory": "Lasabro\\Meetings\\Models\\MeetingFollowupHistory",
+    "App\\Models\\MeetingIntervention": "Lasabro\\Meetings\\Models\\MeetingIntervention",
+    "App\\Models\\MeetingInvitation": "Lasabro\\Meetings\\Models\\MeetingInvitation",
+    "App\\Models\\MeetingMinuteComment": "Lasabro\\Meetings\\Models\\MeetingMinuteComment",
+    "App\\Models\\MeetingMinuteDistribution": "Lasabro\\Meetings\\Models\\MeetingMinuteDistribution",
+    "App\\Models\\MeetingMinuteRecipient": "Lasabro\\Meetings\\Models\\MeetingMinuteRecipient",
+    "App\\Models\\MeetingMinuteReviewer": "Lasabro\\Meetings\\Models\\MeetingMinuteReviewer",
+    "App\\Models\\MeetingMinuteStatusHistory": "Lasabro\\Meetings\\Models\\MeetingMinuteStatusHistory",
+    "App\\Models\\MeetingMinuteVersion": "Lasabro\\Meetings\\Models\\MeetingMinuteVersion",
+    "App\\Models\\MeetingMinutes": "Lasabro\\Meetings\\Models\\MeetingMinutes",
+    "App\\Models\\MeetingOnlineSession": "Lasabro\\Meetings\\Models\\MeetingOnlineSession",
+    "App\\Models\\MeetingPoll": "Lasabro\\Meetings\\Models\\MeetingPoll",
+    "App\\Models\\MeetingPollOption": "Lasabro\\Meetings\\Models\\MeetingPollOption",
+    "App\\Models\\MeetingPollVote": "Lasabro\\Meetings\\Models\\MeetingPollVote",
+    "App\\Models\\MeetingPollVoter": "Lasabro\\Meetings\\Models\\MeetingPollVoter",
+    "App\\Models\\MeetingRecurrence": "Lasabro\\Meetings\\Models\\MeetingRecurrence",
+    "App\\Models\\MeetingResolution": "Lasabro\\Meetings\\Models\\MeetingResolution",
+    "App\\Models\\MeetingRoom": "Lasabro\\Meetings\\Models\\MeetingRoom",
+    "App\\Models\\MeetingRoomBooking": "Lasabro\\Meetings\\Models\\MeetingRoomBooking",
+    "App\\Models\\MeetingScheduleHistory": "Lasabro\\Meetings\\Models\\MeetingScheduleHistory",
+    "App\\Models\\MeetingStatusHistory": "Lasabro\\Meetings\\Models\\MeetingStatusHistory",
+    "App\\Providers\\MeetingsServiceProvider": "Lasabro\\Meetings\\MeetingsServiceProvider",
+    "App\\Services\\Events\\EventAccess": "Lasabro\\Meetings\\Services\\Events\\EventAccess",
+    "App\\Services\\Events\\EventRules": "Lasabro\\Meetings\\Services\\Events\\EventRules",
+    "App\\Services\\Events\\EventService": "Lasabro\\Meetings\\Services\\Events\\EventService",
+    "App\\Services\\Events\\ExpenseApprovalHandler": "Lasabro\\Meetings\\Services\\Events\\ExpenseApprovalHandler",
+    "App\\Services\\Events\\ExpenseRules": "Lasabro\\Meetings\\Services\\Events\\ExpenseRules",
+    "App\\Services\\Events\\ExpenseService": "Lasabro\\Meetings\\Services\\Events\\ExpenseService",
+    "App\\Services\\Meetings\\AttendanceRules": "Lasabro\\Meetings\\Services\\Meetings\\AttendanceRules",
+    "App\\Services\\Meetings\\CollabRules": "Lasabro\\Meetings\\Services\\Meetings\\CollabRules",
+    "App\\Services\\Meetings\\FollowUpReminders": "Lasabro\\Meetings\\Services\\Meetings\\FollowUpReminders",
+    "App\\Services\\Meetings\\FollowUpRules": "Lasabro\\Meetings\\Services\\Meetings\\FollowUpRules",
+    "App\\Services\\Meetings\\FollowUpService": "Lasabro\\Meetings\\Services\\Meetings\\FollowUpService",
+    "App\\Services\\Meetings\\IcsBuilder": "Lasabro\\Meetings\\Services\\Meetings\\IcsBuilder",
+    "App\\Services\\Meetings\\InvitationService": "Lasabro\\Meetings\\Services\\Meetings\\InvitationService",
+    "App\\Services\\Meetings\\JitsiToken": "Lasabro\\Meetings\\Services\\Meetings\\JitsiToken",
+    "App\\Services\\Meetings\\MeetingAccess": "Lasabro\\Meetings\\Services\\Meetings\\MeetingAccess",
+    "App\\Services\\Meetings\\MeetingAttendanceService": "Lasabro\\Meetings\\Services\\Meetings\\MeetingAttendanceService",
+    "App\\Services\\Meetings\\MeetingCollabService": "Lasabro\\Meetings\\Services\\Meetings\\MeetingCollabService",
+    "App\\Services\\Meetings\\MeetingNotices": "Lasabro\\Meetings\\Services\\Meetings\\MeetingNotices",
+    "App\\Services\\Meetings\\MeetingReminders": "Lasabro\\Meetings\\Services\\Meetings\\MeetingReminders",
+    "App\\Services\\Meetings\\MeetingService": "Lasabro\\Meetings\\Services\\Meetings\\MeetingService",
+    "App\\Services\\Meetings\\MeetingWorkflow": "Lasabro\\Meetings\\Services\\Meetings\\MeetingWorkflow",
+    "App\\Services\\Meetings\\MinutesAccess": "Lasabro\\Meetings\\Services\\Meetings\\MinutesAccess",
+    "App\\Services\\Meetings\\MinutesApprovalHandler": "Lasabro\\Meetings\\Services\\Meetings\\MinutesApprovalHandler",
+    "App\\Services\\Meetings\\MinutesChairResolver": "Lasabro\\Meetings\\Services\\Meetings\\MinutesChairResolver",
+    "App\\Services\\Meetings\\MinutesRules": "Lasabro\\Meetings\\Services\\Meetings\\MinutesRules",
+    "App\\Services\\Meetings\\MinutesService": "Lasabro\\Meetings\\Services\\Meetings\\MinutesService",
+    "App\\Services\\Meetings\\MinutesTemplate": "Lasabro\\Meetings\\Services\\Meetings\\MinutesTemplate",
+    "App\\Services\\Meetings\\OnlineMeetingService": "Lasabro\\Meetings\\Services\\Meetings\\OnlineMeetingService",
+    "App\\Services\\Meetings\\OnlineRules": "Lasabro\\Meetings\\Services\\Meetings\\OnlineRules",
+    "App\\Services\\Meetings\\RecurrenceExpander": "Lasabro\\Meetings\\Services\\Meetings\\RecurrenceExpander",
+    "App\\Services\\Meetings\\RoomBookingService": "Lasabro\\Meetings\\Services\\Meetings\\RoomBookingService",
+    "Database\\Seeders\\EventsExpensesSeeder": "Lasabro\\Meetings\\Database\\Seeders\\EventsExpensesSeeder",
+    "Database\\Seeders\\EventsSeeder": "Lasabro\\Meetings\\Database\\Seeders\\EventsSeeder",
+    "Database\\Seeders\\MeetingBaselineAccessSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingBaselineAccessSeeder",
+    "Database\\Seeders\\MeetingsAttendanceSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsAttendanceSeeder",
+    "Database\\Seeders\\MeetingsCollabSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsCollabSeeder",
+    "Database\\Seeders\\MeetingsFollowUpSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsFollowUpSeeder",
+    "Database\\Seeders\\MeetingsMinutesSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsMinutesSeeder",
+    "Database\\Seeders\\MeetingsOnlineSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsOnlineSeeder",
+    "Database\\Seeders\\MeetingsSeeder": "Lasabro\\Meetings\\Database\\Seeders\\MeetingsSeeder"
+  },
+  "host_dependencies": {
+    "App\\Casts": [
+      "UtcDateTime"
+    ],
+    "App\\Models": [
+      "ApprovalAction",
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "ApprovalStep",
+      "ComplianceObligation",
+      "Department",
+      "Employee",
+      "FileAsset",
+      "FileLink",
+      "Language",
+      "Location",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User",
+      "UserDepartmentAssignment"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "DepartmentScope",
+      "HasGeneratedCode",
+      "Html",
+      "Immutable",
+      "Lookup"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "FileAccess",
+      "FileService",
+      "Notifier",
+      "OrganizationContext",
+      "SettingsService"
+    ],
+    "App\\Exports": [
+      "ListExport"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services\\Hr\\Attendance": [
+      "AttendanceService"
+    ],
+    "App\\Http\\Resources\\Api\\V1": [
+      "FileResource"
+    ],
+    "App\\Mail": [
+      "NotificationMail"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Http\\Controllers\\Api\\V1\\RoleController.php": [
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingBaselineAccessSeeder"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Meetings\\Database\\Seeders\\EventsExpensesSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\EventsSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingBaselineAccessSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsAttendanceSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsCollabSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsFollowUpSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsMinutesSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsOnlineSeeder",
+      "Lasabro\\Meetings\\Database\\Seeders\\MeetingsSeeder"
+    ],
+    "bootstrap\\providers.php": [
+      "Lasabro\\Meetings\\MeetingsServiceProvider"
+    ]
+  }
+}

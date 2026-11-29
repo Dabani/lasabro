@@ -14,6 +14,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "lasabro/framework": "@dev",
+        "lasabro/meetings": "@dev",
         "lasabro/portal": "@dev",
         "lasabro/billing": "@dev",
         "lasabro/time-tracking": "@dev",

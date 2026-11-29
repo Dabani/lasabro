@@ -1,0 +1,19 @@
+<?php
+
+namespace Lasabro\Meetings\Models;
+
+use App\Casts\UtcDateTime;
+use App\Support\BelongsToOrganization;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Model;
+
+class MeetingMinuteDistribution extends Model
+{
+    use BelongsToOrganization, HasUlids;
+
+    public $timestamps = false;
+
+    protected $guarded = [];
+
+    protected $casts = ['notified_at' => UtcDateTime::class, 'downloaded_at' => UtcDateTime::class];
+}

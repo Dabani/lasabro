@@ -10,9 +10,9 @@ use App\Models\Role;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;
-use Database\Seeders\MeetingBaselineAccessSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Lasabro\Meetings\Database\Seeders\MeetingBaselineAccessSeeder;
 
 class RoleController extends Controller
 {

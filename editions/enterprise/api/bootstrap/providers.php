@@ -5,9 +5,9 @@ use App\Providers\CopsFoundationServiceProvider;
 use App\Providers\DatabaseServiceProvider;
 use App\Providers\HrServiceProvider;
 use App\Providers\LasabroHostServiceProvider;
-use App\Providers\MeetingsServiceProvider;
 use App\Providers\PayrollServiceProvider;
 use Lasabro\Billing\BillingServiceProvider;
+use Lasabro\Meetings\MeetingsServiceProvider;
 use Lasabro\Portal\PortalServiceProvider;
 use Lasabro\Projects\ProjectsServiceProvider;
 use Lasabro\TimeTracking\TimeServiceProvider;
@@ -19,6 +19,5 @@ return [
     DatabaseServiceProvider::class,
     LasabroHostServiceProvider::class,
     HrServiceProvider::class,
-    MeetingsServiceProvider::class,
     PayrollServiceProvider::class,
 ];
