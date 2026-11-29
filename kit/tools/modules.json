@@ -224,5 +224,199 @@
         "event_expense_approved"
       ]
     }
-  }
+  },
+  "service-desk": {
+    "id": "Lasabro.ServiceDesk",
+    "title": "Service desk and IT operations",
+    "namespace": "ServiceDesk",
+    "description": "Support cases with SLA, comments and the support chat with its bot; IT assets, equipment movements with approval, the access register, and security incidents with SLA timers.",
+    "route_blocks": [
+      {
+        "file": "routes/api.php",
+        "start": "// ---- service desk: cases, notifications, chat",
+        "end": "// ---- files",
+        "controllers": [
+          "CaseController",
+          "ChatController"
+        ],
+        "name": "service-desk"
+      },
+      {
+        "file": "routes/api.php",
+        "start": "// ---- IT infrastructure:",
+        "end": "// ---- archive & records",
+        "controllers": [
+          "AssetController",
+          "MovementController",
+          "AccessGrantController",
+          "IncidentController"
+        ],
+        "name": "it-operations"
+      }
+    ],
+    "service_dirs": [],
+    "provider": null,
+    "seeders": [
+      "ServiceDeskSeeder",
+      "ServiceDeskRolesSeeder",
+      "ITOperationsSeeder"
+    ],
+    "commands": [],
+    "migrations": [
+      "create_case_tables",
+      "create_chat_tables",
+      "create_asset_tables",
+      "create_movement_and_access_tables",
+      "create_incident_tables"
+    ],
+    "lang": [],
+    "lang_blocks": {
+      "notify.php": [
+        "case_created_user",
+        "case_created_admin",
+        "case_status",
+        "case_comment",
+        "case_assigned",
+        "chat_waiting",
+        "incident_reported",
+        "incident_sla_containment",
+        "incident_sla_rca",
+        "incident_contained",
+        "movement_requested",
+        "movement_decided",
+        "movement_overdue",
+        "access_granted",
+        "access_revoked"
+      ]
+    },
+    "tests": [],
+    "requires_extra": [],
+    "claim": [
+      "app/Models/SupportCase",
+      "app/Models/CaseComment",
+      "app/Models/CaseEvent",
+      "app/Models/ChatConversation",
+      "app/Models/ChatMessage",
+      "app/Models/BotIntent",
+      "app/Models/BotIntentKeyword",
+      "app/Models/BotIntentResponse",
+      "app/Events/ChatMessageSent",
+      "app/Models/IncidentDetail",
+      "app/Models/Asset",
+      "app/Models/AssetEvent",
+      "app/Models/EquipmentMovement",
+      "app/Models/AccessGrant"
+    ],
+    "notify_extra": []
+  },
+  "compliance": {
+    "id": "Lasabro.Compliance",
+    "title": "Compliance",
+    "namespace": "Compliance",
+    "description": "Legal and regulatory obligations calendar, backup register, training, audits with findings and management reports.",
+    "route_blocks": [
+      {
+        "file": "routes/api.php",
+        "start": "// ---- compliance: backups",
+        "end": "// ---- Reports",
+        "controllers": [
+          "ObligationController",
+          "BackupController",
+          "TrainingController",
+          "AuditController",
+          "ManagementReportController"
+        ]
+      }
+    ],
+    "service_dirs": [],
+    "provider": null,
+    "seeders": [
+      "ComplianceSeeder"
+    ],
+    "commands": [],
+    "migrations": [
+      "create_backup_and_training_tables",
+      "create_compliance_tables"
+    ],
+    "lang": [],
+    "lang_blocks": {
+      "notify.php": [
+        "backup_issue",
+        "management_report",
+        "training_invited",
+        "audit_finding_assigned",
+        "obligation_due"
+      ]
+    },
+    "tests": [],
+    "claim": [
+      "app/Models/AuditFinding",
+      "app/Models/BackupVerification",
+      "app/Models/ComplianceAudit",
+      "app/Models/ComplianceObligation",
+      "app/Models/ManagementReport",
+      "app/Models/ObligationCompletion",
+      "app/Models/TrainingAttendee",
+      "app/Models/TrainingSession",
+      "app/Services/ObligationService",
+      "app/Models/LegalReference"
+    ]
+  },
+  "archive": {
+    "id": "Lasabro.Archive",
+    "title": "Archive and records",
+    "namespace": "Archive",
+    "description": "Records and retention schedules, legal references, access requests, inventory checks and disposal with approval.",
+    "route_blocks": [
+      {
+        "file": "routes/api.php",
+        "start": "// ---- archive & records",
+        "end": "// ---- compliance:",
+        "controllers": [
+          "RecordController",
+          "RetentionController",
+          "LegalReferenceController",
+          "ArchiveAccessController",
+          "InventoryController",
+          "DisposalController"
+        ]
+      }
+    ],
+    "service_dirs": [],
+    "provider": null,
+    "seeders": [
+      "ArchiveSeeder"
+    ],
+    "commands": [],
+    "migrations": [
+      "create_records_tables",
+      "create_archive_workflow_tables"
+    ],
+    "lang": [],
+    "lang_blocks": {
+      "notify.php": [
+        "record_transfer_due",
+        "record_retention_due",
+        "archive_access_requested",
+        "archive_access_decided",
+        "inventory_discrepancy",
+        "disposal_proposed",
+        "disposal_decided"
+      ]
+    },
+    "tests": [],
+    "requires_extra": [],
+    "claim": [
+      "app/Models/ArchiveAccessLog",
+      "app/Models/ArchiveRecord",
+      "app/Models/DisposalBatch",
+      "app/Models/InventoryCount",
+      "app/Models/InventoryCountItem",
+      "app/Models/RecordEvent",
+      "app/Models/RetentionRule"
+    ]
+  },
+  "_host_keep": [
+    "app/Services/References"
+  ]
 }

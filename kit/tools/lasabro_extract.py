@@ -140,7 +140,10 @@ class Tool:
                 pending.append((f, dst, 'class', old_ns, new_ns))
         # provider
         pv = plan.get('provider')
-        if pv:
+        if pv and pv.get('generate'):
+            self.provider_class = pv['generate']
+            self.provider_commands = pv.get('commands', [])
+        elif pv:
             f = self.api / pv['from']
             old_ns, cls = self.declared(f.read_text(encoding='utf-8'))
             self.moves[f"{old_ns}\\{cls}"] = f"{self.ns}\\{cls}"
@@ -173,6 +176,72 @@ class Tool:
         self.say(f"plan: {sum(1 for p in pending if p[2] in ('class', 'provider'))} classes, {len(self.plan.get('routes', {}).get('files', []))} route files, "
                  f"{sum(1 for p in pending if p[2] == 'migration')} migrations, {sum(1 for p in pending if p[2] == 'lang')} lang files, "
                  f"{sum(1 for p in pending if p[2] == 'test')} tests")
+
+    @staticmethod
+    def split_statements(lines):
+        """Group lines into statements: leading comments/blank lines belong to the statement that follows them."""
+        out, cur, depth = [], [], 0
+        for line in lines:
+            cur.append(line)
+            plain = re.sub(r"'(?:[^'\\]|\\.)*'", "''", line)
+            plain = re.sub(r'//.*$', '', plain)
+            depth += plain.count('(') + plain.count('{') + plain.count('[') - plain.count(')') - plain.count('}') - plain.count(']')
+            if depth == 0 and plain.rstrip().endswith(';'):
+                out.append(cur)
+                cur = []
+        if cur:
+            out.append(cur)
+        return out
+
+    def extract_route_blocks(self):
+        """Move the routes of the listed controllers out of sections of a shared route file (statement by statement)."""
+        self.block_files = []
+        self.block_digests = {}
+        for blk in self.plan.get('routes', {}).get('blocks', []):
+            f = self.api / blk['file']
+            lines = f.read_text(encoding='utf-8').split('\n')
+            starts = [i for i, l in enumerate(lines) if blk['start'] in l]
+            if len(starts) != 1:
+                die(f"{blk['file']}: start marker {blk['start']!r} found {len(starts)} times")
+            end = next((i for i, l in enumerate(lines) if i > starts[0] and blk['end'] in l), None)
+            if end is None:      # the neighbouring section may already have been extracted: stop at the next section header instead
+                end = next((i for i, l in enumerate(lines) if i > starts[0] and re.match(r'^\s*// ----', l)), None)
+            if end is None:
+                die(f"{blk['file']}: end marker {blk['end']!r} not found and no later section header either")
+            region = lines[starts[0]:end]
+            mine = set(blk['controllers'])
+            keep, move = [], []
+            for st in self.split_statements(region):
+                ctls = set(re.findall(r'\bV1\\(\w+)::class', '\n'.join(st)))
+                if ctls and ctls <= mine:
+                    move.append(st)
+                elif ctls & mine:
+                    die(f"{blk['file']}: a statement mixes this plugin's controllers with others: {st[0].strip()[:80]}")
+                else:
+                    keep.append(st)
+            if not move:
+                die(f"{blk['file']}: no statement of {sorted(mine)} found between the markers")
+            flat_keep = [l for st in keep for l in st]
+            if not any(l.strip() and not l.strip().startswith('//') for l in flat_keep):
+                flat_keep = []                      # only the section header was left: drop it with the section
+            if not self.dry:
+                f.write_text('\n'.join(lines[:starts[0]] + flat_keep + lines[end:]), encoding='utf-8')
+            body = [l[8:] if l.startswith(' ' * 8) else l for st in move for l in st]
+            while body and not body[-1].strip():
+                body.pop()
+            name = blk.get('name', self.slug) + '.php'
+            moved = '\n'.join(body)
+            self.block_digests[name] = self.route_digest("<?php\n" + moved)
+            text = ("<?php\n\nuse App\\Http\\Controllers\\Api\\V1 as V1;\nuse Illuminate\\Support\\Facades\\Route;\n\n"
+                    f"/*\n | Routes of {self.plan['title']}. Loaded by this plugin's routes/api.php inside the authenticated \"org.context\" group.\n"
+                    " | Every route names its permission.\n */\n\n" + moved.lstrip('\n') + '\n')
+            dst = self.pdir / 'routes' / name
+            if not self.dry:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(text, encoding='utf-8')
+            self.route_files.append(dst)
+            self.moved_files.append(dst)
+            self.say(f"  host: {blk['file']}: moved {len(move)} route statement(s) to plugins/{self.slug}/routes/{name}")
 
     def edit_host_first(self):
         """Remove host lines that load what is leaving (before the global rewrite would turn them into plugin references)."""
@@ -306,7 +375,24 @@ class Tool:
             for l in left[:12]:
                 self.say("    " + l)
 
+    def write_generated_provider(self):
+        pv = self.plan.get('provider') or {}
+        if not pv.get('generate'):
+            return
+        cmds = [self.moves[c] for c in self.moves if c.startswith('App\\Console\\Commands\\') and c.split('\\')[-1] in pv.get('commands', [])]
+        uses = ''.join(f"use {c};\n" for c in sorted(cmds))
+        lst = ', '.join(f"{c.split(chr(92))[-1]}::class" for c in sorted(cmds))
+        text = (f"<?php\n\nnamespace {self.ns};\n\n{uses}use Lasabro\\Framework\\PluginServiceProvider;\n\n"
+                f"/**\n * {self.plan['title']}: routes, migrations, translations and commands are loaded by the base class from this plugin's folders.\n */\n"
+                f"class {pv['generate']} extends PluginServiceProvider\n{{\n"
+                + (f"    protected array $commands = [{lst}];\n" if cmds else '') + "}\n")
+        dst = self.pdir / 'src' / f"{pv['generate']}.php"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text, encoding='utf-8')
+        self.moved_files.append(dst)
+
     def generate(self):
+        self.write_generated_provider()
         p, plan = self.pdir, self.plan
         ns, cls = self.ns, getattr(self, 'provider_class', None)
         manifest = {
@@ -338,6 +424,9 @@ class Tool:
                 "<?php\n\n/**\n * Routes of this plugin. The framework mounts this file inside the authenticated, organization-scoped group\n"
                 " * (prefix and middleware come from config/lasabro.php), exactly where the application's routes/api.php used to include them.\n */\n" + reqs + "\n",
                 encoding='utf-8')
+        if 'widgets' in plan.get('declares', []):
+            items = ', '.join(f"'{m}'" for m in plan.get('widgets', []))
+            (p / 'resources/widgets.php').write_text(f"<?php\n\n/** Dashboard widgets owned by this plugin. Hidden while the plugin is inactive. */\nreturn [{items}];\n", encoding='utf-8')
         (p / 'README.md').write_text(self.readme(manifest), encoding='utf-8')
         (p / 'CHANGELOG.md').write_text(f"# Changelog\n\n## 1.0.0\n\n- Extracted from LASABRO Enterprise (formerly COPS) without functional change.\n", encoding='utf-8')
 
@@ -506,8 +595,9 @@ class Tool:
         final = self.refcheck_run()
         if final['summary']['problems']:
             die("references unresolved after extraction")
-        if final['summary']['classes'] != self.baseline_classes:
-            die(f"class count changed: {self.baseline_classes} -> {final['summary']['classes']}")
+        expected = self.baseline_classes + (1 if (self.plan.get('provider') or {}).get('generate') else 0)   # a generated provider is the only new class
+        if final['summary']['classes'] != expected:
+            die(f"class count changed: expected {expected}, found {final['summary']['classes']}")
         self.say(f"  php -l clean; {final['summary']['classes']} classes (unchanged); all references resolve")
 
     def notice_text(self, plugin_id, requires):
@@ -579,7 +669,8 @@ class Tool:
             return
         before = {Path(r).name: self.route_digest((self.api / r).read_text(encoding='utf-8')) for r in self.plan.get('routes', {}).get('files', [])}
         self.say("1/6 host lines"); self.edit_host_first()
-        self.say("2/6 moving files"); self.do_moves(); self.extract_lang_blocks()
+        self.say("2/6 moving files"); self.do_moves(); self.extract_route_blocks(); self.extract_lang_blocks()
+        before.update(self.block_digests)
         self.say("3/6 rewriting references"); self.rewrite_references(); self.retarget_routes()
         self.say("4/6 cleaning comments"); self.clean_comments()
         self.say("5/6 generating plugin files"); self.generate(); self.edit_host_composer()

@@ -1,0 +1,123 @@
+{
+  "id": "Lasabro.Compliance",
+  "slug": "compliance",
+  "namespace": "Compliance",
+  "title": "Compliance",
+  "tier": "domain",
+  "description": "Legal and regulatory obligations calendar, backup register, training, audits with findings and management reports.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Files": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu",
+    "widgets"
+  ],
+  "menu": [
+    "compliance.audits",
+    "compliance.backups",
+    "compliance.calendar",
+    "compliance.reports",
+    "compliance.training"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "AuditFinding",
+        "BackupVerification",
+        "ComplianceAudit",
+        "ComplianceObligation",
+        "LegalReference",
+        "ManagementReport",
+        "ObligationCompletion",
+        "TrainingAttendee",
+        "TrainingSession"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "AuditController",
+        "BackupController",
+        "ManagementReportController",
+        "ObligationController",
+        "TrainingController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "BackupResource",
+        "TrainingSessionResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "ObligationService"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "ComplianceSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "ComplianceServiceProvider",
+    "commands": []
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "compliance",
+        "file": "routes/api.php",
+        "start": "// ---- compliance: backups",
+        "end": "// ---- Reports",
+        "controllers": [
+          "ObligationController",
+          "BackupController",
+          "TrainingController",
+          "AuditController",
+          "ManagementReportController"
+        ]
+      }
+    ]
+  },
+  "migrations": [
+    "2026_10_19_000015_create_backup_and_training_tables.php",
+    "2026_10_19_000016_create_compliance_tables.php"
+  ],
+  "lang": [],
+  "lang_blocks": {
+    "notify.php": [
+      "backup_issue",
+      "management_report",
+      "training_invited",
+      "audit_finding_assigned",
+      "obligation_due"
+    ]
+  },
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": [
+    "stat_backup_age",
+    "stat_obligations_overdue",
+    "stat_open_findings"
+  ]
+}

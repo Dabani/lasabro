@@ -1,0 +1,179 @@
+{
+  "id": "Lasabro.ServiceDesk",
+  "slug": "service-desk",
+  "namespace": "ServiceDesk",
+  "title": "Service desk and IT operations",
+  "tier": "domain",
+  "description": "Support cases with SLA, comments and the support chat with its bot; IT assets, equipment movements with approval, the access register, and security incidents with SLA timers.",
+  "requires": {
+    "Lasabro.Core": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu",
+    "widgets"
+  ],
+  "menu": [
+    "desk",
+    "desk.cases",
+    "desk.chats",
+    "it",
+    "it.access",
+    "it.assets",
+    "it.assets.movements",
+    "it.assets.register",
+    "it.incidents"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "AccessGrant",
+        "Asset",
+        "AssetEvent",
+        "BotIntent",
+        "BotIntentKeyword",
+        "BotIntentResponse",
+        "CaseComment",
+        "CaseEvent",
+        "ChatConversation",
+        "ChatMessage",
+        "EquipmentMovement",
+        "IncidentDetail",
+        "SupportCase"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "AccessGrantController",
+        "AssetController",
+        "CaseController",
+        "ChatController",
+        "IncidentController",
+        "MovementController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "AccessGrantResource",
+        "AssetResource",
+        "CaseResource",
+        "IncidentResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Imports",
+      "include": [
+        "AssetsImport"
+      ],
+      "to": "src/Imports",
+      "ns": "Imports"
+    },
+    {
+      "from": "app/Events",
+      "include": [
+        "ChatMessageSent"
+      ],
+      "to": "src/Events",
+      "ns": "Events"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "AssetLog",
+        "BusinessDays",
+        "CaseReference",
+        "ChatBot",
+        "IncidentService"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "ServiceDeskSeeder",
+        "ServiceDeskRolesSeeder",
+        "ITOperationsSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "ServiceDeskServiceProvider",
+    "commands": []
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "service-desk",
+        "file": "routes/api.php",
+        "start": "// ---- service desk: cases, notifications, chat",
+        "end": "// ---- files",
+        "controllers": [
+          "CaseController",
+          "ChatController"
+        ]
+      },
+      {
+        "name": "it-operations",
+        "file": "routes/api.php",
+        "start": "// ---- IT infrastructure:",
+        "end": "// ---- archive & records",
+        "controllers": [
+          "AssetController",
+          "MovementController",
+          "AccessGrantController",
+          "IncidentController"
+        ]
+      }
+    ]
+  },
+  "migrations": [
+    "2026_10_15_000006_create_case_tables.php",
+    "2026_10_15_000008_create_chat_tables.php",
+    "2026_10_17_000010_create_asset_tables.php",
+    "2026_10_17_000011_create_movement_and_access_tables.php",
+    "2026_10_17_000012_create_incident_tables.php"
+  ],
+  "lang": [],
+  "lang_blocks": {
+    "notify.php": [
+      "case_created_user",
+      "case_created_admin",
+      "case_status",
+      "case_comment",
+      "case_assigned",
+      "chat_waiting",
+      "incident_reported",
+      "incident_sla_containment",
+      "incident_sla_rca",
+      "incident_contained",
+      "movement_requested",
+      "movement_decided",
+      "movement_overdue",
+      "access_granted",
+      "access_revoked"
+    ]
+  },
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": [
+    "stat_assets",
+    "stat_my_cases",
+    "stat_open_cases",
+    "stat_open_incidents",
+    "stat_overdue_equipment"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "Lasabro.Archive",
+  "slug": "archive",
+  "namespace": "Archive",
+  "title": "Archive and records",
+  "tier": "domain",
+  "description": "Records and retention schedules, legal references, access requests, inventory checks and disposal with approval.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Files": "^1.0",
+    "Lasabro.Compliance": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu",
+    "widgets"
+  ],
+  "menu": [
+    "archive",
+    "archive.access",
+    "archive.disposal",
+    "archive.inventory",
+    "archive.records",
+    "archive.retention",
+    "compliance",
+    "compliance.legal"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "ArchiveAccessLog",
+        "ArchiveRecord",
+        "DisposalBatch",
+        "InventoryCount",
+        "InventoryCountItem",
+        "RecordEvent",
+        "RetentionRule"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "ArchiveAccessController",
+        "DisposalController",
+        "InventoryController",
+        "LegalReferenceController",
+        "RecordController",
+        "RetentionController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "RecordResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Imports",
+      "include": [
+        "RecordsImport"
+      ],
+      "to": "src/Imports",
+      "ns": "Imports"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "RecordRules"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "ArchiveSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "ArchiveServiceProvider",
+    "commands": []
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "archive",
+        "file": "routes/api.php",
+        "start": "// ---- archive & records",
+        "end": "// ---- compliance:",
+        "controllers": [
+          "RecordController",
+          "RetentionController",
+          "LegalReferenceController",
+          "ArchiveAccessController",
+          "InventoryController",
+          "DisposalController"
+        ]
+      }
+    ]
+  },
+  "migrations": [
+    "2026_10_18_000013_create_records_tables.php",
+    "2026_10_18_000014_create_archive_workflow_tables.php"
+  ],
+  "lang": [],
+  "lang_blocks": {
+    "notify.php": [
+      "record_transfer_due",
+      "record_retention_due",
+      "archive_access_requested",
+      "archive_access_decided",
+      "inventory_discrepancy",
+      "disposal_proposed",
+      "disposal_decided"
+    ]
+  },
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": [
+    "stat_disposal_due",
+    "stat_transfer_due"
+  ]
+}

@@ -27,6 +27,7 @@ MOVABLE = {  # directory -> (plan destination, namespace suffix)
     'app/Observers': ('src/Observers', 'Observers'),
     'app/Rules': ('src/Rules', 'Rules'),
     'app/Casts': ('src/Casts', 'Casts'),
+    'app/Services': ('src/Services', 'Services'),          # only the files directly in app/Services; sub-folders are listed as service_dirs
 }
 CAPABILITIES = [  # (capability, regex on the FQCN of a host class)
     ('Lasabro.Approvals', r'^App\\Services\\Approvals\\|^App\\Models\\Approval'),
@@ -46,6 +47,7 @@ def main():
     ap.add_argument('--root', required=True)
     ap.add_argument('--modules', default=None)
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--edges', action='store_true', help='also list which module uses which other module\'s classes')
     ap.add_argument('--only', default='')
     ap.add_argument('--api', default='editions/enterprise/api')
     a = ap.parse_args()
@@ -53,7 +55,10 @@ def main():
     api = root / a.api
     tools = root / 'kit/tools'
     modules = json.loads(Path(a.modules or tools / 'modules.json').read_text(encoding='utf-8'))
+    host_keep = set(modules.pop('_host_keep', []))   # shared helpers that stay in the host whatever uses them
     only = [x for x in a.only.split(',') if x]
+    # modules that already have a plugin are finished: they are not analysed again, their classes count as plugin code
+    modules = {k: v for k, v in modules.items() if not (root / 'plugins' / (k if k != 'time' else 'time-tracking') / 'composer.json').exists()}
 
     r = subprocess.run(['php', str(tools / 'refcheck.php'), str(api), '--graph', f'--extra={root / "plugins"}', f'--extra={root / "kit/framework/src"}'], text=True, capture_output=True)
     if r.returncode not in (0, 1):
@@ -73,15 +78,26 @@ def main():
     seed_files = {}
     for slug, m in modules.items():
         files = set()
-        for rf in m['routes']:
+        for rf in m.get('routes', []):
             text = (api / rf).read_text(encoding='utf-8')
             for ctl in set(re.findall(r'\bV1\\(\w+)::class', text)):
                 p = f"app/Http/Controllers/Api/V1/{ctl}.php"
                 if p in graph:
                     files.add(p)
-        for d in m['service_dirs']:
+        for blk in m.get('route_blocks', []):
+            for ctl in blk['controllers']:
+                p = f"app/Http/Controllers/Api/V1/{ctl}.php"
+                if p not in graph:
+                    sys.exit(f"{slug}: controller {ctl} not found")
+                files.add(p)
+        for d in m.get('service_dirs', []):
             files |= {f for f in graph if f.startswith(d + '/')}
-        files.add(f"app/Providers/{m['provider']}.php")
+        if m.get('provider'):
+            files.add(f"app/Providers/{m['provider']}.php")
+        for c in m.get('claim', []):          # classes that belong to the module although host code also uses them (those host files get contracts later)
+            if f"{c}.php" not in graph:
+                sys.exit(f"{slug}: claimed class {c} not found")
+            files.add(f"{c}.php")
         files |= {f"database/seeders/{s}.php" for s in m['seeders']}
         files |= {f"app/Console/Commands/{c}.php" for c in m['commands']}
         for f in files:
@@ -96,8 +112,8 @@ def main():
     order = list(modules)
     seeds = set().union(*seed_files.values())
     for slug, m in modules.items():
-        seeds |= {rf for rf in m['routes'] if rf in graph}          # a module's route files move with it
-    cand = movable_files - seeds
+        seeds |= {rf for rf in m.get('routes', []) if rf in graph}          # a module's route files move with it
+    cand = movable_files - seeds - {f"{h}.php" for h in host_keep}
 
     def in_plugin(path):
         return '/plugins/' in path.replace('\\', '/') or path.startswith('plugins/')
@@ -112,7 +128,7 @@ def main():
     pinned, why = set(), {}
     for f in cand:
         for c in graph[f]['declares']:
-            hosts = sorted(u for u in users.get(c, ()) if not u.startswith('tests/') and u not in seeds and u not in cand and not in_plugin(u))
+            hosts = sorted(u for u in users.get(c, ()) if not u.startswith(('tests/', 'database/seeders/')) and u not in seeds and u not in cand and not in_plugin(u))
             if hosts:
                 pinned.add(f)
                 why[f] = hosts
@@ -131,7 +147,7 @@ def main():
     free = cand - pinned
     blocked = {}
     for slug in order:
-        stack, seen = list(seed_files[slug] | {rf for rf in modules[slug]['routes'] if rf in graph}), set()
+        stack, seen = list(seed_files[slug] | {rf for rf in modules[slug].get('routes', []) if rf in graph}), set()
         while stack:
             f = stack.pop()
             for c in graph[f]['uses']:
@@ -145,6 +161,19 @@ def main():
     for f in pinned:
         blocked[f] = ['host']
 
+    if a.edges:
+        edges = {}
+        for f, o in owner.items():
+            if o not in modules:
+                continue
+            for c in graph[f]['uses']:
+                t = decl.get(c)
+                if t and owner.get(t) in modules and owner[t] != o:
+                    edges.setdefault((o, owner[t]), set()).add(f"{Path(f).stem} -> {c.split(chr(92))[-1]}")
+        print("\nCross-module references (who uses whose classes):")
+        for (x, y), v in sorted(edges.items()):
+            print(f"  {x} -> {y}: {', '.join(sorted(v)[:6])}{' ...' if len(v) > 6 else ''}")
+
     out = {}
     for slug, m in modules.items():
         if only and slug not in only:
@@ -155,8 +184,8 @@ def main():
             stems = sorted(Path(f).stem for f in files if f.startswith(d + '/') and f.count('/') == d.count('/') + 1)
             if stems:
                 classes.append({'from': d, 'include': stems, 'to': to, 'ns': ns})
-        for sd in m['service_dirs']:
-            classes.append({'from': sd, 'include': ['*'], 'to': 'src/Services/' + Path(sd).name if len(m['service_dirs']) > 1 else 'src/Services', 'ns': 'Services\\' + Path(sd).name if len(m['service_dirs']) > 1 else 'Services'})
+        for sd in m.get('service_dirs', []):
+            classes.append({'from': sd, 'include': ['*'], 'to': 'src/Services/' + Path(sd).name if len(m.get('service_dirs', [])) > 1 else 'src/Services', 'ns': 'Services\\' + Path(sd).name if len(m.get('service_dirs', [])) > 1 else 'Services'})
         if m['commands']:
             classes.append({'from': 'app/Console/Commands', 'include': m['commands'], 'to': 'src/Console', 'ns': 'Console'})
         classes.append({'from': 'database/seeders', 'include': m['seeders'], 'to': 'database/seeders', 'ns': 'Database\\Seeders'})
@@ -188,20 +217,31 @@ def main():
         for s in m['seeders']:
             text = (api / f"database/seeders/{s}.php").read_text(encoding='utf-8')
             codes |= set(re.findall(r"MenuItem::updateOrCreate\(\['code' => '([a-z_.]+)'", text))
-            codes |= set(re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*'Icon[A-Za-z0-9]+'", text))
-            codes |= set(re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*(?:null|'[a-z_.]+'),\s*'Icon[A-Za-z0-9]+'", text))
+            codes |= set(re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*'Icon[A-Za-z0-9]+',\s*'/", text))
+            for code, parent in re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*(null|'[a-z_.]+'),\s*'Icon[A-Za-z0-9]+'", text):
+                if parent == 'null' or '.' in parent or parent.strip("'") in codes:   # a colour such as 'blue' is not a parent
+                    codes.add(code)
         plan = {
             'id': m['id'], 'slug': slug if slug != 'time' else 'time-tracking', 'namespace': m['namespace'], 'title': m['title'], 'tier': 'domain',
             'description': m['description'], 'requires': requires, 'suggests': {}, 'frontends': {},
             'declares': ['seeders', 'menu'], 'menu': sorted(codes), 'classes': classes,
-            'provider': {'from': f"app/Providers/{m['provider']}.php"},
-            'routes': {'files': m['routes']},
+            'provider': ({'from': f"app/Providers/{m['provider']}.php"} if m.get('provider') else {'generate': m['id'].split('.')[1] + 'ServiceProvider', 'commands': m.get('commands', [])}),
+            'routes': ({'files': m['routes']} if m.get('routes') else {'blocks': [{'name': slug if slug != 'time' else 'time-tracking', **b} for b in m['route_blocks']]}),
             'migrations': [], 'lang': [f"*/{x}.php" for x in m['lang']], 'lang_blocks': m.get('lang_blocks', {}), 'tests': m['tests'],
-            'host_remove_lines': {
+            'host_remove_lines': ({
                 'routes/api.php': [rf"require __DIR__ \. '/{re.escape(Path(x).name)}';" for x in m['routes']],
                 'bootstrap/providers.php': [rf"App\\Providers\\{m['provider']}::class,"],
-            },
+            } if m.get('provider') else {}),
         }
+        for dep in m.get('requires_extra', []):
+            plan['requires'][dep] = '^1.0'
+        if m.get('widgets_auto', True):
+            wcodes = set()
+            for sd in m['seeders']:
+                wcodes |= set(re.findall(r"\['([a-z_]+)',\s*'(?:stat_card|list|chart|shortcut)'", (api / f"database/seeders/{sd}.php").read_text(encoding='utf-8')))
+            if wcodes:
+                plan['widgets'] = sorted(wcodes)
+                plan['declares'].append('widgets')
         mig = []
         for pat in m['migrations']:
             hits = sorted((api / 'database/migrations').glob(f"*_{pat}.php"))
