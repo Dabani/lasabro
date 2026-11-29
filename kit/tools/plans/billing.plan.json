@@ -104,10 +104,10 @@
   ],
   "host_remove_lines": {
     "routes/api.php": [
-      "require __DIR__ \\. '/billing\\.php';"
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/billing\\.php['\\\"]\\s*\\)?\\s*;"
     ],
     "bootstrap/providers.php": [
-      "App\\\\Providers\\\\BillingServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?BillingServiceProvider::class,"
     ]
   }
 }
