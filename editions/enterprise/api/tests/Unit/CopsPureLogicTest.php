@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use App\Services\MoneyService;
 use App\Services\Rules\RuleMatcher;
 use App\Support\DepartmentScope;
+use Lasabro\Hr\Services\MoneyService;
 use PHPUnit\Framework\TestCase;
 
 /** Golden scenarios for the framework-free parts: boundary amounts, overlapping dates, missing rules, grandfathering, rounding. */

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Services\MoneyService;
 use DateTimeImmutable;
+use Lasabro\Hr\Services\MoneyService;
 
 /**
  * Annual entitlement and monthly accrual (Guide 5.4). Pure; every number comes in as an argument, nothing is a built-in legal value.

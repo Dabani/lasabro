@@ -35,7 +35,8 @@
                 "Lasabro.Clients": "^1.0",
                 "Lasabro.Rules": "^1.0",
                 "Lasabro.Projects": "^1.0",
-                "Lasabro.TimeTracking": "^1.0"
+                "Lasabro.TimeTracking": "^1.0",
+                "Lasabro.Hr": "^1.0"
             },
             "suggests": {},
             "frontends": {},

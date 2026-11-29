@@ -2,9 +2,9 @@
 
 namespace Lasabro\Trips\Models;
 
-use App\Models\Employee;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\Employee;
 
 /** Link row (composite key trip_id + employee_id): no id column, no timestamps. */
 class TripTraveler extends Model

@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Employee;
-use App\Models\EmploymentRecord;
 use App\Models\PayComponent;
 use App\Models\PayPayslip;
 use App\Models\PayRun;
@@ -12,6 +10,8 @@ use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Models\EmploymentRecord;
 use RuntimeException;
 use Tests\TestCase;
 

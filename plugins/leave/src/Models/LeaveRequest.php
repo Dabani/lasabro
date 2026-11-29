@@ -2,13 +2,13 @@
 
 namespace Lasabro\Leave\Models;
 
-use App\Models\Employee;
 use App\Models\LookupValue;
 use App\Models\User;
 use App\Support\BelongsToOrganization;
 use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\Employee;
 
 class LeaveRequest extends Model
 {

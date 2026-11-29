@@ -9,7 +9,6 @@ use App\Models\ApprovalFlow;
 use App\Models\ApprovalRequest;
 use App\Models\ApprovalStep;
 use App\Models\Department;
-use App\Models\Employee;
 use App\Models\User;
 use App\Models\UserDepartmentAssignment;
 use App\Services\AuditLogger;
@@ -20,6 +19,7 @@ use App\Support\Lookup;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 
 /**
  * One reusable approval engine for every subject type (Guide 3.1). Sequential steps resolved by role, department head,

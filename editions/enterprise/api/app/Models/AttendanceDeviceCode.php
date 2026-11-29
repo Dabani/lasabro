@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\Employee;
 
 /** The number a biometric device or badge reader uses for an employee. */
 class AttendanceDeviceCode extends Model

@@ -2,7 +2,6 @@
 
 namespace Lasabro\Trips\Services;
 
-use App\Models\Employee;
 use App\Models\FileLink;
 use App\Models\Organization;
 use App\Models\User;
@@ -10,12 +9,13 @@ use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\CodeGenerator;
 use App\Services\Hr\Attendance\AttendanceService;
-use App\Services\Hr\EmploymentService;
-use App\Services\Hr\HrSettings;
 use App\Services\Notifier;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\EmploymentService;
+use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Trips\Models\Trip;
 use Lasabro\Trips\Models\TripAdvance;
 use Lasabro\Trips\Models\TripDeductionConsent;

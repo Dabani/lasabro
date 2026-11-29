@@ -2,12 +2,12 @@
 
 namespace App\Services\Hr\Payroll;
 
-use App\Models\Employee;
 use App\Models\PayComponent;
 use App\Models\PayEmployeeItem;
 use App\Models\PayScheme;
 use App\Models\PaySchemeAssignment;
-use App\Services\Hr\EmploymentService;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\EmploymentService;
 
 /**
  * Turns "this employee, this period" into the input of PayrollEngine, using ONLY verified configuration. Nothing is guessed:

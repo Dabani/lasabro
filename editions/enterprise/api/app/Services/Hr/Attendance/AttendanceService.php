@@ -8,20 +8,20 @@ use App\Models\AttendanceEvent;
 use App\Models\AttendanceNetwork;
 use App\Models\AttendancePeriod;
 use App\Models\AttendanceSite;
-use App\Models\Employee;
 use App\Models\Organization;
 use App\Models\PublicHoliday;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\Hr\Attendance\Import\Geo;
-use App\Services\Hr\HrSettings;
 use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\HrSettings;
 
 /**
  * Attendance and working time (Guide 5.3). Web punches use the server clock only. Raw events are never edited: the daily records are derived from them

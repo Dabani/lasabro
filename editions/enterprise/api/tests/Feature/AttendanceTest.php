@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\AttendanceDay;
 use App\Models\AttendanceEvent;
 use App\Models\AuditLog;
-use App\Models\Employee;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\Hr\Attendance\AttendanceCalculator;
@@ -16,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 
 /** Not executed in the build environment (no Laravel runtime) - run `php artisan test`. Needs Bundle 16. Times are built in the organization's own timezone, whatever it is. */

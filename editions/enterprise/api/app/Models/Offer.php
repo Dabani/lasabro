@@ -6,6 +6,8 @@ use App\Support\BelongsToOrganization;
 use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\HrGrade;
+use Lasabro\Hr\Models\HrPosition;
 
 class Offer extends Model
 {

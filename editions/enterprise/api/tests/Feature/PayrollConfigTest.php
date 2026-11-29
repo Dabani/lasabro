@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Employee;
-use App\Models\EmploymentRecord;
 use App\Models\User;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Models\EmploymentRecord;
 use Tests\TestCase;
 
 /**

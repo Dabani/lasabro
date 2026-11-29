@@ -6,7 +6,6 @@ use App\Models\Client;
 use App\Models\ClientContact;
 use App\Models\ClientIdentity;
 use App\Models\Department;
-use App\Models\Employee;
 use App\Models\LookupValue;
 use App\Models\User;
 use App\Models\UserDepartmentAssignment;
@@ -14,6 +13,7 @@ use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 
 /** Replaces the Bundle 08 version: the portal now requires two-factor by default, so these tests switch it off and PortalTest covers it. */

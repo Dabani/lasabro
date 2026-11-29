@@ -2,9 +2,9 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Models\Employee;
 use App\Services\Rules\RuleResolver;
 use Illuminate\Support\Facades\Cache;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeaveProfile;
 use Lasabro\Leave\Models\LegalLeaveRule;
 

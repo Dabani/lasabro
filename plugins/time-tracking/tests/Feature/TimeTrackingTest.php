@@ -3,12 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\ApprovalRequest;
-use App\Models\Employee;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;
 use Lasabro\TimeTracking\Models\TimeEntry;

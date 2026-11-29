@@ -2,7 +2,6 @@
 
 namespace App\Services\Hr\Payroll;
 
-use App\Models\Employee;
 use App\Models\LookupValue;
 use App\Models\PayExport;
 use App\Models\PayExportProfile;
@@ -13,6 +12,7 @@ use App\Models\User;
 use App\Services\AuditLogger;
 use App\Support\Lookup;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 
 /**
  * Payroll exports (Guide 5.6): bank-transfer file, declaration files, accounting journal, all from the STORED payslips of a locked / paid run and from a layout the accountant

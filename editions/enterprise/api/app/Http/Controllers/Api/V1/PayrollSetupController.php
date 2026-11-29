@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\LookupType;
 use App\Models\LookupValue;
 use App\Models\PayComponent;
@@ -21,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 
 /**
  * Payroll configuration (Guide 5.6): components, statutory schemes with effective-dated versions and bands, category assignments with approved exceptions,

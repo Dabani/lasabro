@@ -6,8 +6,6 @@ use App\Models\Applicant;
 use App\Models\ApplicantStageHistory;
 use App\Models\AppNotification;
 use App\Models\ApprovalRequest;
-use App\Models\Employee;
-use App\Models\HrGrade;
 use App\Models\Interview;
 use App\Models\Membership;
 use App\Models\Offer;
@@ -21,12 +19,16 @@ use App\Models\User;
 use App\Models\Vacancy;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
-use App\Services\MoneyService;
 use App\Support\Html;
 use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Models\HrGrade;
+use Lasabro\Hr\Services\EmploymentService;
+use Lasabro\Hr\Services\HrSettings;
+use Lasabro\Hr\Services\MoneyService;
 
 /**
  * Recruitment (Guide 5.1): requisition -> approval -> vacancy -> applicants -> screening -> interviews and scorecards ->

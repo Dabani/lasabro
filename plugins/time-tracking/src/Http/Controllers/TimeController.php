@@ -3,12 +3,12 @@
 namespace Lasabro\TimeTracking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Rules\RichTextMin;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Services\SettingsService;
 use Illuminate\Http\Request;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use Lasabro\Projects\Services\ProjectAccess;

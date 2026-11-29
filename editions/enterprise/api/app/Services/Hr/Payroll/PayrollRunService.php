@@ -2,7 +2,6 @@
 
 namespace App\Services\Hr\Payroll;
 
-use App\Models\Employee;
 use App\Models\LookupValue;
 use App\Models\PayComponent;
 use App\Models\PayPayslip;
@@ -17,12 +16,13 @@ use App\Models\PayScheme;
 use App\Models\PublicHoliday;
 use App\Models\User;
 use App\Services\AuditLogger;
-use App\Services\Hr\HrSettings;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\HrSettings;
 
 /**
  * Payroll runs (Guide 5.6.1). Draft -> Calculated -> Reviewed -> Approved (Finance, then the MD where required) -> Locked -> Paid -> Declared, with different

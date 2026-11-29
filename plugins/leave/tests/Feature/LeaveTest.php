@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Employee;
 use App\Models\User;
 use App\Services\Hr\Attendance\LeaveLookup;
 use App\Support\Lookup;
@@ -10,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeaveLedgerEntry;
 use Lasabro\Leave\Models\LeaveRequest;
 use Lasabro\Leave\Models\LeaveRequestDay;

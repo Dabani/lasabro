@@ -4,7 +4,6 @@ namespace Lasabro\Trips\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\FileResource;
-use App\Models\Employee;
 use App\Models\FileAsset;
 use App\Models\LookupType;
 use App\Services\Approvals\ApprovalEngine;
@@ -15,6 +14,7 @@ use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Trips\Models\Trip;
 use Lasabro\Trips\Models\TripAdvance;
 use Lasabro\Trips\Models\TripBooking;

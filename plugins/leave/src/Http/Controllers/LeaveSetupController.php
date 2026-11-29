@@ -3,7 +3,6 @@
 namespace Lasabro\Leave\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\LegalParameter;
 use App\Models\LookupType;
 use App\Models\RuleVersion;
@@ -15,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeavePeriod;
 use Lasabro\Leave\Models\LeaveProfile;
 use Lasabro\Leave\Models\LeaveTypeSetting;

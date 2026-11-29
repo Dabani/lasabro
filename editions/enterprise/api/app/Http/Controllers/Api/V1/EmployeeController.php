@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\EmployeeResource;
-use App\Models\Employee;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;
@@ -12,6 +11,7 @@ use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 
 /** Canonical person record. Every query is department-scoped (visibleTo); sensitive fields have their own audited endpoint. */
 class EmployeeController extends Controller

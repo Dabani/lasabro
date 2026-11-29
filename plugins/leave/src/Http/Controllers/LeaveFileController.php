@@ -4,7 +4,6 @@ namespace Lasabro\Leave\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\FileResource;
-use App\Models\Employee;
 use App\Models\FileAsset;
 use App\Services\AuditLogger;
 use App\Services\FileAccess;
@@ -12,6 +11,7 @@ use App\Services\FileService;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
+use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeaveRequest;
 
 /**

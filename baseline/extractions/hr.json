@@ -1,0 +1,202 @@
+{
+  "plugin": "Lasabro.Hr",
+  "moved": {
+    "App\\Console\\Commands\\HrApplyEffective": "Lasabro\\Hr\\Console\\HrApplyEffective",
+    "App\\Console\\Commands\\HrSendReminders": "Lasabro\\Hr\\Console\\HrSendReminders",
+    "App\\Http\\Controllers\\Api\\V1\\EmploymentController": "Lasabro\\Hr\\Http\\Controllers\\EmploymentController",
+    "App\\Http\\Controllers\\Api\\V1\\HrStructureController": "Lasabro\\Hr\\Http\\Controllers\\HrStructureController",
+    "App\\Http\\Controllers\\Api\\V1\\ReviewController": "Lasabro\\Hr\\Http\\Controllers\\ReviewController",
+    "App\\Models\\Employee": "Lasabro\\Hr\\Models\\Employee",
+    "App\\Models\\EmploymentRecord": "Lasabro\\Hr\\Models\\EmploymentRecord",
+    "App\\Models\\HrGrade": "Lasabro\\Hr\\Models\\HrGrade",
+    "App\\Models\\HrPosition": "Lasabro\\Hr\\Models\\HrPosition",
+    "App\\Models\\HrProgressionCriterion": "Lasabro\\Hr\\Models\\HrProgressionCriterion",
+    "App\\Models\\HrReminderLog": "Lasabro\\Hr\\Models\\HrReminderLog",
+    "App\\Models\\HrSetting": "Lasabro\\Hr\\Models\\HrSetting",
+    "App\\Models\\PerformanceReview": "Lasabro\\Hr\\Models\\PerformanceReview",
+    "App\\Models\\ReviewCycle": "Lasabro\\Hr\\Models\\ReviewCycle",
+    "App\\Observers\\EmployeeObserver": "Lasabro\\Hr\\Observers\\EmployeeObserver",
+    "App\\Services\\Hr\\CareerPath": "Lasabro\\Hr\\Services\\CareerPath",
+    "App\\Services\\Hr\\EmploymentApprovalHandler": "Lasabro\\Hr\\Services\\EmploymentApprovalHandler",
+    "App\\Services\\Hr\\EmploymentService": "Lasabro\\Hr\\Services\\EmploymentService",
+    "App\\Services\\Hr\\HrReminders": "Lasabro\\Hr\\Services\\HrReminders",
+    "App\\Services\\Hr\\HrSettings": "Lasabro\\Hr\\Services\\HrSettings",
+    "App\\Services\\MoneyService": "Lasabro\\Hr\\Services\\MoneyService",
+    "Database\\Seeders\\HrSeeder": "Lasabro\\Hr\\Database\\Seeders\\HrSeeder"
+  },
+  "host_dependencies": {
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Http\\Resources\\Api\\V1": [
+      "EmployeeResource"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ],
+    "App\\Support": [
+      "BelongsToOrganization",
+      "HasDepartmentScope",
+      "HasGeneratedCode",
+      "Lookup",
+      "LookupRule"
+    ],
+    "App\\Models": [
+      "AppNotification",
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "AuditLog",
+      "Department",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "Membership",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Models\\AttendanceCorrection.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\AttendanceDay.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\AttendanceDeviceCode.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\AttendanceEvent.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\Interview.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\Offer.php": [
+      "Lasabro\\Hr\\Models\\HrGrade",
+      "Lasabro\\Hr\\Models\\HrPosition"
+    ],
+    "app\\Models\\OnboardingItem.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\PayEmployeeItem.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\PayPayslip.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\PayRunInput.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\PaySchemeAssignment.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\Requisition.php": [
+      "Lasabro\\Hr\\Models\\HrPosition"
+    ],
+    "app\\Models\\ScheduleAssignment.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Models\\Scorecard.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Providers\\HrServiceProvider.php": [
+      "Lasabro\\Hr\\Console\\HrApplyEffective",
+      "Lasabro\\Hr\\Console\\HrSendReminders",
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Observers\\EmployeeObserver",
+      "Lasabro\\Hr\\Services\\EmploymentApprovalHandler"
+    ],
+    "app\\Services\\Approvals\\ApprovalEngine.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Services\\Hr\\RecruitmentService.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Models\\HrGrade",
+      "Lasabro\\Hr\\Services\\EmploymentService",
+      "Lasabro\\Hr\\Services\\HrSettings",
+      "Lasabro\\Hr\\Services\\MoneyService"
+    ],
+    "app\\Services\\Hr\\Attendance\\AttendanceImporter.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Services\\HrSettings"
+    ],
+    "app\\Services\\Hr\\Attendance\\AttendanceService.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Services\\HrSettings"
+    ],
+    "app\\Services\\Hr\\Payroll\\PayrollConfigResolver.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Services\\EmploymentService"
+    ],
+    "app\\Services\\Hr\\Payroll\\PayrollDryRun.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Services\\Hr\\Payroll\\PayrollExportService.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Services\\Hr\\Payroll\\PayrollRunService.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Services\\HrSettings"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\AttendanceController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\AttendanceSetupController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\EmployeeController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\InterviewController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\OnboardingController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\PayrollSetupController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\PayslipSelfController.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "app\\Http\\Controllers\\Api\\V1\\RecruitmentController.php": [
+      "Lasabro\\Hr\\Services\\HrSettings"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Hr\\Database\\Seeders\\HrSeeder"
+    ],
+    "tests\\Feature\\AttendanceImportProfilesTest.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "tests\\Feature\\AttendanceTest.php": [
+      "Lasabro\\Hr\\Models\\Employee"
+    ],
+    "tests\\Feature\\PayrollConfigTest.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Models\\EmploymentRecord"
+    ],
+    "tests\\Feature\\PayrollExportApiTest.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Models\\EmploymentRecord"
+    ],
+    "tests\\Feature\\PayrollRunTest.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Models\\EmploymentRecord"
+    ],
+    "tests\\Feature\\RecruitmentTest.php": [
+      "Lasabro\\Hr\\Models\\Employee",
+      "Lasabro\\Hr\\Models\\EmploymentRecord"
+    ],
+    "tests\\Unit\\CopsPureLogicTest.php": [
+      "Lasabro\\Hr\\Services\\MoneyService"
+    ]
+  }
+}

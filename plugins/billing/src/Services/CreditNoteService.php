@@ -5,12 +5,12 @@ namespace Lasabro\Billing\Services;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
-use App\Services\MoneyService;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Billing\Models\CreditNote;
 use Lasabro\Billing\Models\Invoice;
+use Lasabro\Hr\Services\MoneyService;
 
 /** Issued invoices are corrected only by credit notes (or authorised adjustments), each approved by someone other than its author. */
 class CreditNoteService

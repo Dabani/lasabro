@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Models\Applicant;
 use App\Models\AppNotification;
 use App\Models\AuditLog;
-use App\Models\Employee;
-use App\Models\EmploymentRecord;
 use App\Models\OnboardingItem;
 use App\Models\Requisition;
 use App\Models\User;
@@ -16,6 +14,8 @@ use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Models\EmploymentRecord;
 use Tests\TestCase;
 
 /** Not executed in the build environment (no Laravel runtime) - run `php artisan test`. Needs Bundle 15 (routes/recruitment.php, HrRecruitmentSeeder). */

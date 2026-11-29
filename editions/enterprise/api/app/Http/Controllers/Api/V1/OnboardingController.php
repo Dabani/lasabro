@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\OnboardingItem;
 use App\Models\OnboardingTemplateItem;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Models\Employee;
 
 /** Onboarding checklist template (HR) and each new employee's checklist, generated at conversion. */
 class OnboardingController extends Controller

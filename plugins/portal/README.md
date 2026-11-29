@@ -2,7 +2,7 @@
 
 Separate sign-in for external clients with two-factor authentication, and the screens through which they follow projects, files and invoices.
 
-> **Dependency notice:** Lasabro.Portal requires **Lasabro.Core** `^1.0`, **Lasabro.Clients** `^1.0`, **Lasabro.Files** `^1.0`, **Lasabro.Billing** `^1.0`, **Lasabro.Projects** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Clients, Lasabro.Files, Lasabro.Billing, Lasabro.Projects are installed and active.
+> **Dependency notice:** Lasabro.Portal requires **Lasabro.Core** `^1.0`, **Lasabro.Clients** `^1.0`, **Lasabro.Files** `^1.0`, **Lasabro.Billing** `^1.0`, **Lasabro.Projects** `^1.0`, **Lasabro.Hr** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Clients, Lasabro.Files, Lasabro.Billing, Lasabro.Projects, Lasabro.Hr are installed and active.
 
 ## Install
 

@@ -2,7 +2,7 @@
 
 Invoices from approved time and fixed fees, payments, credit notes, tax rates, PDF documents and overdue reminders.
 
-> **Dependency notice:** Lasabro.Billing requires **Lasabro.Core** `^1.0`, **Lasabro.Approvals** `^1.0`, **Lasabro.Clients** `^1.0`, **Lasabro.Rules** `^1.0`, **Lasabro.Projects** `^1.0`, **Lasabro.TimeTracking** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Approvals, Lasabro.Clients, Lasabro.Rules, Lasabro.Projects, Lasabro.TimeTracking are installed and active.
+> **Dependency notice:** Lasabro.Billing requires **Lasabro.Core** `^1.0`, **Lasabro.Approvals** `^1.0`, **Lasabro.Clients** `^1.0`, **Lasabro.Rules** `^1.0`, **Lasabro.Projects** `^1.0`, **Lasabro.TimeTracking** `^1.0`, **Lasabro.Hr** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Approvals, Lasabro.Clients, Lasabro.Rules, Lasabro.Projects, Lasabro.TimeTracking, Lasabro.Hr are installed and active.
 
 ## Install
 

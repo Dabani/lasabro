@@ -2,7 +2,7 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Services\MoneyService;
+use Lasabro\Hr\Services\MoneyService;
 
 /**
  * The company leave policy is not stored here: it is a rule set in the "leave" domain of the shared rules engine (Guide 3.7), so it is versioned,

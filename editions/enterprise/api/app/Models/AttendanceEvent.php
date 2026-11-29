@@ -6,6 +6,7 @@ use App\Casts\UtcDateTime;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\Employee;
 use LogicException;
 
 /** A raw clock event. Append-only: it is never edited or deleted (corrections are separate, approved records). */

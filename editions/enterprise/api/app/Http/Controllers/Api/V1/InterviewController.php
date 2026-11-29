@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Applicant;
-use App\Models\Employee;
 use App\Models\Interview;
 use App\Services\Hr\RecruitmentService;
 use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Models\Employee;
 
 /** Interviews, panels and scorecards. A panelist sees the other scorecards only after submitting their own (independent judgement). */
 class InterviewController extends Controller

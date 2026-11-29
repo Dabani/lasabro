@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\AttendanceDay;
 use App\Models\AttendanceEvent;
-use App\Models\Employee;
 use App\Models\User;
 use App\Services\Hr\Attendance\AttendanceCalculator;
 use App\Services\Hr\Attendance\AttendanceService;
@@ -14,6 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 
 /** Not executed in the build environment (no Laravel runtime) - run `php artisan test`. Needs bundle 16a. Excel fixtures are in tests/fixtures/attendance. */

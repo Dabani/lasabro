@@ -8,12 +8,12 @@ use App\Models\Requisition;
 use App\Models\Vacancy;
 use App\Rules\RichTextMin;
 use App\Services\AuditLogger;
-use App\Services\Hr\HrSettings;
 use App\Services\Hr\RecruitmentService;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Services\HrSettings;
 
 /** Requisitions, vacancies and recruitment settings (Guide 5.1). */
 class RecruitmentController extends Controller

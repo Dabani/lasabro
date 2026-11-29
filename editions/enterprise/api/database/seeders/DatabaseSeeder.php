@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use Lasabro\Archive\Database\Seeders\ArchiveSeeder;
 use Lasabro\Billing\Database\Seeders\BillingSeeder;
 use Lasabro\Compliance\Database\Seeders\ComplianceSeeder;
+use Lasabro\Hr\Database\Seeders\HrSeeder;
 use Lasabro\Leave\Database\Seeders\HrLeaveSeeder;
 use Lasabro\Meetings\Database\Seeders\EventsExpensesSeeder;
 use Lasabro\Meetings\Database\Seeders\EventsSeeder;

@@ -2,7 +2,7 @@
 
 namespace App\Services\Hr\Payroll;
 
-use App\Models\Employee;
+use Lasabro\Hr\Models\Employee;
 
 /** Dry run (Guide 5.6.1): the full calculation for one employee and one period, with NOTHING written to a payroll table. */
 class PayrollDryRun

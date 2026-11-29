@@ -2,20 +2,20 @@
 
 namespace App\Providers;
 
-use App\Console\Commands\HrApplyEffective;
 use App\Console\Commands\HrAttendanceClose;
 use App\Console\Commands\HrRetentionReview;
-use App\Console\Commands\HrSendReminders;
-use App\Models\Employee;
-use App\Observers\EmployeeObserver;
 use App\Services\Hr\Attendance\CorrectionApprovalHandler;
 use App\Services\Hr\Attendance\LeaveLookup;
 use App\Services\Hr\Attendance\NullLeaveLookup;
-use App\Services\Hr\EmploymentApprovalHandler;
 use App\Services\Hr\RequisitionApprovalHandler;
 use App\Services\Hr\SelectionApprovalHandler;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
+use Lasabro\Hr\Console\HrApplyEffective;
+use Lasabro\Hr\Console\HrSendReminders;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Observers\EmployeeObserver;
+use Lasabro\Hr\Services\EmploymentApprovalHandler;
 
 /** Approval handler and permission, code prefixes, hire observer, daily jobs. */
 class HrServiceProvider extends ServiceProvider

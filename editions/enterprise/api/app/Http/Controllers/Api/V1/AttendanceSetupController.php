@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\AttendanceNetwork;
 use App\Models\AttendanceSite;
-use App\Models\Employee;
 use App\Models\PublicHoliday;
 use App\Models\ScheduleAssignment;
 use App\Models\ScheduleDay;
@@ -20,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
 
 /** Working-time setup: shifts, schedules and their assignments, one-day overrides, public holidays, allowed networks. Nothing here is pre-filled. */
 class AttendanceSetupController extends Controller

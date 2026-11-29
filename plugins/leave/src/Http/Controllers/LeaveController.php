@@ -3,16 +3,16 @@
 namespace Lasabro\Leave\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\LookupType;
 use App\Rules\RichTextMin;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\Hr\Attendance\AttendanceService;
-use App\Services\Hr\HrSettings;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Leave\Models\LeaveLedgerEntry;
 use Lasabro\Leave\Models\LeaveRequest;
 use Lasabro\Leave\Models\LeaveTypeSetting;

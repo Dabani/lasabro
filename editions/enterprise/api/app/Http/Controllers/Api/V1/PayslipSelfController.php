@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\PayPayslip;
 use App\Services\AuditLogger;
 use App\Services\Hr\Payroll\PayslipPdf;
 use App\Services\Hr\Payroll\PayslipPresenter;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
+use Lasabro\Hr\Models\Employee;
 
 /**
  * Employee self-service (perm hr.payslip.own): an employee sees ONLY their own payslips, and only once the run is paid (or declared), never a draft or a calculation in progress.

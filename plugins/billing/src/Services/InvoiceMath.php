@@ -2,7 +2,7 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Services\MoneyService;
+use Lasabro\Hr\Services\MoneyService;
 
 /**
  * Pure invoice arithmetic (unit-tested). Rounding happens once, here, at invoice generation - never in the timer or timesheet layers.

@@ -7,7 +7,6 @@ use App\Models\AttendanceCorrection;
 use App\Models\AttendanceDay;
 use App\Models\AttendanceEvent;
 use App\Models\AttendancePeriod;
-use App\Models\Employee;
 use App\Rules\RichTextMin;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\Hr\Attendance\AttendanceCalculator;
@@ -18,6 +17,7 @@ use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Hr\Models\Employee;
 
 /** Clocking, my attendance, team attendance and corrections (Guide 5.3). */
 class AttendanceController extends Controller

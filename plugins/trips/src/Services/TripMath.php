@@ -2,8 +2,8 @@
 
 namespace Lasabro\Trips\Services;
 
-use App\Services\MoneyService;
 use DateTimeImmutable;
+use Lasabro\Hr\Services\MoneyService;
 
 /** Business-trip arithmetic (Guide 5.5). Pure: rates, dates and amounts come in as arguments; no rate is built in. Money is a decimal string, never a float. */
 final class TripMath

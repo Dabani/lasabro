@@ -2,14 +2,14 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Models\Employee;
 use App\Models\Organization;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Hr\Attendance\AttendanceService;
-use App\Services\Hr\HrSettings;
 use App\Support\Lookup;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Leave\Models\LeaveLedgerEntry;
 use Lasabro\Leave\Models\LeaveRequest;
 use Lasabro\Leave\Models\LeaveTypeSetting;

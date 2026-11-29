@@ -6,7 +6,6 @@ use App\Models\AttendanceDeviceCode;
 use App\Models\AttendanceEvent;
 use App\Models\AttendanceImport;
 use App\Models\AttendanceImportProfile;
-use App\Models\Employee;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Hr\Attendance\Import\CellParser;
@@ -14,10 +13,11 @@ use App\Services\Hr\Attendance\Import\ColumnRef;
 use App\Services\Hr\Attendance\Import\ImportFileException;
 use App\Services\Hr\Attendance\Import\ImportMapper;
 use App\Services\Hr\Attendance\Import\SpreadsheetReader;
-use App\Services\Hr\HrSettings;
 use App\Support\Lookup;
 use DateTimeImmutable;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Hr\Models\Employee;
+use Lasabro\Hr\Services\HrSettings;
 
 /**
  * Imports clock punches from any file (Excel, OpenDocument, HTML table, CSV) following an import profile (see Import\ImportMapper): which sheet, where the header is,
