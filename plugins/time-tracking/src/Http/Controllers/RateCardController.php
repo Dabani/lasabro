@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\TimeTracking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\LookupValue;
-use App\Models\RateCard;
-use App\Models\RateCardLine;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\LookupRule;
@@ -13,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Projects\Models\Project;
+use Lasabro\TimeTracking\Models\RateCard;
+use Lasabro\TimeTracking\Models\RateCardLine;
 
 /** Billing rates are confidential: rates.view / rates.manage only. Every change is audited and lines are effective-dated, never overwritten. */
 class RateCardController extends Controller

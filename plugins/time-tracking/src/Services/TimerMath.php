@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Time;
+namespace Lasabro\TimeTracking\Services;
 
 /**
  * Pure time arithmetic (unit-tested). A segment is ['start' => 'Y-m-d H:i:s' UTC, 'end' => 'Y-m-d H:i:s'|null].

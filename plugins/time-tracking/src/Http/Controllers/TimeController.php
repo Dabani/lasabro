@@ -1,22 +1,22 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\TimeTracking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
-use App\Models\TimeEntry;
-use App\Models\Timesheet;
 use App\Rules\RichTextMin;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Services\SettingsService;
-use App\Services\Time\TimerMath;
-use App\Services\Time\TimeService;
-use App\Services\Time\TimesheetService;
 use Illuminate\Http\Request;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use Lasabro\Projects\Services\ProjectAccess;
+use Lasabro\TimeTracking\Models\TimeEntry;
+use Lasabro\TimeTracking\Models\Timesheet;
+use Lasabro\TimeTracking\Services\TimerMath;
+use Lasabro\TimeTracking\Services\TimeService;
+use Lasabro\TimeTracking\Services\TimesheetService;
 
 class TimeController extends Controller
 {

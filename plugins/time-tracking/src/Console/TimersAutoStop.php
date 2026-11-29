@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Console\Commands;
+namespace Lasabro\TimeTracking\Console;
 
 use App\Models\Organization;
 use App\Services\OrganizationContext;
-use App\Services\Time\TimeService;
 use Illuminate\Console\Command;
+use Lasabro\TimeTracking\Services\TimeService;
 
 class TimersAutoStop extends Command
 {

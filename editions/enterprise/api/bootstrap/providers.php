@@ -9,13 +9,12 @@ use App\Providers\LasabroHostServiceProvider;
 use App\Providers\MeetingsServiceProvider;
 use App\Providers\PayrollServiceProvider;
 use App\Providers\PortalServiceProvider;
-use App\Providers\TimeServiceProvider;
 use Lasabro\Projects\ProjectsServiceProvider;
+use Lasabro\TimeTracking\TimeServiceProvider;
 
 return [
     PortalServiceProvider::class,
     BillingServiceProvider::class,
-    TimeServiceProvider::class,
     ProjectsServiceProvider::class,
     CopsFoundationServiceProvider::class,
     AppServiceProvider::class,

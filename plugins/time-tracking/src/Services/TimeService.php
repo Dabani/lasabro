@@ -1,10 +1,7 @@
 <?php
 
-namespace App\Services\Time;
+namespace Lasabro\TimeTracking\Services;
 
-use App\Models\TimeEntry;
-use App\Models\TimeEntrySegment;
-use App\Models\Timesheet;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
@@ -17,6 +14,9 @@ use Illuminate\Validation\ValidationException;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use Lasabro\Projects\Services\ProjectAccess;
+use Lasabro\TimeTracking\Models\TimeEntry;
+use Lasabro\TimeTracking\Models\TimeEntrySegment;
+use Lasabro\TimeTracking\Models\Timesheet;
 
 /**
  * Persistent server-side timer and manual time. Start / pause / resume / stop are stored as segments with UTC timestamps,

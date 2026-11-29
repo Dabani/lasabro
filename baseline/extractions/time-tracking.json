@@ -1,0 +1,83 @@
+{
+  "plugin": "Lasabro.TimeTracking",
+  "moved": {
+    "App\\Console\\Commands\\TimersAutoStop": "Lasabro\\TimeTracking\\Console\\TimersAutoStop",
+    "App\\Http\\Controllers\\Api\\V1\\RateCardController": "Lasabro\\TimeTracking\\Http\\Controllers\\RateCardController",
+    "App\\Http\\Controllers\\Api\\V1\\TimeController": "Lasabro\\TimeTracking\\Http\\Controllers\\TimeController",
+    "App\\Models\\RateCard": "Lasabro\\TimeTracking\\Models\\RateCard",
+    "App\\Models\\RateCardLine": "Lasabro\\TimeTracking\\Models\\RateCardLine",
+    "App\\Models\\TimeEntry": "Lasabro\\TimeTracking\\Models\\TimeEntry",
+    "App\\Models\\TimeEntrySegment": "Lasabro\\TimeTracking\\Models\\TimeEntrySegment",
+    "App\\Models\\Timesheet": "Lasabro\\TimeTracking\\Models\\Timesheet",
+    "App\\Providers\\TimeServiceProvider": "Lasabro\\TimeTracking\\TimeServiceProvider",
+    "App\\Services\\Time\\RateMatcher": "Lasabro\\TimeTracking\\Services\\RateMatcher",
+    "App\\Services\\Time\\RateResolver": "Lasabro\\TimeTracking\\Services\\RateResolver",
+    "App\\Services\\Time\\TimeService": "Lasabro\\TimeTracking\\Services\\TimeService",
+    "App\\Services\\Time\\TimerMath": "Lasabro\\TimeTracking\\Services\\TimerMath",
+    "App\\Services\\Time\\TimesheetApprovalHandler": "Lasabro\\TimeTracking\\Services\\TimesheetApprovalHandler",
+    "App\\Services\\Time\\TimesheetService": "Lasabro\\TimeTracking\\Services\\TimesheetService",
+    "Database\\Seeders\\TimeSeeder": "Lasabro\\TimeTracking\\Database\\Seeders\\TimeSeeder"
+  },
+  "host_dependencies": {
+    "App\\Support": [
+      "BelongsToOrganization",
+      "Html",
+      "Lookup",
+      "LookupRule"
+    ],
+    "App\\Models": [
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "Employee",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "Notifier",
+      "OrganizationContext",
+      "SettingsService"
+    ],
+    "App\\Rules": [
+      "RichTextMin"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Models\\InvoiceLineSource.php": [
+      "Lasabro\\TimeTracking\\Models\\TimeEntry"
+    ],
+    "app\\Services\\Billing\\InvoiceService.php": [
+      "Lasabro\\TimeTracking\\Models\\RateCard",
+      "Lasabro\\TimeTracking\\Models\\RateCardLine",
+      "Lasabro\\TimeTracking\\Models\\TimeEntry",
+      "Lasabro\\TimeTracking\\Services\\RateResolver"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\TimeTracking\\Database\\Seeders\\TimeSeeder"
+    ],
+    "tests\\Feature\\BillingTest.php": [
+      "Lasabro\\TimeTracking\\Models\\RateCard",
+      "Lasabro\\TimeTracking\\Models\\RateCardLine",
+      "Lasabro\\TimeTracking\\Models\\TimeEntry"
+    ],
+    "tests\\Feature\\PolishTest.php": [
+      "Lasabro\\TimeTracking\\Models\\Timesheet"
+    ],
+    "bootstrap\\providers.php": [
+      "Lasabro\\TimeTracking\\TimeServiceProvider"
+    ]
+  }
+}

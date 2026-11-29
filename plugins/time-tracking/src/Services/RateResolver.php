@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services\Time;
+namespace Lasabro\TimeTracking\Services;
 
-use App\Models\RateCardLine;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;
+use Lasabro\TimeTracking\Models\RateCardLine;
 
 /** Hourly rate for one person on one task at a date, from the project's rate card. null = no rate (never guessed). Used by invoicing. */
 class RateResolver

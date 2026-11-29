@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'timer_auto_stopped' => [
+        'title' => 'Kipima muda kimesimamishwa kiotomatiki',
+        'body' => 'Kipima muda chako kwenye :title kilizidi saa :hours na kimesimamishwa. Tafadhali rekebisha rekodi kabla ya kuwasilisha karatasi ya saa.',
+    ],
+];

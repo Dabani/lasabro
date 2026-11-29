@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Time;
+namespace Lasabro\TimeTracking\Services;
 
 /**
  * Pure rate-card line selection (unit-tested). A line:

@@ -147,10 +147,6 @@ return [
     ],
     // COPS Phase 1
     // COPS Phase 2a
-    'timer_auto_stopped' => [
-        'title' => 'Timer stopped automatically',
-        'body' => 'Your timer on :title ran past :hours hours and was stopped. Please correct the entry before submitting your timesheet.',
-    ],
     // COPS Phase 2b
     'invoice_overdue' => [
         'title' => 'Invoice overdue: :title',

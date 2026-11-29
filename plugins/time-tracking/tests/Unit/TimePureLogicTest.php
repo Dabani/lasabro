@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Services\Time\RateMatcher;
-use App\Services\Time\TimerMath;
+use Lasabro\TimeTracking\Services\RateMatcher;
+use Lasabro\TimeTracking\Services\TimerMath;
 use PHPUnit\Framework\TestCase;
 
 class TimePureLogicTest extends TestCase

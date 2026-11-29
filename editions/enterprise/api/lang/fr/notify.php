@@ -147,10 +147,6 @@ return [
     ],
     // COPS Phase 1
     // COPS Phase 2a
-    'timer_auto_stopped' => [
-        'title' => 'Chronomètre arrêté automatiquement',
-        'body' => 'Votre chronomètre sur :title a dépassé :hours heures et a été arrêté. Corrigez l\'entrée avant de soumettre votre feuille de temps.',
-    ],
     // COPS Phase 2b
     'invoice_overdue' => [
         'title' => 'Facture en retard : :title',

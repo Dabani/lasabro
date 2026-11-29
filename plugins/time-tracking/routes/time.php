@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\V1;
 use Illuminate\Support\Facades\Route;
+use Lasabro\TimeTracking\Http\Controllers as V1;
 
 /* Routes - required inside the authenticated "org.context" group by apply-bundle-10.py. */
 Route::middleware('perm:time.track')->group(function () {

@@ -1,0 +1,46 @@
+{
+    "name": "lasabro/time-tracking",
+    "description": "Timers and manual time entries, weekly timesheets with approval, rate cards and time reports.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\TimeTracking\\": "src/",
+            "Lasabro\\TimeTracking\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.TimeTracking",
+            "title": "Time tracking",
+            "tier": "domain",
+            "provider": "Lasabro\\TimeTracking\\TimeServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Approvals": "^1.0",
+                "Lasabro.Hr": "^1.0",
+                "Lasabro.Projects": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu"
+            ]
+        }
+    }
+}

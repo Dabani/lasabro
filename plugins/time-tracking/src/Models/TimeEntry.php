@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\TimeTracking\Models;
 
+use App\Models\LookupValue;
+use App\Models\User;
 use App\Support\BelongsToOrganization;
 use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;

@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Providers;
+namespace Lasabro\TimeTracking;
 
-use App\Console\Commands\TimersAutoStop;
-use App\Services\Time\TimesheetApprovalHandler;
 use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Support\ServiceProvider;
+use Lasabro\Framework\PluginServiceProvider;
+use Lasabro\TimeTracking\Console\TimersAutoStop;
+use Lasabro\TimeTracking\Services\TimesheetApprovalHandler;
 
 /** Timesheet approval handler and the timer auto-stop job. */
-class TimeServiceProvider extends ServiceProvider
+class TimeServiceProvider extends PluginServiceProvider
 {
-    public function boot(): void
+    protected function bootPlugin(): void
     {
         config(['cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['timesheet' => TimesheetApprovalHandler::class])]);
         $this->commands([TimersAutoStop::class]);

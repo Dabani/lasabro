@@ -6,22 +6,22 @@ use App\Models\Invoice;
 use App\Models\InvoiceLine;
 use App\Models\InvoiceLineSource;
 use App\Models\LookupValue;
-use App\Models\RateCard;
-use App\Models\RateCardLine;
 use App\Models\TaxRate;
-use App\Models\TimeEntry;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\MoneyService;
 use App\Services\Rules\RuleResolver;
 use App\Services\SettingsService;
-use App\Services\Time\RateResolver;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Projects\Models\Milestone;
 use Lasabro\Projects\Models\Project;
+use Lasabro\TimeTracking\Models\RateCard;
+use Lasabro\TimeTracking\Models\RateCardLine;
+use Lasabro\TimeTracking\Models\TimeEntry;
+use Lasabro\TimeTracking\Services\RateResolver;
 
 class InvoiceService
 {

@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'timer_auto_stopped' => [
+        'title' => 'Chronomètre arrêté automatiquement',
+        'body' => 'Votre chronomètre sur :title a dépassé :hours heures et a été arrêté. Corrigez l\'entrée avant de soumettre votre feuille de temps.',
+    ],
+];

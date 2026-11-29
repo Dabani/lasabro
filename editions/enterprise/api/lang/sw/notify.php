@@ -147,10 +147,6 @@ return [
     ],
     // COPS Phase 1
     // COPS Phase 2a
-    'timer_auto_stopped' => [
-        'title' => 'Kipima muda kimesimamishwa kiotomatiki',
-        'body' => 'Kipima muda chako kwenye :title kilizidi saa :hours na kimesimamishwa. Tafadhali rekebisha rekodi kabla ya kuwasilisha karatasi ya saa.',
-    ],
     // COPS Phase 2b
     'invoice_overdue' => [
         'title' => 'Ankara imechelewa: :title',

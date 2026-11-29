@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\TimeTracking\Models;
 
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;

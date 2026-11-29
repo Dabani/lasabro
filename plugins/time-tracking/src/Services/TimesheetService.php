@@ -1,10 +1,8 @@
 <?php
 
-namespace App\Services\Time;
+namespace Lasabro\TimeTracking\Services;
 
 use App\Models\Employee;
-use App\Models\TimeEntry;
-use App\Models\Timesheet;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
@@ -13,6 +11,8 @@ use App\Support\Lookup;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\TimeTracking\Models\TimeEntry;
+use Lasabro\TimeTracking\Models\Timesheet;
 
 /** Weekly timesheets (Monday-Sunday in the organization's timezone), approved through the Phase 0 approval engine. */
 class TimesheetService
