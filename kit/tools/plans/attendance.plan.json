@@ -1,0 +1,148 @@
+{
+  "id": "Lasabro.Attendance",
+  "slug": "attendance",
+  "namespace": "Attendance",
+  "title": "Attendance",
+  "tier": "domain",
+  "description": "Clocking from web, kiosk and imports, shifts and schedules, holidays, corrections with approval, day validation and the daily absence close; exposes the leave lookup contract.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Approvals": "^1.0",
+    "Lasabro.Hr": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu"
+  ],
+  "menu": [
+    "people.attendance_clock",
+    "people.attendance_import",
+    "people.attendance_setup",
+    "people.attendance_team"
+  ],
+  "classes": [
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "AttendanceAdminController",
+        "AttendanceController",
+        "AttendanceImportController",
+        "AttendanceSetupController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Models",
+      "include": [
+        "AttendanceCorrection",
+        "AttendanceDay",
+        "AttendanceDeviceCode",
+        "AttendanceEvent",
+        "AttendanceImport",
+        "AttendanceImportProfile",
+        "AttendanceImportSlot",
+        "AttendanceNetwork",
+        "AttendancePeriod",
+        "AttendanceSite",
+        "PublicHoliday",
+        "ScheduleAssignment",
+        "ScheduleDay",
+        "Shift",
+        "ShiftOverride",
+        "WorkSchedule"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Services/Hr/Attendance",
+      "include": [
+        "AttendanceCalculator",
+        "AttendanceImporter",
+        "AttendanceService",
+        "Cidr",
+        "CorrectionApprovalHandler",
+        "EventPairer",
+        "LeaveLookup",
+        "NullLeaveLookup",
+        "ScheduleResolver"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Services/Hr/Attendance/Import",
+      "include": [
+        "CellParser",
+        "ColumnRef",
+        "DirectionMap",
+        "Geo",
+        "ImportFileException",
+        "ImportMapper",
+        "SpreadsheetReader"
+      ],
+      "to": "src/Services/Import",
+      "ns": "Services\\Import"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "HrAttendanceClose"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "HrAttendanceSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "AttendanceServiceProvider",
+    "commands": [
+      "HrAttendanceClose"
+    ],
+    "doc": "Attendance correction approval handler and permission, the shift code prefix, the default leave lookup (Lasabro.Leave replaces it) and the daily absence close.",
+    "uses": [
+      "App\\Services\\Hr\\Attendance\\CorrectionApprovalHandler",
+      "App\\Services\\Hr\\Attendance\\LeaveLookup",
+      "App\\Services\\Hr\\Attendance\\NullLeaveLookup",
+      "Illuminate\\Console\\Scheduling\\Schedule"
+    ],
+    "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['attendance_correction' => CorrectionApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['attendance_correction' => 'hr.attendance.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['shift' => 'SHF']),\n]);\n$this->app->bindIf(LeaveLookup::class, NullLeaveLookup::class);       // Lasabro.Leave rebinds this to its own implementation\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-attendance-close')->dailyAt('02:30')->withoutOverlapping();     // UTC: detects absences of the last completed days\n});"
+  },
+  "routes": {
+    "files": [
+      "routes/attendance.php"
+    ]
+  },
+  "migrations": [
+    "2026_11_12_000001_create_hr_attendance_tables.php",
+    "2026_11_13_000001_create_attendance_import_profiles_and_sites.php"
+  ],
+  "lang": [
+    "*/attendance.php"
+  ],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/AttendanceTest.php",
+    "tests/Feature/AttendanceImportProfilesTest.php",
+    "tests/Unit/AttendanceImportTest.php",
+    "tests/Unit/AttendanceMathTest.php"
+  ],
+  "host_remove_lines": {
+    "bootstrap/providers.php": [
+      "App\\\\Providers\\\\HrServiceProvider::class,"
+    ]
+  },
+  "delete_files": [
+    "app/Providers/HrServiceProvider.php"
+  ]
+}

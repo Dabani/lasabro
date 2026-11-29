@@ -257,6 +257,21 @@ class Tool:
                 f.write_text(text, encoding='utf-8')
             self.say(f"  host: {rel}: removed {len(patterns)} line(s)")
 
+    def delete_retired_files(self):
+        """Remove files a plan retires (for example an old shared provider whose parts now live in plugins)."""
+        self.retired_classes = 0
+        for rel in self.plan.get('delete_files', []):
+            f = self.api / rel
+            if not f.is_file():
+                die(f"{rel}: file to delete not found")
+            self.retired_classes += len(re.findall(r'^(?:abstract\s+|final\s+)*(?:class|interface|trait|enum)\s+\w+', f.read_text(encoding='utf-8'), re.M))
+            if not self.dry:
+                if self.git:
+                    run(['git', 'rm', '-q', '-f', '--', str(f)], cwd=self.root, check=False)
+                if f.exists():
+                    f.unlink()
+            self.say(f"  host: {rel}: deleted (its parts live in plugins now)")
+
     def do_moves(self):
         for src, dst, kind, old_ns, new_ns in self.pending:
             text = src.read_text(encoding='utf-8') if kind in ('class', 'provider', 'route', 'test') else None
@@ -278,10 +293,52 @@ class Tool:
                 self.moved_files.append(dst)
             elif kind == 'test':
                 self.moved_files.append(dst)
-        for g in self.plan.get('classes', []):
-            d = self.api / g['from']
-            if d.is_dir() and not any(d.iterdir()) and not self.dry:
-                d.rmdir()
+        if not self.dry:                                   # remove folders the move left empty, nested ones included
+            for base in {(self.api / g['from']) for g in self.plan.get('classes', [])}:
+                parts = [base, *base.parents]
+                for d in parts:
+                    if d == self.api / 'app' or not str(d).startswith(str(self.api)):
+                        break
+                    if not d.is_dir():
+                        continue
+                    if any(d.iterdir()):
+                        break
+                    d.rmdir()
+
+    def move_test_fixtures(self):
+        """Tests that read data files (tests/fixtures/<name>) take them along, and their paths are made relative to the test file.
+
+        A fixture folder that tests staying in the host also use is copied instead of moved."""
+        tests_root = self.api / 'tests'
+        moved_tests = [f for f in self.moved_files if f.suffix == '.php' and (self.pdir / 'tests') in f.parents]
+        done = set()
+        for t in moved_tests:
+            text = t.read_text(encoding='utf-8')
+            subs = set(re.findall(r"""(?:__DIR__|dirname\(__DIR__\))\s*\.\s*['"]/(?:\.\./)*fixtures/([A-Za-z0-9_-]+)""", text))
+            subs |= set(re.findall(r"""base_path\(\s*['"]tests/fixtures/([A-Za-z0-9_-]+)""", text))
+            for sub in sorted(subs):
+                src = tests_root / 'fixtures' / sub
+                dst = self.pdir / 'tests' / 'fixtures' / sub
+                if sub in done or not src.is_dir():
+                    continue
+                shared = [x for x in tests_root.rglob('*.php') if re.search(rf"fixtures/{re.escape(sub)}\b", x.read_text(encoding='utf-8'))]
+                if shared:
+                    shutil.copytree(src, dst)
+                    self.say(f"  fixtures tests/fixtures/{sub}: copied (host tests use them too)")
+                else:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    run(['git', 'mv', str(src), str(dst)], cwd=self.root, check=False) if self.git else shutil.move(str(src), str(dst))
+                    if src.exists():
+                        shutil.move(str(src), str(dst))
+                    self.say(f"  fixtures tests/fixtures/{sub}: moved with the tests")
+                done.add(sub)
+            if subs:
+                new = re.sub(r"""base_path\(\s*(['"])tests/fixtures/([^()]*)\)""", lambda m: f"dirname(__DIR__) . {m.group(1)}/fixtures/{m.group(2)}", text)
+                if re.search(r"""base_path\(\s*['"]tests/fixtures/""", new):
+                    self.say(f"  ! {t.relative_to(self.root)} still builds a fixture path with base_path(); adjust it by hand")
+                if new != text:
+                    t.write_text(new, encoding='utf-8')
+                    self.touched.add(t)
 
     def extract_lang_blocks(self):
         """Move named top-level blocks (`    'key' => [ ... ],`) out of shared translation groups into the plugin's file of the same name.
@@ -375,17 +432,31 @@ class Tool:
             for l in left[:12]:
                 self.say("    " + l)
 
+    def map_fqcns(self, text):
+        """Replace old class names of moved classes by their new ones (the same rule as rewrite_references)."""
+        for old, new in sorted(self.moves.items(), key=lambda kv: -len(kv[0])):
+            text = re.sub(r'(?<![A-Za-z0-9_])' + re.escape(old) + r'(?![A-Za-z0-9_])', lambda _m, n=new: n, text)
+        return text
+
     def write_generated_provider(self):
         pv = self.plan.get('provider') or {}
         if not pv.get('generate'):
             return
         cmds = [self.moves[c] for c in self.moves if c.startswith('App\\Console\\Commands\\') and c.split('\\')[-1] in pv.get('commands', [])]
-        uses = ''.join(f"use {c};\n" for c in sorted(cmds))
         lst = ', '.join(f"{c.split(chr(92))[-1]}::class" for c in sorted(cmds))
-        text = (f"<?php\n\nnamespace {self.ns};\n\n{uses}use Lasabro\\Framework\\PluginServiceProvider;\n\n"
-                f"/**\n * {self.plan['title']}: routes, migrations, translations and commands are loaded by the base class from this plugin's folders.\n */\n"
-                f"class {pv['generate']} extends PluginServiceProvider\n{{\n"
-                + (f"    protected array $commands = [{lst}];\n" if cmds else '') + "}\n")
+        extra_uses = [self.map_fqcns(u) for u in pv.get('uses', [])]
+        uses = ''.join(f"use {c};\n" for c in sorted(set(cmds) | set(extra_uses) | {'Lasabro\\Framework\\PluginServiceProvider'}, key=lambda x: x.lower().replace('\\', ' ')))
+        body = ''
+        if cmds:
+            body += f"    protected array $commands = [{lst}];\n"
+        for hook, name in (('register', 'registerPlugin'), ('boot', 'bootPlugin')):
+            code = pv.get(hook)
+            if code:
+                inner = '\n'.join(('        ' + l if l.strip() else l) for l in self.map_fqcns(code).strip('\n').split('\n'))
+                body += ("\n" if body else '') + f"    protected function {name}(): void\n    {{\n{inner}\n    }}\n"
+        text = (f"<?php\n\nnamespace {self.ns};\n\n{uses}\n"
+                f"/**\n * {pv.get('doc') or self.plan['title'] + ': routes, migrations, translations and commands are loaded by the base class from this plugin' + chr(39) + 's folders.'}\n */\n"
+                f"class {pv['generate']} extends PluginServiceProvider\n{{\n{body}}}\n")
         dst = self.pdir / 'src' / f"{pv['generate']}.php"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(text, encoding='utf-8')
@@ -595,7 +666,7 @@ class Tool:
         final = self.refcheck_run()
         if final['summary']['problems']:
             die("references unresolved after extraction")
-        expected = self.baseline_classes + (1 if (self.plan.get('provider') or {}).get('generate') else 0)   # a generated provider is the only new class
+        expected = self.baseline_classes + (1 if (self.plan.get('provider') or {}).get('generate') else 0) - getattr(self, 'retired_classes', 0)
         if final['summary']['classes'] != expected:
             die(f"class count changed: expected {expected}, found {final['summary']['classes']}")
         self.say(f"  php -l clean; {final['summary']['classes']} classes (unchanged); all references resolve")
@@ -668,8 +739,8 @@ class Tool:
             self.say("dry run: nothing changed")
             return
         before = {Path(r).name: self.route_digest((self.api / r).read_text(encoding='utf-8')) for r in self.plan.get('routes', {}).get('files', [])}
-        self.say("1/6 host lines"); self.edit_host_first()
-        self.say("2/6 moving files"); self.do_moves(); self.extract_route_blocks(); self.extract_lang_blocks()
+        self.say("1/6 host lines"); self.edit_host_first(); self.delete_retired_files()
+        self.say("2/6 moving files"); self.do_moves(); self.move_test_fixtures(); self.extract_route_blocks(); self.extract_lang_blocks()
         before.update(self.block_digests)
         self.say("3/6 rewriting references"); self.rewrite_references(); self.retarget_routes()
         self.say("4/6 cleaning comments"); self.clean_comments()

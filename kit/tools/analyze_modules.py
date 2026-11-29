@@ -180,12 +180,26 @@ def main():
             continue
         files = sorted(f for f, o in owner.items() if o == slug)
         classes = []
-        for d, (to, ns) in MOVABLE.items():
-            stems = sorted(Path(f).stem for f in files if f.startswith(d + '/') and f.count('/') == d.count('/') + 1)
-            if stems:
-                classes.append({'from': d, 'include': stems, 'to': to, 'ns': ns})
-        for sd in m.get('service_dirs', []):
-            classes.append({'from': sd, 'include': ['*'], 'to': 'src/Services/' + Path(sd).name if len(m.get('service_dirs', [])) > 1 else 'src/Services', 'ns': 'Services\\' + Path(sd).name if len(m.get('service_dirs', [])) > 1 else 'Services'})
+        root_dir = m.get('service_root') or (m['service_dirs'][0] if len(m.get('service_dirs', [])) == 1 else None)
+        groups = {}
+        for f in files:
+            if f.startswith(('routes/', 'database/', 'app/Console/Commands/', 'app/Providers/')):
+                continue                                   # handled by the dedicated plan fields
+            groups.setdefault(str(Path(f).parent).replace('\\', '/'), []).append(Path(f).stem)
+        for d2, stems in sorted(groups.items()):
+            if d2 in MOVABLE:
+                to, ns = MOVABLE[d2]
+            elif d2.startswith('app/Services'):
+                if root_dir and (d2 == root_dir or d2.startswith(root_dir + '/')):
+                    rel = d2[len(root_dir):].strip('/')
+                else:
+                    rel = d2[len('app/Services'):].strip('/')
+                to = 'src/Services' + ('/' + rel if rel else '')
+                ns = 'Services' + ('\\' + rel.replace('/', '\\') if rel else '')
+            else:
+                rel = d2[len('app/'):] if d2.startswith('app/') else d2
+                to, ns = 'src/' + rel, rel.replace('/', '\\')
+            classes.append({'from': d2, 'include': sorted(stems), 'to': to, 'ns': ns})
         if m['commands']:
             classes.append({'from': 'app/Console/Commands', 'include': m['commands'], 'to': 'src/Console', 'ns': 'Console'})
         classes.append({'from': 'database/seeders', 'include': m['seeders'], 'to': 'database/seeders', 'ns': 'Database\\Seeders'})
@@ -218,6 +232,7 @@ def main():
             text = (api / f"database/seeders/{s}.php").read_text(encoding='utf-8')
             codes |= set(re.findall(r"MenuItem::updateOrCreate\(\['code' => '([a-z_.]+)'", text))
             codes |= set(re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*'Icon[A-Za-z0-9]+',\s*'/", text))
+            codes |= set(re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*'[a-z_.]+',\s*'Icon[A-Za-z0-9]+',\s*'/", text))
             for code, parent in re.findall(r"\['([a-z_]+(?:\.[a-z_]+)*)',\s*(null|'[a-z_.]+'),\s*'Icon[A-Za-z0-9]+'", text):
                 if parent == 'null' or '.' in parent or parent.strip("'") in codes:   # a colour such as 'blue' is not a parent
                     codes.add(code)
@@ -225,7 +240,7 @@ def main():
             'id': m['id'], 'slug': slug if slug != 'time' else 'time-tracking', 'namespace': m['namespace'], 'title': m['title'], 'tier': 'domain',
             'description': m['description'], 'requires': requires, 'suggests': {}, 'frontends': {},
             'declares': ['seeders', 'menu'], 'menu': sorted(codes), 'classes': classes,
-            'provider': ({'from': f"app/Providers/{m['provider']}.php"} if m.get('provider') else {'generate': m['id'].split('.')[1] + 'ServiceProvider', 'commands': m.get('commands', [])}),
+            'provider': ({'from': f"app/Providers/{m['provider']}.php"} if m.get('provider') else {'generate': m['id'].split('.')[1] + 'ServiceProvider', 'commands': m.get('commands', []), **m.get('provider_spec', {})}),
             'routes': ({'files': m['routes']} if m.get('routes') else {'blocks': [{'name': slug if slug != 'time' else 'time-tracking', **b} for b in m['route_blocks']]}),
             'migrations': [], 'lang': [f"*/{x}.php" for x in m['lang']], 'lang_blocks': m.get('lang_blocks', {}), 'tests': m['tests'],
             'host_remove_lines': ({
@@ -233,6 +248,9 @@ def main():
                 'bootstrap/providers.php': [rf"App\\Providers\\{m['provider']}::class,"],
             } if m.get('provider') else {}),
         }
+        for old_prov in m.get('retire_provider', []):
+            plan['delete_files'] = plan.get('delete_files', []) + [f"app/Providers/{old_prov}.php"]
+            plan['host_remove_lines'].setdefault('bootstrap/providers.php', []).append(rf"App\\Providers\\{old_prov}::class,")
         for dep in m.get('requires_extra', []):
             plan['requires'][dep] = '^1.0'
         if m.get('widgets_auto', True):

@@ -1,0 +1,112 @@
+{
+  "id": "Lasabro.Recruitment",
+  "slug": "recruitment",
+  "namespace": "Recruitment",
+  "title": "Recruitment",
+  "tier": "domain",
+  "description": "Workforce requisitions with approval, vacancies, applicants, interviews, offers with PDF letters, applicant selection and onboarding.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Approvals": "^1.0",
+    "Lasabro.Hr": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu"
+  ],
+  "menu": [
+    "people.interviews",
+    "people.recruitment",
+    "people.requisitions"
+  ],
+  "classes": [
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "ApplicantController",
+        "InterviewController",
+        "OfferController",
+        "OnboardingController",
+        "RecruitmentController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Models",
+      "include": [
+        "Applicant",
+        "ApplicantStageHistory",
+        "Interview",
+        "Offer",
+        "OnboardingItem",
+        "OnboardingTemplateItem",
+        "ReferenceCheck",
+        "Requisition",
+        "Scorecard",
+        "Vacancy"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Services/Hr",
+      "include": [
+        "OfferPdf",
+        "RecruitmentService",
+        "RequisitionApprovalHandler",
+        "SelectionApprovalHandler"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "HrRetentionReview"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "HrRecruitmentSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "RecruitmentServiceProvider",
+    "commands": [
+      "HrRetentionReview"
+    ],
+    "doc": "Requisition and selection approval handlers and permissions, the code prefixes of requisitions, vacancies, applicants and offers, and the daily retention review of applicant data.",
+    "uses": [
+      "App\\Services\\Hr\\RequisitionApprovalHandler",
+      "App\\Services\\Hr\\SelectionApprovalHandler",
+      "Illuminate\\Console\\Scheduling\\Schedule"
+    ],
+    "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['workforce_requisition' => RequisitionApprovalHandler::class, 'applicant_selection' => SelectionApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['workforce_requisition' => 'hr.requisition.approve', 'applicant_selection' => 'hr.selection.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['requisition' => 'REQ', 'vacancy' => 'VAC', 'applicant' => 'APL', 'offer' => 'OFR']),\n]);\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-retention-review')->dailyAt('06:30')->withoutOverlapping();\n});"
+  },
+  "routes": {
+    "files": [
+      "routes/recruitment.php"
+    ]
+  },
+  "migrations": [
+    "2026_11_11_000001_create_hr_recruitment_tables.php"
+  ],
+  "lang": [
+    "*/recruitment.php",
+    "*/offer.php"
+  ],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/RecruitmentTest.php"
+  ],
+  "host_remove_lines": {}
+}

@@ -1,0 +1,135 @@
+{
+  "id": "Lasabro.Payroll",
+  "slug": "payroll",
+  "namespace": "Payroll",
+  "title": "Payroll",
+  "tier": "domain",
+  "description": "Pay schemes and components, tax brackets, payroll runs with locks and approval, payslips with self-service, bank, declaration and journal exports.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Attendance": "^1.0",
+    "Lasabro.Hr": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu"
+  ],
+  "menu": [
+    "people.my_payslips",
+    "people.payroll_runs",
+    "people.payroll_setup"
+  ],
+  "classes": [
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "PayrollExportController",
+        "PayrollRunController",
+        "PayrollSetupController",
+        "PayslipSelfController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Models",
+      "include": [
+        "PayComponent",
+        "PayEmployeeItem",
+        "PayExport",
+        "PayExportColumn",
+        "PayExportProfile",
+        "PayJournalAccount",
+        "PayPayslip",
+        "PayPayslipBand",
+        "PayPayslipFlag",
+        "PayPayslipLine",
+        "PayRun",
+        "PayRunExclusion",
+        "PayRunInput",
+        "PayRunLock",
+        "PayRunMember",
+        "PayScheme",
+        "PaySchemeAssignment",
+        "PaySchemeVersion",
+        "PayTaxBracket"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Services/Hr/Payroll",
+      "include": [
+        "BracketValidator",
+        "ExportFields",
+        "ExportFormatError",
+        "ExportFormatter",
+        "JournalBuilder",
+        "PayRound",
+        "PayRunFlow",
+        "PayrollConfigResolver",
+        "PayrollDryRun",
+        "PayrollEngine",
+        "PayrollExportService",
+        "PayrollRunService",
+        "PayslipPdf",
+        "PayslipPresenter",
+        "Proration"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "HrPayrollSeeder",
+        "HrPayrollRunSeeder",
+        "HrPayrollExportSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "from": "app/Providers/PayrollServiceProvider.php"
+  },
+  "routes": {
+    "files": [
+      "routes/payroll.php",
+      "routes/payroll_runs.php",
+      "routes/payroll_exports.php"
+    ]
+  },
+  "migrations": [
+    "2026_11_18_000001_create_pay_config_tables.php",
+    "2026_11_19_000001_create_pay_run_tables.php",
+    "2026_11_20_000001_create_pay_export_tables.php"
+  ],
+  "lang": [
+    "*/payroll.php",
+    "*/payrun.php",
+    "*/payexport.php"
+  ],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/PayrollConfigTest.php",
+    "tests/Feature/PayrollExportApiTest.php",
+    "tests/Feature/PayrollRunTest.php",
+    "tests/Unit/PayrollExportTest.php",
+    "tests/Unit/PayrollGoldenTest.php",
+    "tests/Unit/PayrollMathTest.php",
+    "tests/Unit/PayrollRunLogicTest.php"
+  ],
+  "host_remove_lines": {
+    "routes/api.php": [
+      "require __DIR__ \\. '/payroll\\.php';",
+      "require __DIR__ \\. '/payroll_runs\\.php';",
+      "require __DIR__ \\. '/payroll_exports\\.php';"
+    ],
+    "bootstrap/providers.php": [
+      "App\\\\Providers\\\\PayrollServiceProvider::class,"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "Lasabro.Hr",
+  "slug": "hr",
+  "namespace": "Hr",
+  "title": "Human resources",
+  "tier": "domain",
+  "description": "Employee master data, positions and grades, employment history with approved changes and effective dates, performance reviews, career paths and HR reminders.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Approvals": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu"
+  ],
+  "menu": [
+    "people.employment_changes",
+    "people.my_employment",
+    "people.positions",
+    "people.reviews"
+  ],
+  "classes": [
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "EmploymentController",
+        "HrStructureController",
+        "ReviewController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Models",
+      "include": [
+        "Employee",
+        "EmploymentRecord",
+        "HrGrade",
+        "HrPosition",
+        "HrProgressionCriterion",
+        "HrReminderLog",
+        "HrSetting",
+        "PerformanceReview",
+        "ReviewCycle"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Observers",
+      "include": [
+        "EmployeeObserver"
+      ],
+      "to": "src/Observers",
+      "ns": "Observers"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "MoneyService"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Services/Hr",
+      "include": [
+        "CareerPath",
+        "EmploymentApprovalHandler",
+        "EmploymentService",
+        "HrReminders",
+        "HrSettings"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "HrApplyEffective",
+        "HrSendReminders"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "HrSeeder"
+      ],
+      "to": "database/seeders",
+      "ns": "Database\\Seeders"
+    }
+  ],
+  "provider": {
+    "generate": "HrServiceProvider",
+    "commands": [
+      "HrApplyEffective",
+      "HrSendReminders"
+    ],
+    "doc": "Employment approval handler and permission, grade and position code prefixes, the employee observer, and the daily HR jobs.",
+    "uses": [
+      "App\\Models\\Employee",
+      "App\\Observers\\EmployeeObserver",
+      "App\\Services\\Hr\\EmploymentApprovalHandler",
+      "Illuminate\\Console\\Scheduling\\Schedule"
+    ],
+    "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['employment_change' => EmploymentApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['employment_change' => 'hr.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['hr_grade' => 'GRD', 'hr_position' => 'POS']),\n]);\nEmployee::observe(EmployeeObserver::class);\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-apply-effective')->dailyAt('00:10')->withoutOverlapping();\n    $s->command('cops:hr-reminders')->dailyAt('07:00')->withoutOverlapping();\n});"
+  },
+  "routes": {
+    "files": [
+      "routes/hr.php"
+    ]
+  },
+  "migrations": [
+    "2026_11_10_000001_create_hr_employment_tables.php"
+  ],
+  "lang": [
+    "*/hr.php"
+  ],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/HrEmploymentTest.php",
+    "tests/Unit/CareerPathTest.php"
+  ],
+  "host_remove_lines": {}
+}

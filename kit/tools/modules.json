@@ -416,7 +416,208 @@
       "app/Models/RetentionRule"
     ]
   },
+  "hr": {
+    "id": "Lasabro.Hr",
+    "title": "Human resources",
+    "namespace": "Hr",
+    "description": "Employee master data, positions and grades, employment history with approved changes and effective dates, performance reviews, career paths and HR reminders.",
+    "routes": [
+      "routes/hr.php"
+    ],
+    "service_dirs": [],
+    "provider": null,
+    "seeders": [
+      "HrSeeder"
+    ],
+    "commands": [
+      "HrApplyEffective",
+      "HrSendReminders"
+    ],
+    "migrations": [
+      "create_hr_employment_tables"
+    ],
+    "lang": [
+      "hr"
+    ],
+    "lang_blocks": {},
+    "tests": [
+      "tests/Feature/HrEmploymentTest.php",
+      "tests/Unit/CareerPathTest.php"
+    ],
+    "claim": [
+      "app/Models/Employee",
+      "app/Models/EmploymentRecord",
+      "app/Models/HrGrade",
+      "app/Models/HrPosition",
+      "app/Models/HrProgressionCriterion",
+      "app/Models/HrReminderLog",
+      "app/Models/HrSetting",
+      "app/Models/ReviewCycle",
+      "app/Observers/EmployeeObserver",
+      "app/Services/Hr/CareerPath",
+      "app/Services/Hr/EmploymentApprovalHandler",
+      "app/Services/Hr/EmploymentService",
+      "app/Services/Hr/HrReminders",
+      "app/Services/Hr/HrSettings"
+    ],
+    "service_root": "app/Services/Hr",
+    "provider_spec": {
+      "doc": "Employment approval handler and permission, grade and position code prefixes, the employee observer, and the daily HR jobs.",
+      "uses": [
+        "App\\Models\\Employee",
+        "App\\Observers\\EmployeeObserver",
+        "App\\Services\\Hr\\EmploymentApprovalHandler",
+        "Illuminate\\Console\\Scheduling\\Schedule"
+      ],
+      "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['employment_change' => EmploymentApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['employment_change' => 'hr.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['hr_grade' => 'GRD', 'hr_position' => 'POS']),\n]);\nEmployee::observe(EmployeeObserver::class);\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-apply-effective')->dailyAt('00:10')->withoutOverlapping();\n    $s->command('cops:hr-reminders')->dailyAt('07:00')->withoutOverlapping();\n});"
+    }
+  },
+  "recruitment": {
+    "id": "Lasabro.Recruitment",
+    "title": "Recruitment",
+    "namespace": "Recruitment",
+    "description": "Workforce requisitions with approval, vacancies, applicants, interviews, offers with PDF letters, applicant selection and onboarding.",
+    "routes": [
+      "routes/recruitment.php"
+    ],
+    "service_dirs": [],
+    "provider": null,
+    "seeders": [
+      "HrRecruitmentSeeder"
+    ],
+    "commands": [
+      "HrRetentionReview"
+    ],
+    "migrations": [
+      "create_hr_recruitment_tables"
+    ],
+    "lang": [
+      "recruitment",
+      "offer"
+    ],
+    "lang_blocks": {},
+    "tests": [
+      "tests/Feature/RecruitmentTest.php"
+    ],
+    "claim": [
+      "app/Models/Requisition",
+      "app/Models/Vacancy",
+      "app/Models/Applicant",
+      "app/Models/ApplicantStageHistory",
+      "app/Models/Interview",
+      "app/Models/Offer",
+      "app/Models/OnboardingItem",
+      "app/Models/OnboardingTemplateItem",
+      "app/Services/Hr/RecruitmentService",
+      "app/Services/Hr/RequisitionApprovalHandler",
+      "app/Services/Hr/SelectionApprovalHandler",
+      "app/Services/Hr/OfferPdf"
+    ],
+    "service_root": "app/Services/Hr",
+    "provider_spec": {
+      "doc": "Requisition and selection approval handlers and permissions, the code prefixes of requisitions, vacancies, applicants and offers, and the daily retention review of applicant data.",
+      "uses": [
+        "App\\Services\\Hr\\RequisitionApprovalHandler",
+        "App\\Services\\Hr\\SelectionApprovalHandler",
+        "Illuminate\\Console\\Scheduling\\Schedule"
+      ],
+      "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['workforce_requisition' => RequisitionApprovalHandler::class, 'applicant_selection' => SelectionApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['workforce_requisition' => 'hr.requisition.approve', 'applicant_selection' => 'hr.selection.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['requisition' => 'REQ', 'vacancy' => 'VAC', 'applicant' => 'APL', 'offer' => 'OFR']),\n]);\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-retention-review')->dailyAt('06:30')->withoutOverlapping();\n});"
+    }
+  },
+  "attendance": {
+    "id": "Lasabro.Attendance",
+    "title": "Attendance",
+    "namespace": "Attendance",
+    "description": "Clocking from web, kiosk and imports, shifts and schedules, holidays, corrections with approval, day validation and the daily absence close; exposes the leave lookup contract.",
+    "routes": [
+      "routes/attendance.php"
+    ],
+    "service_dirs": [
+      "app/Services/Hr/Attendance"
+    ],
+    "provider": null,
+    "seeders": [
+      "HrAttendanceSeeder"
+    ],
+    "commands": [
+      "HrAttendanceClose"
+    ],
+    "migrations": [
+      "create_hr_attendance_tables",
+      "create_attendance_import_profiles_and_sites"
+    ],
+    "lang": [
+      "attendance"
+    ],
+    "lang_blocks": {},
+    "tests": [
+      "tests/Feature/AttendanceTest.php",
+      "tests/Feature/AttendanceImportProfilesTest.php",
+      "tests/Unit/AttendanceImportTest.php",
+      "tests/Unit/AttendanceMathTest.php"
+    ],
+    "claim": [],
+    "service_root": "app/Services/Hr/Attendance",
+    "provider_spec": {
+      "doc": "Attendance correction approval handler and permission, the shift code prefix, the default leave lookup (Lasabro.Leave replaces it) and the daily absence close.",
+      "uses": [
+        "App\\Services\\Hr\\Attendance\\CorrectionApprovalHandler",
+        "App\\Services\\Hr\\Attendance\\LeaveLookup",
+        "App\\Services\\Hr\\Attendance\\NullLeaveLookup",
+        "Illuminate\\Console\\Scheduling\\Schedule"
+      ],
+      "boot": "config([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['attendance_correction' => CorrectionApprovalHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['attendance_correction' => 'hr.attendance.approve']),\n    'cops.code_prefixes' => array_merge(config('cops.code_prefixes', []), ['shift' => 'SHF']),\n]);\n$this->app->bindIf(LeaveLookup::class, NullLeaveLookup::class);       // Lasabro.Leave rebinds this to its own implementation\n$this->callAfterResolving(Schedule::class, function (Schedule $s) {\n    $s->command('cops:hr-attendance-close')->dailyAt('02:30')->withoutOverlapping();     // UTC: detects absences of the last completed days\n});"
+    },
+    "retire_provider": [
+      "HrServiceProvider"
+    ]
+  },
+  "payroll": {
+    "id": "Lasabro.Payroll",
+    "title": "Payroll",
+    "namespace": "Payroll",
+    "description": "Pay schemes and components, tax brackets, payroll runs with locks and approval, payslips with self-service, bank, declaration and journal exports.",
+    "routes": [
+      "routes/payroll.php",
+      "routes/payroll_runs.php",
+      "routes/payroll_exports.php"
+    ],
+    "service_dirs": [
+      "app/Services/Hr/Payroll"
+    ],
+    "provider": "PayrollServiceProvider",
+    "seeders": [
+      "HrPayrollSeeder",
+      "HrPayrollRunSeeder",
+      "HrPayrollExportSeeder"
+    ],
+    "commands": [],
+    "migrations": [
+      "create_pay_config_tables",
+      "create_pay_run_tables",
+      "create_pay_export_tables"
+    ],
+    "lang": [
+      "payroll",
+      "payrun",
+      "payexport"
+    ],
+    "lang_blocks": {},
+    "tests": [
+      "tests/Feature/PayrollConfigTest.php",
+      "tests/Feature/PayrollExportApiTest.php",
+      "tests/Feature/PayrollRunTest.php",
+      "tests/Unit/PayrollExportTest.php",
+      "tests/Unit/PayrollGoldenTest.php",
+      "tests/Unit/PayrollMathTest.php",
+      "tests/Unit/PayrollRunLogicTest.php"
+    ],
+    "claim": [],
+    "service_root": "app/Services/Hr/Payroll"
+  },
   "_host_keep": [
-    "app/Services/References"
+    "app/Services/References",
+    "app/Rules/RichTextMin",
+    "app/Casts/UtcDateTime"
   ]
 }
