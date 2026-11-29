@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'invoice_overdue' => [
+        'title' => 'Inyemezabwishyu yarenze igihe: :title',
+        'body' => 'Inyemezabwishyu :title ya :client yarenze igihe. Asigaye: :balance.',
+    ],
+];

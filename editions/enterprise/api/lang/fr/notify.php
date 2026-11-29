@@ -148,10 +148,6 @@ return [
     // COPS Phase 1
     // COPS Phase 2a
     // COPS Phase 2b
-    'invoice_overdue' => [
-        'title' => 'Facture en retard : :title',
-        'body' => 'La facture :title de :client est en retard. Solde : :balance.',
-    ],
     // COPS Phase 3
     'portal_client_comment' => [
         'title' => 'Commentaire du client : :title',

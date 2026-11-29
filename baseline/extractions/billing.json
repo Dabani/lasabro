@@ -1,0 +1,80 @@
+{
+  "plugin": "Lasabro.Billing",
+  "moved": {
+    "App\\Console\\Commands\\InvoicesOverdue": "Lasabro\\Billing\\Console\\InvoicesOverdue",
+    "App\\Http\\Controllers\\Api\\V1\\BillingAdminController": "Lasabro\\Billing\\Http\\Controllers\\BillingAdminController",
+    "App\\Http\\Controllers\\Api\\V1\\InvoiceController": "Lasabro\\Billing\\Http\\Controllers\\InvoiceController",
+    "App\\Http\\Resources\\Api\\V1\\InvoiceRowResource": "Lasabro\\Billing\\Http\\Resources\\InvoiceRowResource",
+    "App\\Models\\CreditNote": "Lasabro\\Billing\\Models\\CreditNote",
+    "App\\Models\\Invoice": "Lasabro\\Billing\\Models\\Invoice",
+    "App\\Models\\InvoiceLine": "Lasabro\\Billing\\Models\\InvoiceLine",
+    "App\\Models\\InvoiceLineSource": "Lasabro\\Billing\\Models\\InvoiceLineSource",
+    "App\\Models\\InvoicePayment": "Lasabro\\Billing\\Models\\InvoicePayment",
+    "App\\Models\\TaxRate": "Lasabro\\Billing\\Models\\TaxRate",
+    "App\\Providers\\BillingServiceProvider": "Lasabro\\Billing\\BillingServiceProvider",
+    "App\\Services\\Billing\\CreditNoteApprovalHandler": "Lasabro\\Billing\\Services\\CreditNoteApprovalHandler",
+    "App\\Services\\Billing\\CreditNoteService": "Lasabro\\Billing\\Services\\CreditNoteService",
+    "App\\Services\\Billing\\DocumentNumber": "Lasabro\\Billing\\Services\\DocumentNumber",
+    "App\\Services\\Billing\\InvoiceApprovalHandler": "Lasabro\\Billing\\Services\\InvoiceApprovalHandler",
+    "App\\Services\\Billing\\InvoiceMath": "Lasabro\\Billing\\Services\\InvoiceMath",
+    "App\\Services\\Billing\\InvoicePdf": "Lasabro\\Billing\\Services\\InvoicePdf",
+    "App\\Services\\Billing\\InvoiceService": "Lasabro\\Billing\\Services\\InvoiceService",
+    "App\\Services\\Billing\\PaymentService": "Lasabro\\Billing\\Services\\PaymentService",
+    "App\\Services\\Billing\\ProjectLifecycle": "Lasabro\\Billing\\Services\\ProjectLifecycle",
+    "Database\\Seeders\\BillingSeeder": "Lasabro\\Billing\\Database\\Seeders\\BillingSeeder"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "Client",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "Immutable",
+      "Lookup",
+      "LookupRule"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "MoneyService",
+      "Notifier",
+      "OrganizationContext",
+      "SettingsService"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ],
+    "App\\Services\\Rules": [
+      "RuleResolver"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Http\\Controllers\\Api\\V1\\PortalController.php": [
+      "Lasabro\\Billing\\Models\\Invoice",
+      "Lasabro\\Billing\\Services\\InvoicePdf"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Billing\\Database\\Seeders\\BillingSeeder"
+    ],
+    "tests\\Feature\\PortalTest.php": [
+      "Lasabro\\Billing\\Models\\Invoice"
+    ],
+    "bootstrap\\providers.php": [
+      "Lasabro\\Billing\\BillingServiceProvider"
+    ]
+  }
+}

@@ -148,10 +148,6 @@ return [
     // COPS Phase 1
     // COPS Phase 2a
     // COPS Phase 2b
-    'invoice_overdue' => [
-        'title' => 'Invoice overdue: :title',
-        'body' => 'Invoice :title for :client is overdue. Balance: :balance.',
-    ],
     // COPS Phase 3
     'portal_client_comment' => [
         'title' => 'Client comment: :title',

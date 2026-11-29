@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'invoice_overdue' => [
+        'title' => 'Ankara imechelewa: :title',
+        'body' => 'Ankara :title ya :client imechelewa. Salio: :balance.',
+    ],
+];

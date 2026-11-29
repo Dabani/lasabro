@@ -1,0 +1,8 @@
+<?php
+
+return [
+    'invoice_overdue' => [
+        'title' => 'Facture en retard : :title',
+        'body' => 'La facture :title de :client est en retard. Solde : :balance.',
+    ],
+];

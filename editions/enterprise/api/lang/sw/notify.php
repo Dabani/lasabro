@@ -148,10 +148,6 @@ return [
     // COPS Phase 1
     // COPS Phase 2a
     // COPS Phase 2b
-    'invoice_overdue' => [
-        'title' => 'Ankara imechelewa: :title',
-        'body' => 'Ankara :title ya :client imechelewa. Salio: :balance.',
-    ],
     // COPS Phase 3
     'portal_client_comment' => [
         'title' => 'Maoni ya mteja: :title',
