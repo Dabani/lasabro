@@ -21,9 +21,6 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'org.context'])->group(function () {
         require __DIR__ . '/foundation.php';
         // Projects and tasks   // Approvals, rules, scope, employees, clients
-        require __DIR__ . '/hr.php';           // Positions, grades, employment history, reviews
-        require __DIR__ . '/recruitment.php';  // Requisitions, vacancies, applicants, interviews, offers, onboarding
-        require __DIR__ . '/attendance.php';   // Clocking, shifts, schedules, holidays, imports, validation
 
         Route::post('auth/logout', [V1\AuthController::class, 'logout']);
 

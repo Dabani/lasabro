@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6425eb1351ee3d8d58f266108298e6b2",
+    "content-hash": "e1306cb3692fbca6f656b006635fea31",
     "packages": [
         {
             "name": "brick/math",
@@ -2630,6 +2630,63 @@
                 }
             ],
             "description": "Meetings with rooms, agendas, invitations, attendance, minutes, follow-ups, online sessions with chat and polls, and events with registration and expenses.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/payroll",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/payroll",
+                "reference": "70e82d79f4e92aa8d44042713bab3153c2bf62cb"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Payroll",
+                    "title": "Payroll",
+                    "tier": "domain",
+                    "provider": "Lasabro\\Payroll\\PayrollServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Attendance": "^1.0",
+                        "Lasabro.Hr": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Payroll\\": "src/",
+                    "Lasabro\\Payroll\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Pay schemes and components, tax brackets, payroll runs with locks and approval, payslips with self-service, bank, declaration and journal exports.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11334,6 +11391,7 @@
         "lasabro/hr": 20,
         "lasabro/leave": 20,
         "lasabro/meetings": 20,
+        "lasabro/payroll": 20,
         "lasabro/portal": 20,
         "lasabro/procurement": 20,
         "lasabro/projects": 20,
