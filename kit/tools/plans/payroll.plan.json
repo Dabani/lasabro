@@ -124,12 +124,13 @@
   ],
   "host_remove_lines": {
     "routes/api.php": [
-      "require __DIR__ \\. '/payroll\\.php';",
-      "require __DIR__ \\. '/payroll_runs\\.php';",
-      "require __DIR__ \\. '/payroll_exports\\.php';"
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/payroll\\.php['\\\"]\\s*\\)?\\s*;",
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/payroll_runs\\.php['\\\"]\\s*\\)?\\s*;",
+      "require(?:_once)?\\s*\\(?\\s*__DIR__\\s*\\.\\s*['\\\"]/payroll_exports\\.php['\\\"]\\s*\\)?\\s*;"
     ],
     "bootstrap/providers.php": [
-      "App\\\\Providers\\\\PayrollServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?PayrollServiceProvider::class,",
+      "use App\\\\Providers\\\\PayrollServiceProvider;"
     ]
   }
 }
