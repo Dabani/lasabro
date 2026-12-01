@@ -1,0 +1,88 @@
+{
+  "plugin": "Lasabro.Attendance",
+  "moved": {
+    "App\\Console\\Commands\\HrAttendanceClose": "Lasabro\\Attendance\\Console\\HrAttendanceClose",
+    "App\\Http\\Controllers\\Api\\V1\\AttendanceAdminController": "Lasabro\\Attendance\\Http\\Controllers\\AttendanceAdminController",
+    "App\\Http\\Controllers\\Api\\V1\\AttendanceController": "Lasabro\\Attendance\\Http\\Controllers\\AttendanceController",
+    "App\\Http\\Controllers\\Api\\V1\\AttendanceImportController": "Lasabro\\Attendance\\Http\\Controllers\\AttendanceImportController",
+    "App\\Http\\Controllers\\Api\\V1\\AttendanceSetupController": "Lasabro\\Attendance\\Http\\Controllers\\AttendanceSetupController",
+    "App\\Models\\AttendanceCorrection": "Lasabro\\Attendance\\Models\\AttendanceCorrection",
+    "App\\Models\\AttendanceDay": "Lasabro\\Attendance\\Models\\AttendanceDay",
+    "App\\Models\\AttendanceDeviceCode": "Lasabro\\Attendance\\Models\\AttendanceDeviceCode",
+    "App\\Models\\AttendanceEvent": "Lasabro\\Attendance\\Models\\AttendanceEvent",
+    "App\\Models\\AttendanceImport": "Lasabro\\Attendance\\Models\\AttendanceImport",
+    "App\\Models\\AttendanceImportProfile": "Lasabro\\Attendance\\Models\\AttendanceImportProfile",
+    "App\\Models\\AttendanceImportSlot": "Lasabro\\Attendance\\Models\\AttendanceImportSlot",
+    "App\\Models\\AttendanceNetwork": "Lasabro\\Attendance\\Models\\AttendanceNetwork",
+    "App\\Models\\AttendancePeriod": "Lasabro\\Attendance\\Models\\AttendancePeriod",
+    "App\\Models\\AttendanceSite": "Lasabro\\Attendance\\Models\\AttendanceSite",
+    "App\\Models\\PublicHoliday": "Lasabro\\Attendance\\Models\\PublicHoliday",
+    "App\\Models\\ScheduleAssignment": "Lasabro\\Attendance\\Models\\ScheduleAssignment",
+    "App\\Models\\ScheduleDay": "Lasabro\\Attendance\\Models\\ScheduleDay",
+    "App\\Models\\Shift": "Lasabro\\Attendance\\Models\\Shift",
+    "App\\Models\\ShiftOverride": "Lasabro\\Attendance\\Models\\ShiftOverride",
+    "App\\Models\\WorkSchedule": "Lasabro\\Attendance\\Models\\WorkSchedule",
+    "App\\Services\\Hr\\Attendance\\AttendanceCalculator": "Lasabro\\Attendance\\Services\\AttendanceCalculator",
+    "App\\Services\\Hr\\Attendance\\AttendanceImporter": "Lasabro\\Attendance\\Services\\AttendanceImporter",
+    "App\\Services\\Hr\\Attendance\\AttendanceService": "Lasabro\\Attendance\\Services\\AttendanceService",
+    "App\\Services\\Hr\\Attendance\\Cidr": "Lasabro\\Attendance\\Services\\Cidr",
+    "App\\Services\\Hr\\Attendance\\CorrectionApprovalHandler": "Lasabro\\Attendance\\Services\\CorrectionApprovalHandler",
+    "App\\Services\\Hr\\Attendance\\EventPairer": "Lasabro\\Attendance\\Services\\EventPairer",
+    "App\\Services\\Hr\\Attendance\\Import\\CellParser": "Lasabro\\Attendance\\Services\\Import\\CellParser",
+    "App\\Services\\Hr\\Attendance\\Import\\ColumnRef": "Lasabro\\Attendance\\Services\\Import\\ColumnRef",
+    "App\\Services\\Hr\\Attendance\\Import\\DirectionMap": "Lasabro\\Attendance\\Services\\Import\\DirectionMap",
+    "App\\Services\\Hr\\Attendance\\Import\\Geo": "Lasabro\\Attendance\\Services\\Import\\Geo",
+    "App\\Services\\Hr\\Attendance\\Import\\ImportFileException": "Lasabro\\Attendance\\Services\\Import\\ImportFileException",
+    "App\\Services\\Hr\\Attendance\\Import\\ImportMapper": "Lasabro\\Attendance\\Services\\Import\\ImportMapper",
+    "App\\Services\\Hr\\Attendance\\Import\\SpreadsheetReader": "Lasabro\\Attendance\\Services\\Import\\SpreadsheetReader",
+    "App\\Services\\Hr\\Attendance\\LeaveLookup": "Lasabro\\Attendance\\Services\\LeaveLookup",
+    "App\\Services\\Hr\\Attendance\\NullLeaveLookup": "Lasabro\\Attendance\\Services\\NullLeaveLookup",
+    "App\\Services\\Hr\\Attendance\\ScheduleResolver": "Lasabro\\Attendance\\Services\\ScheduleResolver",
+    "Database\\Seeders\\HrAttendanceSeeder": "Lasabro\\Attendance\\Database\\Seeders\\HrAttendanceSeeder"
+  },
+  "host_dependencies": {
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Rules": [
+      "RichTextMin"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ],
+    "App\\Services\\Approvals": [
+      "ApprovalEngine",
+      "ApprovalOutcomeHandler"
+    ],
+    "App\\Support": [
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Lookup"
+    ],
+    "App\\Casts": [
+      "UtcDateTime"
+    ],
+    "App\\Models": [
+      "ApprovalFlow",
+      "ApprovalRequest",
+      "AuditLog",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app\\Services\\Hr\\Payroll\\PayrollRunService.php": [
+      "Lasabro\\Attendance\\Models\\PublicHoliday"
+    ],
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Attendance\\Database\\Seeders\\HrAttendanceSeeder"
+    ]
+  }
+}

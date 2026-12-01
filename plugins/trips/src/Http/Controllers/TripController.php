@@ -59,7 +59,7 @@ class TripController extends Controller
     private function shape(Trip $t, bool $detail = false): array
     {
         $t->loadMissing(['status', 'zone', 'currency', 'requester', 'project']);
-        $today = \Illuminate\Support\Carbon::now(\App\Services\Hr\Attendance\AttendanceService::tz($t->organization_id))->format('Y-m-d');
+        $today = \Illuminate\Support\Carbon::now(\Lasabro\Attendance\Services\AttendanceService::tz($t->organization_id))->format('Y-m-d');
         $out = ['id' => $t->id, 'code' => $t->code, 'purpose' => $t->purpose, 'destination' => $t->destination, 'zone' => $t->zone->code, 'zone_id' => $t->zone_id, 'start_date' => $t->start_date->toDateString(),
             'end_date' => $t->end_date->toDateString(), 'currency' => $t->currency->code, 'budget_estimate' => (string) $t->budget_estimate, 'status' => $t->status->code, 'requested_by' => $t->requester?->name,
             'authorization_number' => $t->authorization_number, 'project' => $t->project ? ['id' => $t->project->id, 'name' => $t->project->name] : null, 'approval_request_id' => $t->approval_request_id,

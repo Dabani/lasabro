@@ -4,11 +4,11 @@ namespace Lasabro\Meetings\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Services\AuditLogger;
-use App\Services\Hr\Attendance\AttendanceService;
 use App\Services\OrganizationContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Meetings\Models\MeetingRoom;
 use Lasabro\Meetings\Models\MeetingRoomBooking;
 use Lasabro\Meetings\Services\Meetings\RoomBookingService;

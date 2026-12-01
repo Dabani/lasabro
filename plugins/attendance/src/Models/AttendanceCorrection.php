@@ -1,0 +1,37 @@
+<?php
+
+namespace Lasabro\Attendance\Models;
+
+use App\Casts\UtcDateTime;
+use App\Models\LookupValue;
+use App\Models\User;
+use App\Support\BelongsToOrganization;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Model;
+use Lasabro\Hr\Models\Employee;
+
+class AttendanceCorrection extends Model
+{
+    use BelongsToOrganization, HasUlids;
+
+    protected $table = 'hr_attendance_corrections';
+
+    protected $guarded = [];
+
+    protected $casts = ['work_date' => 'date:Y-m-d', 'requested_in_at' => UtcDateTime::class, 'requested_out_at' => UtcDateTime::class, 'decided_at' => UtcDateTime::class];
+
+    public function status()
+    {
+        return $this->belongsTo(LookupValue::class, 'status_id');
+    }
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id');
+    }
+
+    public function requester()
+    {
+        return $this->belongsTo(User::class, 'requested_by');
+    }
+}

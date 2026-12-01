@@ -2,8 +2,8 @@
 
 namespace Lasabro\Leave;
 
-use App\Services\Hr\Attendance\LeaveLookup;
 use Illuminate\Console\Scheduling\Schedule;
+use Lasabro\Attendance\Services\LeaveLookup;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Leave\Console\LeaveAccrue;
 use Lasabro\Leave\Console\LeaveYearEnd;

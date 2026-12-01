@@ -2,10 +2,10 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Services\Hr\Attendance\AttendanceService;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingRoom;
 use Lasabro\Meetings\Models\MeetingRoomBooking;

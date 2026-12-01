@@ -13,7 +13,6 @@ use App\Models\PayRunExclusion;
 use App\Models\PayRunInput;
 use App\Models\PayRunMember;
 use App\Models\PayScheme;
-use App\Models\PublicHoliday;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
@@ -21,6 +20,7 @@ use App\Support\Lookup;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Attendance\Models\PublicHoliday;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\HrSettings;
 

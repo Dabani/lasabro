@@ -3,16 +3,16 @@
 namespace Lasabro\Leave\Services;
 
 use App\Models\LookupValue;
-use App\Models\PublicHoliday;
-use App\Models\ScheduleAssignment;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
-use App\Services\Hr\Attendance\AttendanceService;
-use App\Services\Hr\Attendance\ScheduleResolver;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Attendance\Models\PublicHoliday;
+use Lasabro\Attendance\Models\ScheduleAssignment;
+use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Attendance\Services\ScheduleResolver;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Leave\Models\LeaveLedgerEntry;

@@ -4,7 +4,6 @@ namespace Lasabro\Meetings\Services\Meetings;
 
 use App\Models\User;
 use App\Services\AuditLogger;
-use App\Services\Hr\Attendance\AttendanceService;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
@@ -12,6 +11,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAgendaItem;
 use Lasabro\Meetings\Models\MeetingInvitation;

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Meetings\Http\Resources;
 
-use App\Services\Hr\Attendance\AttendanceService;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Lasabro\Attendance\Services\AttendanceService;
 
 class EventRowResource extends JsonResource
 {

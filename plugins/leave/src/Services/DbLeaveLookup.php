@@ -2,7 +2,7 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Services\Hr\Attendance\LeaveLookup;
+use Lasabro\Attendance\Services\LeaveLookup;
 use Lasabro\Leave\Models\LeaveRequestDay;
 
 /** Replaces NullLeaveLookup: attendance never reports a full day of approved leave as an absence. Half days are not "on leave" for the whole day. */

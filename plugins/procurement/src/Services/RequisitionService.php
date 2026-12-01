@@ -122,7 +122,7 @@ class RequisitionService
                 $this->fail('status', 'requisition_not_editable');
             }
             $cents = ProcurementRules::toCents($r->total_amount);
-            $tz = \App\Services\Hr\Attendance\AttendanceService::tz($r->organization_id);
+            $tz = \Lasabro\Attendance\Services\AttendanceService::tz($r->organization_id);
             $missing = ProcurementRules::missing($r->only(['title', 'purpose', 'delivery_location', 'department_id', 'procurement_type_id', 'currency_code']) + ['needed_by' => $r->needed_by?->toDateString()],
                 $r->lines->count(), $cents, now($tz)->toDateString());
             if ($missing) {

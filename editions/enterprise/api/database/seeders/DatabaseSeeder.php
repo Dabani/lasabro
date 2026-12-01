@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Lasabro\Archive\Database\Seeders\ArchiveSeeder;
+use Lasabro\Attendance\Database\Seeders\HrAttendanceSeeder;
 use Lasabro\Billing\Database\Seeders\BillingSeeder;
 use Lasabro\Compliance\Database\Seeders\ComplianceSeeder;
 use Lasabro\Hr\Database\Seeders\HrSeeder;
