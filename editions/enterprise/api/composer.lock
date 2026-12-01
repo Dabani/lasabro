@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0c8ec9b106e62b9abda32dcab0f9f165",
+    "content-hash": "6425eb1351ee3d8d58f266108298e6b2",
     "packages": [
         {
             "name": "brick/math",
@@ -2231,12 +2231,69 @@
             }
         },
         {
+            "name": "lasabro/attendance",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/attendance",
+                "reference": "6f2eb28c69842666d4641d596d30a36876fe9034"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Attendance",
+                    "title": "Attendance",
+                    "tier": "domain",
+                    "provider": "Lasabro\\Attendance\\AttendanceServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Approvals": "^1.0",
+                        "Lasabro.Hr": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Attendance\\": "src/",
+                    "Lasabro\\Attendance\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Clocking from web, kiosk and imports, shifts and schedules, holidays, corrections with approval, day validation and the daily absence close; exposes the leave lookup contract.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lasabro/billing",
             "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/billing",
-                "reference": "0a671a5e12da2a6241561d71b4627a8bb0286b84"
+                "reference": "3251e98ee5527657445a7203e5a113b4712fe731"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2258,7 +2315,8 @@
                         "Lasabro.Clients": "^1.0",
                         "Lasabro.Rules": "^1.0",
                         "Lasabro.Projects": "^1.0",
-                        "Lasabro.TimeTracking": "^1.0"
+                        "Lasabro.TimeTracking": "^1.0",
+                        "Lasabro.Hr": "^1.0"
                     },
                     "suggests": [],
                     "frontends": [],
@@ -2401,6 +2459,62 @@
             }
         },
         {
+            "name": "lasabro/hr",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/hr",
+                "reference": "dd2db3a47b73717f0f0156e3384f8d0b54014d98"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Hr",
+                    "title": "Human resources",
+                    "tier": "domain",
+                    "provider": "Lasabro\\Hr\\HrServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Approvals": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Hr\\": "src/",
+                    "Lasabro\\Hr\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Employee master data, positions and grades, employment history with approved changes and effective dates, performance reviews, career paths and HR reminders.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lasabro/leave",
             "version": "dev-main",
             "dist": {
@@ -2466,7 +2580,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/meetings",
-                "reference": "8200626e39f0b4a5d40cbbf9554949fc9eeae9e3"
+                "reference": "275250b9bb7c50b117d8961f925320158e5a999a"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2488,7 +2602,8 @@
                         "Lasabro.Files": "^1.0",
                         "Lasabro.Hr": "^1.0",
                         "Lasabro.Projects": "^1.0",
-                        "Lasabro.Compliance": "^1.0"
+                        "Lasabro.Compliance": "^1.0",
+                        "Lasabro.Attendance": "^1.0"
                     },
                     "suggests": [],
                     "frontends": [],
@@ -2526,7 +2641,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/portal",
-                "reference": "6e5bbb361e336ef89f1582c2e2ad5ca6b2cf8eae"
+                "reference": "3d2ea26e30284186ecf05a2997e10f6867299364"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2547,7 +2662,8 @@
                         "Lasabro.Clients": "^1.0",
                         "Lasabro.Files": "^1.0",
                         "Lasabro.Billing": "^1.0",
-                        "Lasabro.Projects": "^1.0"
+                        "Lasabro.Projects": "^1.0",
+                        "Lasabro.Hr": "^1.0"
                     },
                     "suggests": [],
                     "frontends": [],
@@ -2585,7 +2701,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/procurement",
-                "reference": "4f07462f97bc9024b23c631495a40c14aad4aadf"
+                "reference": "1080d573d753ea98bf17c6323af8d06cded550c4"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2606,7 +2722,8 @@
                         "Lasabro.Approvals": "^1.0",
                         "Lasabro.Rules": "^1.0",
                         "Lasabro.Files": "^1.0",
-                        "Lasabro.Projects": "^1.0"
+                        "Lasabro.Projects": "^1.0",
+                        "Lasabro.Attendance": "^1.0"
                     },
                     "suggests": [],
                     "frontends": [],
@@ -2691,6 +2808,63 @@
                 }
             ],
             "description": "Projects, tasks and Kanban boards, milestones, team and client visibility, and task review with approval.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/recruitment",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/recruitment",
+                "reference": "ecad386f3a38e5b1e860fd2e12694c643fdaf0ed"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Recruitment",
+                    "title": "Recruitment",
+                    "tier": "domain",
+                    "provider": "Lasabro\\Recruitment\\RecruitmentServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Approvals": "^1.0",
+                        "Lasabro.Hr": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Recruitment\\": "src/",
+                    "Lasabro\\Recruitment\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Workforce requisitions with approval, vacancies, applicants, interviews, offers with PDF letters, applicant selection and onboarding.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11153,14 +11327,17 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "lasabro/archive": 20,
+        "lasabro/attendance": 20,
         "lasabro/billing": 20,
         "lasabro/compliance": 20,
         "lasabro/framework": 20,
+        "lasabro/hr": 20,
         "lasabro/leave": 20,
         "lasabro/meetings": 20,
         "lasabro/portal": 20,
         "lasabro/procurement": 20,
         "lasabro/projects": 20,
+        "lasabro/recruitment": 20,
         "lasabro/service-desk": 20,
         "lasabro/time-tracking": 20,
         "lasabro/trips": 20
