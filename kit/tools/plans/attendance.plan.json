@@ -139,7 +139,8 @@
   ],
   "host_remove_lines": {
     "bootstrap/providers.php": [
-      "(?:\\\\?App\\\\Providers\\\\)?HrServiceProvider::class,"
+      "(?:\\\\?App\\\\Providers\\\\)?HrServiceProvider::class,",
+      "use App\\\\Providers\\\\HrServiceProvider;"
     ]
   },
   "delete_files": [
