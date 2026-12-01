@@ -1,0 +1,82 @@
+{
+  "plugin": "Lasabro.Payroll",
+  "moved": {
+    "App\\Http\\Controllers\\Api\\V1\\PayrollExportController": "Lasabro\\Payroll\\Http\\Controllers\\PayrollExportController",
+    "App\\Http\\Controllers\\Api\\V1\\PayrollRunController": "Lasabro\\Payroll\\Http\\Controllers\\PayrollRunController",
+    "App\\Http\\Controllers\\Api\\V1\\PayrollSetupController": "Lasabro\\Payroll\\Http\\Controllers\\PayrollSetupController",
+    "App\\Http\\Controllers\\Api\\V1\\PayslipSelfController": "Lasabro\\Payroll\\Http\\Controllers\\PayslipSelfController",
+    "App\\Models\\PayComponent": "Lasabro\\Payroll\\Models\\PayComponent",
+    "App\\Models\\PayEmployeeItem": "Lasabro\\Payroll\\Models\\PayEmployeeItem",
+    "App\\Models\\PayExport": "Lasabro\\Payroll\\Models\\PayExport",
+    "App\\Models\\PayExportColumn": "Lasabro\\Payroll\\Models\\PayExportColumn",
+    "App\\Models\\PayExportProfile": "Lasabro\\Payroll\\Models\\PayExportProfile",
+    "App\\Models\\PayJournalAccount": "Lasabro\\Payroll\\Models\\PayJournalAccount",
+    "App\\Models\\PayPayslip": "Lasabro\\Payroll\\Models\\PayPayslip",
+    "App\\Models\\PayPayslipBand": "Lasabro\\Payroll\\Models\\PayPayslipBand",
+    "App\\Models\\PayPayslipFlag": "Lasabro\\Payroll\\Models\\PayPayslipFlag",
+    "App\\Models\\PayPayslipLine": "Lasabro\\Payroll\\Models\\PayPayslipLine",
+    "App\\Models\\PayRun": "Lasabro\\Payroll\\Models\\PayRun",
+    "App\\Models\\PayRunExclusion": "Lasabro\\Payroll\\Models\\PayRunExclusion",
+    "App\\Models\\PayRunInput": "Lasabro\\Payroll\\Models\\PayRunInput",
+    "App\\Models\\PayRunLock": "Lasabro\\Payroll\\Models\\PayRunLock",
+    "App\\Models\\PayRunMember": "Lasabro\\Payroll\\Models\\PayRunMember",
+    "App\\Models\\PayScheme": "Lasabro\\Payroll\\Models\\PayScheme",
+    "App\\Models\\PaySchemeAssignment": "Lasabro\\Payroll\\Models\\PaySchemeAssignment",
+    "App\\Models\\PaySchemeVersion": "Lasabro\\Payroll\\Models\\PaySchemeVersion",
+    "App\\Models\\PayTaxBracket": "Lasabro\\Payroll\\Models\\PayTaxBracket",
+    "App\\Providers\\PayrollServiceProvider": "Lasabro\\Payroll\\PayrollServiceProvider",
+    "App\\Services\\Hr\\Payroll\\BracketValidator": "Lasabro\\Payroll\\Services\\BracketValidator",
+    "App\\Services\\Hr\\Payroll\\ExportFields": "Lasabro\\Payroll\\Services\\ExportFields",
+    "App\\Services\\Hr\\Payroll\\ExportFormatError": "Lasabro\\Payroll\\Services\\ExportFormatError",
+    "App\\Services\\Hr\\Payroll\\ExportFormatter": "Lasabro\\Payroll\\Services\\ExportFormatter",
+    "App\\Services\\Hr\\Payroll\\JournalBuilder": "Lasabro\\Payroll\\Services\\JournalBuilder",
+    "App\\Services\\Hr\\Payroll\\PayRound": "Lasabro\\Payroll\\Services\\PayRound",
+    "App\\Services\\Hr\\Payroll\\PayRunFlow": "Lasabro\\Payroll\\Services\\PayRunFlow",
+    "App\\Services\\Hr\\Payroll\\PayrollConfigResolver": "Lasabro\\Payroll\\Services\\PayrollConfigResolver",
+    "App\\Services\\Hr\\Payroll\\PayrollDryRun": "Lasabro\\Payroll\\Services\\PayrollDryRun",
+    "App\\Services\\Hr\\Payroll\\PayrollEngine": "Lasabro\\Payroll\\Services\\PayrollEngine",
+    "App\\Services\\Hr\\Payroll\\PayrollExportService": "Lasabro\\Payroll\\Services\\PayrollExportService",
+    "App\\Services\\Hr\\Payroll\\PayrollRunService": "Lasabro\\Payroll\\Services\\PayrollRunService",
+    "App\\Services\\Hr\\Payroll\\PayslipPdf": "Lasabro\\Payroll\\Services\\PayslipPdf",
+    "App\\Services\\Hr\\Payroll\\PayslipPresenter": "Lasabro\\Payroll\\Services\\PayslipPresenter",
+    "App\\Services\\Hr\\Payroll\\Proration": "Lasabro\\Payroll\\Services\\Proration",
+    "Database\\Seeders\\HrPayrollExportSeeder": "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollExportSeeder",
+    "Database\\Seeders\\HrPayrollRunSeeder": "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollRunSeeder",
+    "Database\\Seeders\\HrPayrollSeeder": "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollSeeder"
+  },
+  "host_dependencies": {
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Models": [
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Organization",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ],
+    "App\\Support": [
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Immutable",
+      "Lookup"
+    ],
+    "App\\Casts": [
+      "UtcDateTime"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "database\\seeders\\DatabaseSeeder.php": [
+      "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollExportSeeder",
+      "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollRunSeeder",
+      "Lasabro\\Payroll\\Database\\Seeders\\HrPayrollSeeder"
+    ]
+  }
+}

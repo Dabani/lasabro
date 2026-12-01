@@ -1,0 +1,45 @@
+{
+    "name": "lasabro/payroll",
+    "description": "Pay schemes and components, tax brackets, payroll runs with locks and approval, payslips with self-service, bank, declaration and journal exports.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Payroll\\": "src/",
+            "Lasabro\\Payroll\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Payroll",
+            "title": "Payroll",
+            "tier": "domain",
+            "provider": "Lasabro\\Payroll\\PayrollServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Attendance": "^1.0",
+                "Lasabro.Hr": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu"
+            ]
+        }
+    }
+}

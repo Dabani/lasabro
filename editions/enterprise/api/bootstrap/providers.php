@@ -4,7 +4,6 @@ use App\Providers\AppServiceProvider;
 use App\Providers\CopsFoundationServiceProvider;
 use App\Providers\DatabaseServiceProvider;
 use App\Providers\LasabroHostServiceProvider;
-use App\Providers\PayrollServiceProvider;
 use Lasabro\Billing\BillingServiceProvider;
 use Lasabro\Meetings\MeetingsServiceProvider;
 use Lasabro\Portal\PortalServiceProvider;
@@ -17,5 +16,4 @@ return [
     AppServiceProvider::class,
     DatabaseServiceProvider::class,
     LasabroHostServiceProvider::class,
-    PayrollServiceProvider::class,
 ];

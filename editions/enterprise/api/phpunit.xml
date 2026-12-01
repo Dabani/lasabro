@@ -7,6 +7,7 @@
     <testsuites>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
+            <directory>../../../plugins/payroll/tests/Unit</directory>
             <directory>../../../plugins/attendance/tests/Unit</directory>
             <directory>../../../plugins/hr/tests/Unit</directory>
             <directory>../../../plugins/meetings/tests/Unit</directory>
@@ -20,6 +21,7 @@
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>../../../plugins/payroll/tests/Feature</directory>
             <directory>../../../plugins/attendance/tests/Feature</directory>
             <directory>../../../plugins/recruitment/tests/Feature</directory>
             <directory>../../../plugins/hr/tests/Feature</directory>
