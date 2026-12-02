@@ -676,6 +676,13 @@
     "component": "ClientPortalAdminPage"
   },
   {
+    "path": "/admin/plugins",
+    "permission": [
+      "plugins.view"
+    ],
+    "component": "PluginsPage"
+  },
+  {
     "path": "/profile",
     "permission": null,
     "component": "ProfilePage"

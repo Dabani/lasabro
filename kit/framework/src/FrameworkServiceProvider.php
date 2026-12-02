@@ -11,6 +11,12 @@ use Lasabro\Framework\Console\PluginDocsCommand;
 use Lasabro\Framework\Console\PluginInfoCommand;
 use Lasabro\Framework\Console\PluginInstallCommand;
 use Lasabro\Framework\Console\PluginListCommand;
+use Lasabro\Framework\Console\PackageAddCommand;
+use Lasabro\Framework\Console\PackageAuditCommand;
+use Lasabro\Framework\Console\PackageListCommand;
+use Lasabro\Framework\Console\PackageRemoveCommand;
+use Lasabro\Framework\Console\PluginRemoveCommand;
+use Lasabro\Framework\Console\PluginRequireCommand;
 use Lasabro\Framework\Console\PluginUninstallCommand;
 use Lasabro\Framework\Contracts\ManifestSource;
 use Lasabro\Framework\Contracts\MigrationRunner;
@@ -24,6 +30,10 @@ use Lasabro\Framework\Support\ArtisanMigrationRunner;
 use Lasabro\Framework\Support\ComposerManifestSource;
 use Lasabro\Framework\Support\DatabaseResourceLedger;
 use Lasabro\Framework\Support\DatabaseStateStore;
+use Lasabro\Framework\Support\SymfonyProcessRunner;
+use Lasabro\Framework\Packages\PackageManager;
+use Lasabro\Framework\Packages\PluginInstaller;
+use Lasabro\Framework\Packages\ProcessRunner;
 use Lasabro\Framework\Support\SeederDeclarationHandler;
 
 /**
@@ -56,6 +66,26 @@ class FrameworkServiceProvider extends ServiceProvider
             $this->cacheFile(),
             (array) $app['config']->get('lasabro.provided', []),
         ));
+        $this->app->singleton(ProcessRunner::class, SymfonyProcessRunner::class);
+        $this->app->singleton(PackageManager::class, function ($app) {
+            $c = (array) $app['config']->get('lasabro.packages', []);
+            $web = $c['web_path'] ?? null;
+            if (is_string($web) && $web !== '' && ! is_dir($web)) {
+                $web = realpath(base_path($web)) ?: null;      // LASABRO_WEB_PATH may be relative to the API folder (../web)
+            }
+
+            return new PackageManager(
+                $app->make(ProcessRunner::class), base_path(), $web ?: null, (string) ($c['mode'] ?? 'cli'),
+                (string) ($c['composer_binary'] ?? 'composer'), (string) ($c['npm_binary'] ?? 'npm'),
+                (array) ($c['allowed_vendors'] ?? ['lasabro', '@lasabro']), (bool) ($c['allow_third_party'] ?? false), (int) ($c['timeout'] ?? 900),
+            );
+        });
+        $this->app->singleton(PluginInstaller::class, fn ($app) => new PluginInstaller($app->make(PackageManager::class), function (string $package): ?array {
+            $file = base_path('vendor/' . $package . '/composer.json');
+            $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+
+            return is_array($data) && isset($data['extra']['lasabro']['id']) ? $data['extra']['lasabro'] : null;
+        }));
         $this->app->singleton(SeederDeclarationHandler::class, fn ($app) => new SeederDeclarationHandler($app->make(ResourceLedger::class)));
         $this->app->afterResolving(DeclarationRegistry::class, fn (DeclarationRegistry $r, $app) => $r->register($app->make(SeederDeclarationHandler::class)));
 
@@ -72,6 +102,7 @@ class FrameworkServiceProvider extends ServiceProvider
             $this->commands([
                 PluginListCommand::class, PluginInfoCommand::class, PluginInstallCommand::class, PluginActivateCommand::class,
                 PluginDeactivateCommand::class, PluginUninstallCommand::class, PluginDiscoverCommand::class, PluginDocsCommand::class,
+                PackageAddCommand::class, PackageRemoveCommand::class, PackageListCommand::class, PackageAuditCommand::class, PluginRequireCommand::class, PluginRemoveCommand::class,
             ]);
         }
     }

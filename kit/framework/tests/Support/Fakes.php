@@ -72,6 +72,18 @@ final class ArrayStateStore implements StateStore
         unset($this->states[$pluginId]);
     }
 
+    public function events(string $pluginId, int $limit = 20): array
+    {
+        $out = [];
+        foreach (array_reverse($this->events) as $e) {
+            if (str_starts_with($e, $pluginId . ':')) {
+                $out[] = ['action' => substr($e, strlen($pluginId) + 1), 'detail' => null, 'at' => ''];
+            }
+        }
+
+        return array_slice($out, 0, $limit);
+    }
+
     public function event(string $pluginId, string $action, ?string $detail = null): void
     {
         $this->events[] = "{$pluginId}:{$action}";

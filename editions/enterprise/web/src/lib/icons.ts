@@ -106,5 +106,7 @@ import { IconBeach, IconPlane, IconReceipt2 } from '@tabler/icons-react';
 Object.assign(MAP, { IconBeach, IconPlane, IconReceipt2, IconConfetti, IconShoppingCart });
 import { IconCoins } from '@tabler/icons-react';
 Object.assign(MAP, { IconCoins });
+import { IconPuzzle } from '@tabler/icons-react';
+Object.assign(MAP, { IconPuzzle });
 
 export const iconFor = (name?: string | null): Icon => (name && MAP[name]) || IconCircle;

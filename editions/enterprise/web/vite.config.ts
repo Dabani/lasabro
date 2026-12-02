@@ -11,7 +11,7 @@ function i18nLanguageSlices(): Plugin {
     name: 'i18n-language-slices',
     enforce: 'pre',
     load(id) {
-      const m = /^(.*[\\/](?:bundle|patch)\d+[a-z]*\.ts)\?(?:.*&)?lang=(en|fr|rw|sw)(?:&|$)/.exec(id);
+      const m = /^(.*[\\/](?:(?:bundle|patch)\d+[a-z]*|features[\\/][a-z0-9-]+)\.ts)\?(?:.*&)?lang=(en|fr|rw|sw)(?:&|$)/.exec(id);
       if (!m) return null;
       const slice = sliceLanguage(readFileSync(m[1], 'utf8'), m[2] as LangCode);
       if (slice === null) this.error(`i18n: no "${m[2]}" block found in ${m[1]}`);

@@ -21,6 +21,7 @@ use Lasabro\Meetings\Database\Seeders\MeetingsSeeder;
 use Lasabro\Payroll\Database\Seeders\HrPayrollExportSeeder;
 use Lasabro\Payroll\Database\Seeders\HrPayrollRunSeeder;
 use Lasabro\Payroll\Database\Seeders\HrPayrollSeeder;
+use Lasabro\PluginManager\Database\Seeders\PluginManagerSeeder;
 use Lasabro\Portal\Database\Seeders\PortalSeeder;
 use Lasabro\Procurement\Database\Seeders\ProcurementFilesSeeder;
 use Lasabro\Procurement\Database\Seeders\ProcurementInvoicesSeeder;
@@ -79,6 +80,7 @@ class DatabaseSeeder extends Seeder
             MeetingsOnlineSeeder::class, // Online meeting lookups
             MeetingsCollabSeeder::class,
             MeetingBaselineAccessSeeder::class, // COPS b37: every role may open its own meetings and decide its approvals
+            PluginManagerSeeder::class,      // plugin manager permissions and menu
             PolishSeeder::class,             // currency list and menu icons
             CodesSeeder::class,              // system rule sets with fixed keys
         ]);

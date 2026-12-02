@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e1306cb3692fbca6f656b006635fea31",
+    "content-hash": "ce0427b0fd4fc6d748dfb1d033f17ae7",
     "packages": [
         {
             "name": "brick/math",
@@ -2687,6 +2687,61 @@
                 }
             ],
             "description": "Pay schemes and components, tax brackets, payroll runs with locks and approval, payslips with self-service, bank, declaration and journal exports.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/plugin-manager",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/plugin-manager",
+                "reference": "20d213d3b0d5b235716433d23c412a3067b463a4"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.PluginManager",
+                    "title": "Plugin Manager",
+                    "tier": "platform",
+                    "provider": "Lasabro\\PluginManager\\PluginManagerServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\PluginManager\\": "src/",
+                    "Lasabro\\PluginManager\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Manage the plugins of a LASABRO installation: list, activate, deactivate, install and remove them, with dependency notices and an audit trail.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11392,6 +11447,7 @@
         "lasabro/leave": 20,
         "lasabro/meetings": 20,
         "lasabro/payroll": 20,
+        "lasabro/plugin-manager": 20,
         "lasabro/portal": 20,
         "lasabro/procurement": 20,
         "lasabro/projects": 20,
@@ -11403,8 +11459,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "ext-bcmath": "*",
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-bcmath": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

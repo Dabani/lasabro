@@ -35,6 +35,7 @@ const OrganizationPage = pg(() => import('../pages/OrganizationPage'), 'Organiza
 const DepartmentsPage = pg(() => import('../pages/DepartmentsPage'), 'DepartmentsPage');
 const LocationsPage = pg(() => import('../pages/LocationsPage'), 'LocationsPage');
 const LookupsPage = pg(() => import('../pages/LookupsPage'), 'LookupsPage');
+const PluginsPage = pg(() => import('../pages/PluginsPage'), 'PluginsPage');
 const AuditLogPage = pg(() => import('../pages/AuditLogPage'), 'AuditLogPage');
 const ApprovalsPage = pg(() => import('../pages/ApprovalsPage'), 'ApprovalsPage');
 const EmployeesPage = pg(() => import('../pages/EmployeesPage'), 'EmployeesPage');
@@ -189,6 +190,7 @@ export const enterprise = definePlugin<ComponentType<any>>({
     { path: '/invoices/:id', component: InvoiceDetailPage, permission: 'billing.view' },
     { path: '/admin/tax-rates', component: TaxRatesPage, permission: 'billing.configure' },
     { path: '/admin/client-portal', component: ClientPortalAdminPage, permission: 'client.manage' },
+    { path: '/admin/plugins', component: PluginsPage, permission: 'plugins.view' },
     { path: '/profile', component: ProfilePage },
   ],
 });

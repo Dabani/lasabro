@@ -4,11 +4,7 @@ use App\Providers\AppServiceProvider;
 use App\Providers\CopsFoundationServiceProvider;
 use App\Providers\DatabaseServiceProvider;
 use App\Providers\LasabroHostServiceProvider;
-use Lasabro\Billing\BillingServiceProvider;
-use Lasabro\Meetings\MeetingsServiceProvider;
-use Lasabro\Portal\PortalServiceProvider;
 use Lasabro\Projects\ProjectsServiceProvider;
-use Lasabro\TimeTracking\TimeServiceProvider;
 
 return [
     ProjectsServiceProvider::class,

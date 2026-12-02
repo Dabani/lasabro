@@ -19,7 +19,7 @@ Route::prefix('v1')->group(function () {
 
     // ---- authenticated + tenant context -------------------------------------------------------
     Route::middleware(['auth:sanctum', 'org.context'])->group(function () {
-        require __DIR__ . '/foundation.php';
+        require __DIR__.'/foundation.php';
         // Projects and tasks   // Approvals, rules, scope, employees, clients
 
         Route::post('auth/logout', [V1\AuthController::class, 'logout']);

@@ -29,6 +29,21 @@ return [
     'boot_all' => env('LASABRO_BOOT_ALL', false),
 
     /*
+    | Package management (composer for the API, npm for the web app), used by `lasabro:package:*`, `lasabro:plugin:require` / `remove` and the Plugin Manager.
+    |   mode: disabled = nothing runs; cli = operators on the command line only; web = the Plugin Manager screen may run it too.
+    | Running composer from a web request is an attack surface: keep `cli` in production unless you have a deployment pipeline that justifies `web`.
+    */
+    'packages' => [
+        'mode' => env('LASABRO_PACKAGE_MANAGER', 'cli'),
+        'composer_binary' => env('LASABRO_COMPOSER_BIN', 'composer'),
+        'npm_binary' => env('LASABRO_NPM_BIN', 'npm'),
+        'web_path' => env('LASABRO_WEB_PATH'),           // folder of the web application (package.json); null = no npm operations
+        'allowed_vendors' => ['lasabro', '@lasabro'],
+        'allow_third_party' => (bool) env('LASABRO_PACKAGE_THIRD_PARTY', false),
+        'timeout' => 900,
+    ],
+
+    /*
     | Composer package type that marks a package as a LASABRO plugin (composer.json "type").
     */
     'package_type' => 'lasabro-plugin',

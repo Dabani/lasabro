@@ -20,10 +20,10 @@ const base: Record<string, () => Promise<{ default: Dict }>> = {
   en: () => import('./en'), fr: () => import('./fr'), rw: () => import('./rw'), sw: () => import('./sw'),
 };
 const slices: Record<string, Record<string, () => Promise<unknown>>> = {
-  en: import.meta.glob('./{bundle,patch}[0-9]*.ts', { query: { lang: 'en' }, import: 'default' }),
-  fr: import.meta.glob('./{bundle,patch}[0-9]*.ts', { query: { lang: 'fr' }, import: 'default' }),
-  rw: import.meta.glob('./{bundle,patch}[0-9]*.ts', { query: { lang: 'rw' }, import: 'default' }),
-  sw: import.meta.glob('./{bundle,patch}[0-9]*.ts', { query: { lang: 'sw' }, import: 'default' }),
+  en: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'en' }, import: 'default' }),
+  fr: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'fr' }, import: 'default' }),
+  rw: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'rw' }, import: 'default' }),
+  sw: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'sw' }, import: 'default' }),
 };
 
 const loading = new Map<string, Promise<void>>();

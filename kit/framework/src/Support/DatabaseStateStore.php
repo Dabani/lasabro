@@ -45,6 +45,16 @@ final class DatabaseStateStore implements StateStore
         DB::table('lasabro_plugins')->where('code', $pluginId)->delete();
     }
 
+    public function events(string $pluginId, int $limit = 20): array
+    {
+        if (! Schema::hasTable('lasabro_plugin_events')) {
+            return [];
+        }
+
+        return DB::table('lasabro_plugin_events')->where('plugin_code', $pluginId)->orderByDesc('created_at')->orderByDesc('id')->limit($limit)->get()
+            ->map(fn ($r) => ['action' => $r->action, 'detail' => $r->detail, 'at' => (string) $r->created_at])->all();
+    }
+
     public function event(string $pluginId, string $action, ?string $detail = null): void
     {
         DB::table('lasabro_plugin_events')->insert([
