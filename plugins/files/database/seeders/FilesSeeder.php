@@ -1,6 +1,6 @@
 <?php
 
-namespace Lasabro\Files;
+namespace Lasabro\Files\Database\Seeders;
 
 use App\Models\DashboardWidget;
 use App\Models\Language;
@@ -61,8 +61,10 @@ class FilesSeeder extends Seeder
         foreach ($data as $typeCode => [$name, $rows]) {
             $type = LookupType::updateOrCreate(['code' => $typeCode], ['name' => $name, 'is_system' => true]);
             foreach ($rows as $i => [$code, $color, $icon, $en, $fr, $rw, $sw]) {
-                $v = LookupValue::updateOrCreate(['lookup_type_id' => $type->id, 'organization_id' => null, 'code' => $code],
-                    ['color' => $color, 'icon' => $icon, 'sort_order' => $i, 'is_system' => true, 'is_active' => true]);
+                $v = LookupValue::updateOrCreate(
+                    ['lookup_type_id' => $type->id, 'organization_id' => null, 'code' => $code],
+                    ['color' => $color, 'icon' => $icon, 'sort_order' => $i, 'is_system' => true, 'is_active' => true]
+                );
                 foreach (['en' => $en, 'fr' => $fr, 'rw' => $rw, 'sw' => $sw] as $lc => $label) {
                     $v->translations()->firstOrCreate(['language_id' => $langs[$lc]], ['label' => $label]);
                 }
@@ -78,16 +80,32 @@ class FilesSeeder extends Seeder
 
     private function menuAndWidgets(): void
     {
-        $perm = fn (?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        MenuItem::updateOrCreate(['code' => 'files'], ['parent_id' => null, 'label_key' => 'menu.files', 'icon' => 'IconFiles', 'route' => '/files',
-            'permission_id' => $perm('file.view'), 'sort_order' => 20, 'is_active' => true]);
+        $perm = fn(?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
+        MenuItem::updateOrCreate(['code' => 'files'], [
+            'parent_id' => null,
+            'label_key' => 'menu.files',
+            'icon' => 'IconFiles',
+            'route' => '/files',
+            'permission_id' => $perm('file.view'),
+            'sort_order' => 20,
+            'is_active' => true
+        ]);
 
-        foreach ([
-            ['stat_files', 'stat_card', 'file.view', 3, 'IconFiles', 'teal'],
-            ['stat_pending_deletions', 'stat_card', 'file.delete_approve', 3, 'IconTrashX', 'red'],
-        ] as [$code, $type, $p, $w, $icon, $color]) {
-            DashboardWidget::updateOrCreate(['code' => $code], ['name_key' => "widget.$code", 'widget_type_id' => Lookup::id('widget_type', $type),
-                'permission_id' => $perm($p), 'default_width' => $w, 'icon' => $icon, 'color' => $color, 'is_active' => true]);
+        foreach (
+            [
+                ['stat_files', 'stat_card', 'file.view', 3, 'IconFiles', 'teal'],
+                ['stat_pending_deletions', 'stat_card', 'file.delete_approve', 3, 'IconTrashX', 'red'],
+            ] as [$code, $type, $p, $w, $icon, $color]
+        ) {
+            DashboardWidget::updateOrCreate(['code' => $code], [
+                'name_key' => "widget.$code",
+                'widget_type_id' => Lookup::id('widget_type', $type),
+                'permission_id' => $perm($p),
+                'default_width' => $w,
+                'icon' => $icon,
+                'color' => $color,
+                'is_active' => true
+            ]);
         }
     }
 
