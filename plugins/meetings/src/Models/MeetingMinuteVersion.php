@@ -3,12 +3,12 @@
 namespace Lasabro\Meetings\Models;
 
 use App\Casts\UtcDateTime;
-use App\Models\FileAsset;
 use App\Models\LookupValue;
 use App\Models\User;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Files\Models\FileAsset;
 
 class MeetingMinuteVersion extends Model
 {

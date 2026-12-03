@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Files\Services;
 
 /** Hook for malware scanning (e.g. ClamAV). Bind a real implementation in AppServiceProvider; default accepts everything. */
 interface FileScanner

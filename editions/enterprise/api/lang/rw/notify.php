@@ -5,14 +5,6 @@ return [
     'open' => 'Fungura ku rubuga',
     'footer' => 'Iyi mesaje yoherejwe mu buryo bwikora. Ntukayisubize.',
     'chat_escalated' => 'Ngiye kukugeza ku mukozi w\'ubufasha. Tegereza gato.',
-    'file_delete_requested' => [
-        'title' => 'Hasabwe gusiba dosiye',
-        'body' => ':user yasabye gusiba dosiye « :file ». Yifungure wemeze cyangwa wange.',
-    ],
-    'file_delete_decided' => [
-        'title' => 'Ubusabe bwo gusiba :decision',
-        'body' => 'Ubusabe bwo gusiba « :file » bwarasuzumwe na :user.',
-    ],
     // COPS Phase 0 approvals
     'approval_requested' => [
         'title' => 'Kwemeza birakenewe: :title',

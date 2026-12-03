@@ -6,9 +6,7 @@ use App\Console\Commands\ApprovalsEscalate;
 use App\Console\Commands\RulesExpire;
 use App\Events\ApprovalFinalised;
 use App\Services\Approvals\OutcomeDispatcher;
-use App\Services\ClamAvScanner;
 use App\Services\ClientContext;
-use App\Services\FileScanner;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
@@ -24,11 +22,6 @@ class CopsFoundationServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../../config/cops.php', 'cops');
         $this->app->scoped(ClientContext::class);                        // fresh per request / queue job
-
-        // Real malware scanning when enabled; AppServiceProvider keeps the permissive default otherwise.
-        if (config('ops.clamav.enabled')) {
-            $this->app->bind(FileScanner::class, ClamAvScanner::class);
-        }
     }
 
     public function boot(): void

@@ -3,17 +3,17 @@
 namespace Lasabro\Trips\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\FileResource;
-use App\Models\FileAsset;
 use App\Models\LookupType;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
-use App\Services\FileAccess;
-use App\Services\FileService;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Files\Http\Resources\FileResource;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Services\FileAccess;
+use Lasabro\Files\Services\FileService;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Trips\Models\Trip;
 use Lasabro\Trips\Models\TripAdvance;

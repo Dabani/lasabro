@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Services\FileService;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Files\Services\FileService;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAttendance;
 use Tests\TestCase;

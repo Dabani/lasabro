@@ -5,14 +5,6 @@ return [
     'open' => 'Ouvrir dans la plateforme',
     'footer' => 'Ce message a été envoyé automatiquement. Merci de ne pas y répondre.',
     'chat_escalated' => 'Je vous mets en relation avec un agent. Veuillez patienter un instant.',
-    'file_delete_requested' => [
-        'title' => 'Suppression de fichier demandée',
-        'body' => ':user demande la suppression du fichier « :file ». Ouvrez-le pour approuver ou rejeter.',
-    ],
-    'file_delete_decided' => [
-        'title' => 'Demande de suppression :decision',
-        'body' => 'La demande de suppression de « :file » a été :decision par :user.',
-    ],
     // COPS Phase 0 approvals
     'approval_requested' => [
         'title' => 'Approbation requise : :title',

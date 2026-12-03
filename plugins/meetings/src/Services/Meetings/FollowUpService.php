@@ -2,7 +2,6 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\FileLink;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
@@ -12,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Files\Models\FileLink;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAction;
 use Lasabro\Meetings\Models\MeetingFollowupHistory;

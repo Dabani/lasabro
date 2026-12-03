@@ -30,7 +30,8 @@
             "tier": "domain",
             "provider": "Lasabro\\ServiceDesk\\ServiceDeskServiceProvider",
             "requires": {
-                "Lasabro.Core": "^1.0"
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Files": "^1.0"
             },
             "suggests": {},
             "frontends": {},

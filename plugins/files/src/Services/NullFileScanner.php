@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Files\Services;
 
 class NullFileScanner implements FileScanner
 {

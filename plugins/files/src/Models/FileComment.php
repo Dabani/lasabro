@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Files\Models;
 
+use App\Models\LookupValue;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 

@@ -2,7 +2,7 @@
 
 Support cases with SLA, comments and the support chat with its bot; IT assets, equipment movements with approval, the access register, and security incidents with SLA timers.
 
-> **Dependency notice:** Lasabro.ServiceDesk requires **Lasabro.Core** `^1.0`. It cannot be activated unless Lasabro.Core are installed and active.
+> **Dependency notice:** Lasabro.ServiceDesk requires **Lasabro.Core** `^1.0`, **Lasabro.Files** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Files are installed and active.
 
 ## Install
 

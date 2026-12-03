@@ -1,0 +1,121 @@
+{
+  "id": "Lasabro.Files",
+  "slug": "files",
+  "namespace": "Files",
+  "title": "Controlled files",
+  "tier": "platform",
+  "description": "Controlled file library: classification levels, versions, links, comments, legal hold, formal deletion requests, malware scanning.",
+  "requires": {
+    "Lasabro.Core": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu",
+    "widgets"
+  ],
+  "menu": [
+    "files"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "FileAsset",
+        "FileClassificationRule",
+        "FileComment",
+        "FileDeletionRequest",
+        "FileLink",
+        "FileVersion"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "FileController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "FileResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "FileAccess",
+        "FileScanner",
+        "FileService",
+        "ClamAvScanner",
+        "NullFileScanner"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "PurgeDeletedFiles"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "FilesSeeder"
+      ],
+      "to": "database/seeders"
+    }
+  ],
+  "provider": {
+    "generate": "FilesServiceProvider",
+    "commands": [
+      "PurgeDeletedFiles"
+    ],
+    "doc": "Binds the malware scanner (ClamAV when OPS_CLAMAV is enabled, a permissive scanner otherwise) and registers the purge command.",
+    "uses": [
+      "App\\Services\\ClamAvScanner",
+      "App\\Services\\FileScanner",
+      "App\\Services\\NullFileScanner"
+    ],
+    "register": "$this->app->bind(FileScanner::class, config('ops.clamav.enabled') ? ClamAvScanner::class : NullFileScanner::class);"
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "files",
+        "file": "routes/api.php",
+        "start": "// ---- files",
+        "end": "// ---- Reports",
+        "controllers": [
+          "FileController"
+        ]
+      }
+    ]
+  },
+  "migrations": [
+    "2026_10_16_000009_create_file_tables.php"
+  ],
+  "lang": [],
+  "lang_blocks": {
+    "notify.php": [
+      "file_delete_requested",
+      "file_delete_decided"
+    ]
+  },
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": [
+    "stat_files",
+    "stat_pending_deletions"
+  ]
+}

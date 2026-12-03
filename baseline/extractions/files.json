@@ -1,0 +1,65 @@
+{
+  "plugin": "Lasabro.Files",
+  "moved": {
+    "App\\Console\\Commands\\PurgeDeletedFiles": "Lasabro\\Files\\Console\\PurgeDeletedFiles",
+    "App\\Http\\Controllers\\Api\\V1\\FileController": "Lasabro\\Files\\Http\\Controllers\\FileController",
+    "App\\Http\\Resources\\Api\\V1\\FileResource": "Lasabro\\Files\\Http\\Resources\\FileResource",
+    "App\\Models\\FileAsset": "Lasabro\\Files\\Models\\FileAsset",
+    "App\\Models\\FileClassificationRule": "Lasabro\\Files\\Models\\FileClassificationRule",
+    "App\\Models\\FileComment": "Lasabro\\Files\\Models\\FileComment",
+    "App\\Models\\FileDeletionRequest": "Lasabro\\Files\\Models\\FileDeletionRequest",
+    "App\\Models\\FileLink": "Lasabro\\Files\\Models\\FileLink",
+    "App\\Models\\FileVersion": "Lasabro\\Files\\Models\\FileVersion",
+    "App\\Services\\ClamAvScanner": "Lasabro\\Files\\Services\\ClamAvScanner",
+    "App\\Services\\FileAccess": "Lasabro\\Files\\Services\\FileAccess",
+    "App\\Services\\FileScanner": "Lasabro\\Files\\Services\\FileScanner",
+    "App\\Services\\FileService": "Lasabro\\Files\\Services\\FileService",
+    "App\\Services\\NullFileScanner": "Lasabro\\Files\\Services\\NullFileScanner",
+    "Database\\Seeders\\FilesSeeder": "Lasabro\\Files\\FilesSeeder"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "AuditLog",
+      "DashboardWidget",
+      "Language",
+      "LookupType",
+      "LookupValue",
+      "MenuItem",
+      "Permission",
+      "Role",
+      "User"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "Lookup"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "Notifier",
+      "OrganizationContext"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app/Http/Controllers/Api/V1/DashboardController.php": [
+      "Lasabro\\Files\\Models\\FileAsset",
+      "Lasabro\\Files\\Models\\FileDeletionRequest",
+      "Lasabro\\Files\\Services\\FileAccess"
+    ],
+    "app/Http/Controllers/Api/V1/OrganizationController.php": [
+      "Lasabro\\Files\\Services\\FileService"
+    ],
+    "app/Http/Controllers/Api/V1/PublicController.php": [
+      "Lasabro\\Files\\Services\\FileService"
+    ],
+    "app/Http/Controllers/Api/V1/MeController.php": [
+      "Lasabro\\Files\\Services\\FileService"
+    ],
+    "database/seeders/DatabaseSeeder.php": [
+      "Lasabro\\Files\\FilesSeeder"
+    ]
+  }
+}

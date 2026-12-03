@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\OrganizationResource;
 use App\Services\AuditLogger;
-use App\Services\FileService;
 use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
+use Lasabro\Files\Services\FileService;
 
 class OrganizationController extends Controller
 {

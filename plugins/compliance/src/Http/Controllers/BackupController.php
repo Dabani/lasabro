@@ -3,13 +3,9 @@
 namespace Lasabro\Compliance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\FileResource;
-use App\Models\FileAsset;
 use App\Models\LookupType;
 use App\Models\LookupValue;
 use App\Services\AuditLogger;
-use App\Services\FileAccess;
-use App\Services\FileService;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;
@@ -19,6 +15,10 @@ use Illuminate\Validation\Rule;
 use Lasabro\Compliance\Http\Resources\BackupResource;
 use Lasabro\Compliance\Models\BackupVerification;
 use Lasabro\Compliance\Services\ObligationService;
+use Lasabro\Files\Http\Resources\FileResource;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Services\FileAccess;
+use Lasabro\Files\Services\FileService;
 
 /** Backup Verification Register. */
 class BackupController extends Controller

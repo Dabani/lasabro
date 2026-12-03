@@ -3,16 +3,11 @@
 namespace Lasabro\Archive\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\FileResource;
 use App\Models\Department;
-use App\Models\FileAsset;
-use App\Models\FileClassificationRule;
 use App\Models\Location;
 use App\Models\LookupType;
 use App\Models\LookupValue;
 use App\Services\AuditLogger;
-use App\Services\FileAccess;
-use App\Services\FileService;
 use App\Services\OrganizationContext;
 use App\Services\References;
 use App\Support\AppliesListQuery;
@@ -26,6 +21,11 @@ use Lasabro\Archive\Imports\RecordsImport;
 use Lasabro\Archive\Models\ArchiveAccessLog;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Files\Http\Resources\FileResource;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Models\FileClassificationRule;
+use Lasabro\Files\Services\FileAccess;
+use Lasabro\Files\Services\FileService;
 use Maatwebsite\Excel\Facades\Excel;
 
 class RecordController extends Controller

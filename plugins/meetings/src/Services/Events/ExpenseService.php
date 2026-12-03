@@ -4,7 +4,6 @@ namespace Lasabro\Meetings\Services\Events;
 
 use App\Models\ApprovalAction;
 use App\Models\ApprovalRequest;
-use App\Models\FileLink;
 use App\Models\User;
 use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
@@ -13,6 +12,7 @@ use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Files\Models\FileLink;
 use Lasabro\Meetings\Models\Event;
 use Lasabro\Meetings\Models\EventExpense;
 

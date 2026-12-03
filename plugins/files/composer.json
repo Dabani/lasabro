@@ -1,0 +1,44 @@
+{
+    "name": "lasabro/files",
+    "description": "Controlled file library: classification levels, versions, links, comments, legal hold, formal deletion requests, malware scanning.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Files\\": "src/",
+            "Lasabro\\Files\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Files",
+            "title": "Controlled files",
+            "tier": "platform",
+            "provider": "Lasabro\\Files\\FilesServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu",
+                "widgets"
+            ]
+        }
+    }
+}

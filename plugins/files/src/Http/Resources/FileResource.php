@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Resources\Api\V1;
+namespace Lasabro\Files\Http\Resources;
 
-use App\Services\FileAccess;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Lasabro\Files\Services\FileAccess;
 
 class FileResource extends JsonResource
 {

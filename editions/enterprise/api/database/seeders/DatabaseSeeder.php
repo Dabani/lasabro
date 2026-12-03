@@ -7,6 +7,7 @@ use Lasabro\Archive\Database\Seeders\ArchiveSeeder;
 use Lasabro\Attendance\Database\Seeders\HrAttendanceSeeder;
 use Lasabro\Billing\Database\Seeders\BillingSeeder;
 use Lasabro\Compliance\Database\Seeders\ComplianceSeeder;
+use Lasabro\Files\FilesSeeder;
 use Lasabro\Hr\Database\Seeders\HrSeeder;
 use Lasabro\Leave\Database\Seeders\HrLeaveSeeder;
 use Lasabro\Meetings\Database\Seeders\EventsExpensesSeeder;
@@ -31,6 +32,7 @@ use Lasabro\Procurement\Database\Seeders\ProcurementSeeder;
 use Lasabro\Projects\Database\Seeders\ProjectsSeeder;
 use Lasabro\Recruitment\Database\Seeders\HrRecruitmentSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ITOperationsSeeder;
+use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskFilesBotSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskRolesSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskSeeder;
 use Lasabro\TimeTracking\Database\Seeders\TimeSeeder;
@@ -49,6 +51,7 @@ class DatabaseSeeder extends Seeder
             DemoOrganizationSeeder::class,   // generic demo tenant; remove for production installs
             ServiceDeskRolesSeeder::class,   // Widgets per role + admin phone (runs after roles exist)
             FilesSeeder::class,              // File lookups, classification levels, menu, widgets, role grants
+            ServiceDeskFilesBotSeeder::class, // Support bot answer about deleting files
             ITOperationsSeeder::class,       // Assets, movements, access register, incidents, IT manager role
             ArchiveSeeder::class,            // Records, retention, disposal, legal references, records manager + compliance officer roles
             ComplianceSeeder::class,         // Backups, training, compliance calendar, audits

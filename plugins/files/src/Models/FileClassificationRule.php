@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Files\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

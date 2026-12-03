@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Files\Services;
 
-use App\Models\FileAsset;
-use App\Models\FileClassificationRule;
+use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Models\FileClassificationRule;
 
 /**
  * The ONE place that decides who may do what with a file. Controllers never re-implement these rules.

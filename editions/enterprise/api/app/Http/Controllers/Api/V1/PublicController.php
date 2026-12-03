@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\Organization;
-use App\Services\FileService;
 use Illuminate\Support\Facades\Storage;
+use Lasabro\Files\Services\FileService;
 
 class PublicController extends Controller
 {

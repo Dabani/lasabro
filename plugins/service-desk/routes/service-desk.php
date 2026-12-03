@@ -14,6 +14,8 @@ Route::post('cases', [V1\CaseController::class, 'store'])->middleware('perm:case
 Route::get('cases/{id}', [V1\CaseController::class, 'show'])->middleware('perm:case.view_own,case.view_all');
 Route::patch('cases/{id}', [V1\CaseController::class, 'update'])->middleware('perm:case.update_status,case.assign');
 Route::post('cases/{id}/comments', [V1\CaseController::class, 'comment'])->middleware('perm:case.comment');
+Route::get('cases/{id}/attachments', [V1\CaseAttachmentController::class, 'index'])->middleware('perm:case.view_own,case.view_all');
+Route::post('cases/{id}/attachments', [V1\CaseAttachmentController::class, 'store'])->middleware('perm:file.upload');
 
 Route::middleware('perm:chat.use')->group(function () {
     Route::get('chat/conversation', [V1\ChatController::class, 'mine']);

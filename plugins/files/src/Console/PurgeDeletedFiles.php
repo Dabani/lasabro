@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Console\Commands;
+namespace Lasabro\Files\Console;
 
-use App\Models\FileAsset;
-use App\Services\FileService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Services\FileService;
 
 class PurgeDeletedFiles extends Command
 {

@@ -5,14 +5,6 @@ return [
     'open' => 'Open in the platform',
     'footer' => 'This message was sent automatically. Please do not reply.',
     'chat_escalated' => 'I am connecting you to a support agent. Please wait a moment.',
-    'file_delete_requested' => [
-        'title' => 'File deletion requested',
-        'body' => ':user asked to delete the file ":file". Open it to approve or reject.',
-    ],
-    'file_delete_decided' => [
-        'title' => 'Deletion request :decision',
-        'body' => 'Your deletion request for ":file" was :decision by :user.',
-    ],
     // COPS Phase 0 approvals
     'approval_requested' => [
         'title' => 'Approval needed: :title',

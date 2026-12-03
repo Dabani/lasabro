@@ -2,10 +2,10 @@
 
 namespace Lasabro\Portal\Models;
 
-use App\Models\FileAsset;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Files\Models\FileAsset;
 
 class PortalFileShare extends Model
 {

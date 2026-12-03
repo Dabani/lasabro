@@ -7,13 +7,13 @@ use App\Http\Resources\Api\V1\OrganizationResource;
 use App\Models\Membership;
 use App\Models\User;
 use App\Services\AuditLogger;
-use App\Services\FileService;
 use App\Services\OrganizationContext;
 use App\Support\PasswordRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Files\Services\FileService;
 
 class MeController extends Controller
 {

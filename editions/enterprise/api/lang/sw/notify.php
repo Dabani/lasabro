@@ -5,14 +5,6 @@ return [
     'open' => 'Fungua kwenye jukwaa',
     'footer' => 'Ujumbe huu umetumwa kiotomatiki. Tafadhali usijibu.',
     'chat_escalated' => 'Ninakuunganisha na wakala wa msaada. Tafadhali subiri kidogo.',
-    'file_delete_requested' => [
-        'title' => 'Ombi la kufuta faili',
-        'body' => ':user ameomba kufuta faili ":file". Ifungue ili ukubali au ukatae.',
-    ],
-    'file_delete_decided' => [
-        'title' => 'Ombi la kufuta :decision',
-        'body' => 'Ombi la kufuta ":file" limeshughulikiwa na :user: :decision.',
-    ],
     // COPS Phase 0 approvals
     'approval_requested' => [
         'title' => 'Idhini inahitajika: :title',

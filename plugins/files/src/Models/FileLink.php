@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace Lasabro\Files\Models;
 
+use App\Models\LookupValue;
 use Illuminate\Database\Eloquent\Model;
 
 class FileLink extends Model

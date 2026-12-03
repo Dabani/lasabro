@@ -1,17 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Files\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\FileResource;
 use App\Models\AuditLog;
-use App\Models\FileAsset;
-use App\Models\FileComment;
-use App\Models\FileDeletionRequest;
 use App\Models\LookupType;
 use App\Services\AuditLogger;
-use App\Services\FileAccess;
-use App\Services\FileService;
 use App\Services\Notifier;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;
@@ -20,7 +14,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Lasabro\ServiceDesk\Models\SupportCase;
+use Lasabro\Files\Http\Resources\FileResource;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Models\FileComment;
+use Lasabro\Files\Models\FileDeletionRequest;
+use Lasabro\Files\Services\FileAccess;
+use Lasabro\Files\Services\FileService;
 
 class FileController extends Controller
 {
@@ -321,43 +320,5 @@ class FileController extends Controller
     {
         $to = collect([$req->requester, $f->owner])->filter()->unique('id')->reject(fn ($u) => $u->id === $request->user()->id)->each->loadMissing('language');
         Notifier::send($to, 'file_delete_decided', ['file' => $f->name, 'user' => $request->user()->name, 'decision' => __("api.decision_$decision")], null, ['in_app', 'email'], null, $this->ctx->organizationId());
-    }
-
-    // ---- case attachments ---------------------------------------------------------------------
-
-    private function caseFor(string $id): SupportCase
-    {
-        $q = SupportCase::query();
-        if (! $this->ctx->can('case.view_all')) {
-            $me = request()->user()->id;
-            $q->where(fn ($w) => $w->where('requester_id', $me)->orWhere('assignee_id', $me));
-        }
-
-        return $q->with('status')->findOrFail($id);
-    }
-
-    public function caseAttachments(Request $request, string $id)
-    {
-        $case = $this->caseFor($id);
-        $q = FileAccess::scopeVisible(FileAsset::query())->with($this->with())
-            ->whereHas('status', fn ($s) => $s->where('code', 'active'))
-            ->whereHas('links', fn ($l) => $l->where('link_type_id', Lookup::id('file_link_type', 'case'))->where('link_id', $case->id))
-            ->orderByDesc('created_at');
-
-        return FileResource::collection($q->get());
-    }
-
-    public function caseUpload(Request $request, string $id)
-    {
-        $case = $this->caseFor($id);
-        abort_if(! $this->ctx->can('case.view_all') && in_array($case->status->code, ['closed', 'cancelled'], true), 422, __('api.in_use'));
-        $d = $request->validate(['file' => 'required|file', 'classification_id' => ['nullable', $this->classificationRule()]]);
-        abort_if(($d['classification_id'] ?? null) === Lookup::id('file_classification', 'restricted'), 422, __('api.file_case_not_restricted'));
-
-        $asset = FileService::store($request->file('file'), $request->user(), $d, ['type' => 'case', 'id' => $case->id]);
-        $asset->load($this->with());
-        AuditLogger::log('file.uploaded', $asset, [], ['name' => $asset->name, 'case' => $case->reference, 'sha256' => $asset->currentVersion->sha256]);
-
-        return (new FileResource($asset))->response()->setStatusCode(201);
     }
 }

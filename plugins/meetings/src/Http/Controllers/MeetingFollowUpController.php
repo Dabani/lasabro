@@ -3,19 +3,19 @@
 namespace Lasabro\Meetings\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\FileResource;
-use App\Models\FileAsset;
 use App\Models\LookupType;
 use App\Models\User;
 use App\Services\AuditLogger;
-use App\Services\FileAccess;
-use App\Services\FileService;
 use App\Services\OrganizationContext;
 use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Files\Http\Resources\FileResource;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Services\FileAccess;
+use Lasabro\Files\Services\FileService;
 use Lasabro\Meetings\Http\Resources\FollowUpRowResource;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAction;

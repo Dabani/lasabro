@@ -20,7 +20,6 @@ class LasabroHostServiceProvider extends ServiceProvider
         'Lasabro.Core' => '1.0.0',
         'Lasabro.Approvals' => '1.0.0',
         'Lasabro.Rules' => '1.0.0',
-        'Lasabro.Files' => '1.0.0',
         'Lasabro.Clients' => '1.0.0',
     ];
 

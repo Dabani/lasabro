@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Files\Services;
 
 /**
  * ClamAV (clamd) INSTREAM scanner. Enable with CLAMAV_ENABLED=true; see config/ops.php 'clamav'.

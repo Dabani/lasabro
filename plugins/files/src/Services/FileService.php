@@ -1,16 +1,17 @@
 <?php
 
-namespace App\Services;
+namespace Lasabro\Files\Services;
 
-use App\Models\FileAsset;
-use App\Models\FileVersion;
 use App\Models\User;
+use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Files\Models\FileAsset;
+use Lasabro\Files\Models\FileVersion;
 
 /** Single entry point for writing file content. Nothing else may touch the storage disk for uploads. */
 class FileService
