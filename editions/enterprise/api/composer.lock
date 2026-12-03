@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ce0427b0fd4fc6d748dfb1d033f17ae7",
+    "content-hash": "df9e69346be668aa6b144b561b542d9b",
     "packages": [
         {
             "name": "brick/math",
@@ -2406,6 +2406,62 @@
             }
         },
         {
+            "name": "lasabro/files",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/files",
+                "reference": "b03d017b49220e994043d04b33d2b8f27f8ec1a4"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Files",
+                    "title": "Controlled files",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Files\\FilesServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu",
+                        "widgets"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Files\\": "src/",
+                    "Lasabro\\Files\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Controlled file library: classification levels, versions, links, comments, legal hold, formal deletion requests, malware scanning.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lasabro/framework",
             "version": "dev-main",
             "dist": {
@@ -2988,7 +3044,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/service-desk",
-                "reference": "6140bce8826f39128b03f48cea44fe13783a31c1"
+                "reference": "18227124a31023e3d7b46fcdeb6cf3316bcd5ebb"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3005,7 +3061,8 @@
                     "tier": "domain",
                     "provider": "Lasabro\\ServiceDesk\\ServiceDeskServiceProvider",
                     "requires": {
-                        "Lasabro.Core": "^1.0"
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Files": "^1.0"
                     },
                     "suggests": [],
                     "frontends": [],
@@ -11442,6 +11499,7 @@
         "lasabro/attendance": 20,
         "lasabro/billing": 20,
         "lasabro/compliance": 20,
+        "lasabro/files": 20,
         "lasabro/framework": 20,
         "lasabro/hr": 20,
         "lasabro/leave": 20,
