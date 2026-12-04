@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "70731547dfc497ff9ecaabe647bd9963",
+    "content-hash": "ffba068abcde3d2d31975174cb32aa4e",
     "packages": [
         {
             "name": "brick/math",
@@ -2512,6 +2512,57 @@
                 }
             ],
             "description": "Legal and regulatory obligations calendar, backup register, training, audits with findings and management reports.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/core",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/core",
+                "reference": "74576362f9c13b40fc36f62f5eaa897665fbdd86"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Core",
+                    "title": "Core",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Core\\CoreServiceProvider",
+                    "requires": [],
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": []
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Core\\": "src/",
+                    "Lasabro\\Core\\Database\\Seeders\\": "database/seeders/",
+                    "Lasabro\\Core\\Database\\Factories\\": "database/factories/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Organizations and tenancy, users, invitations, roles and permissions, departments and locations, lookups, settings, audit log, notifications, menu, dashboard, health and the kit manifest: what every LASABRO edition needs.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11729,6 +11780,7 @@
         "lasabro/billing": 20,
         "lasabro/clients": 20,
         "lasabro/compliance": 20,
+        "lasabro/core": 20,
         "lasabro/files": 20,
         "lasabro/framework": 20,
         "lasabro/hr": 20,
