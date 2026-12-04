@@ -3,9 +3,7 @@
 namespace Lasabro\Leave\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\LegalParameter;
 use App\Models\LookupType;
-use App\Models\RuleVersion;
 use App\Services\AuditLogger;
 use App\Services\CodeGenerator;
 use App\Services\OrganizationContext;
@@ -22,6 +20,8 @@ use Lasabro\Leave\Models\LegalLeaveRule;
 use Lasabro\Leave\Services\LeavePolicy;
 use Lasabro\Leave\Services\LeavePolicyResolver;
 use Lasabro\Leave\Services\LegalLeaveRules;
+use Lasabro\Rules\Models\LegalParameter;
+use Lasabro\Rules\Models\RuleVersion;
 
 /**
  * Leave setup: types, recommended/blackout periods, leave profiles, statutory (legal) rules, policy preview and audit.

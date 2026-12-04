@@ -2,11 +2,8 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\ApprovalAction;
-use App\Models\ApprovalRequest;
 use App\Models\Organization;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Support\Lookup;
@@ -14,6 +11,9 @@ use Dompdf\Dompdf;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Models\ApprovalAction;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Meetings\Models\Meeting;

@@ -2,13 +2,13 @@
 
 namespace Lasabro\Meetings\Database\Seeders;
 
-use App\Models\ApprovalFlow;
 use App\Models\Language;
 use App\Models\LookupType;
 use App\Models\LookupValue;
 use App\Models\Organization;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Models\ApprovalFlow;
 
 /** Minutes statuses and visibilities, approval subject/step types, the chair-approval flow. rw / sw are first-pass labels. */
 class EventsExpensesSeeder extends Seeder

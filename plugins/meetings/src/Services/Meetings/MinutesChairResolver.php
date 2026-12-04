@@ -2,10 +2,10 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\ApprovalRequest;
-use App\Models\ApprovalStep;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Models\ApprovalStep;
 use Lasabro\Meetings\Models\MeetingMinuteVersion;
 
 /** Approval step type "meeting_chair": the chair of the meeting the minutes belong to. Unresolved (no chair, or the chair is the requester) -> the engine's top-authority fallback. */

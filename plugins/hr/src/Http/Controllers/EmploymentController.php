@@ -4,7 +4,6 @@ namespace Lasabro\Hr\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\EmployeeResource;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
@@ -12,6 +11,7 @@ use App\Support\LookupRule;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\EmploymentRecord;
 use Lasabro\Hr\Models\HrProgressionCriterion;

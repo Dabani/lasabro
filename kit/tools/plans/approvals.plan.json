@@ -1,0 +1,111 @@
+{
+  "id": "Lasabro.Approvals",
+  "slug": "approvals",
+  "namespace": "Approvals",
+  "title": "Approvals",
+  "tier": "platform",
+  "description": "Approval engine: flows with ordered steps, requests, decisions that are never edited, delegations, escalation and outcome handlers other plugins register.",
+  "requires": {
+    "Lasabro.Core": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "menu"
+  ],
+  "menu": [
+    "approvals",
+    "admin.approval_flows"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "ApprovalAction",
+        "ApprovalDelegation",
+        "ApprovalFlow",
+        "ApprovalRequest",
+        "ApprovalStep"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "ApprovalController",
+        "ApprovalFlowController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "ApprovalRequestResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Services/Approvals",
+      "include": [
+        "*"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Events",
+      "include": [
+        "ApprovalFinalised"
+      ],
+      "to": "src/Events",
+      "ns": "Events"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "ApprovalsEscalate"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    }
+  ],
+  "provider": {
+    "generate": "ApprovalsServiceProvider",
+    "commands": [
+      "ApprovalsEscalate"
+    ],
+    "doc": "Routes the outcome of a finished approval to the handler of its subject type and escalates overdue steps every hour.",
+    "uses": [
+      "App\\Events\\ApprovalFinalised",
+      "App\\Services\\Approvals\\OutcomeDispatcher",
+      "Illuminate\\Console\\Scheduling\\Schedule",
+      "Illuminate\\Support\\Facades\\Event"
+    ],
+    "boot": "Event::listen(ApprovalFinalised::class, [OutcomeDispatcher::class, 'handle']);\n$this->callAfterResolving(Schedule::class, function (Schedule $schedule) {\n    $schedule->command('cops:approvals-escalate')->hourly()->withoutOverlapping();\n});"
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "approvals",
+        "file": "routes/foundation.php",
+        "start": "// ---- approvals",
+        "end": "// ---- rules and policy engine",
+        "controllers": [
+          "ApprovalController",
+          "ApprovalFlowController"
+        ]
+      }
+    ]
+  },
+  "migrations": [],
+  "lang": [],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/ApprovalEngineTest.php"
+  ],
+  "host_remove_lines": {},
+  "widgets": []
+}

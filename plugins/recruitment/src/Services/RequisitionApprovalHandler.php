@@ -2,8 +2,8 @@
 
 namespace Lasabro\Recruitment\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Requisition approval: approved / rejected / cancelled update the requisition; "returned" keeps it pending (resubmit or cancel). */
 class RequisitionApprovalHandler implements ApprovalOutcomeHandler

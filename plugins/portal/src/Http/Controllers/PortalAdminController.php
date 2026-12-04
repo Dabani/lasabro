@@ -3,13 +3,13 @@
 namespace Lasabro\Portal\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Client;
-use App\Models\ClientIdentity;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Clients\Models\Client;
+use Lasabro\Clients\Models\ClientIdentity;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Portal\Models\PortalFileShare;
 use Lasabro\Portal\Models\ProjectComment;

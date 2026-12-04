@@ -3,9 +3,6 @@
 namespace Tests\Feature;
 
 use App\Mail\UserInvitationMail;
-use App\Models\Client;
-use App\Models\ClientContact;
-use App\Models\ClientIdentity;
 use App\Models\User;
 use App\Services\OrganizationContext;
 use App\Services\SettingsService;
@@ -16,6 +13,9 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Lasabro\Billing\Models\Invoice;
+use Lasabro\Clients\Models\Client;
+use Lasabro\Clients\Models\ClientContact;
+use Lasabro\Clients\Models\ClientIdentity;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Portal\Models\ProjectComment;
 use Lasabro\Portal\Services\PortalMfa;

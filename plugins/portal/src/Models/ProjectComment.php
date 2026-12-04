@@ -2,11 +2,11 @@
 
 namespace Lasabro\Portal\Models;
 
-use App\Models\ClientIdentity;
 use App\Models\User;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Clients\Models\ClientIdentity;
 
 class ProjectComment extends Model
 {

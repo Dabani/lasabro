@@ -4,12 +4,12 @@ namespace Lasabro\Attendance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Rules\RichTextMin;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Models\AttendanceCorrection;
 use Lasabro\Attendance\Models\AttendanceDay;
 use Lasabro\Attendance\Models\AttendanceEvent;

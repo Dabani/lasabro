@@ -2,12 +2,12 @@
 
 namespace Lasabro\Leave\Models;
 
-use App\Models\LegalParameter;
 use App\Models\LookupValue;
 use App\Models\User;
 use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Rules\Models\LegalParameter;
 
 class LegalLeaveRule extends Model
 {

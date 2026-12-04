@@ -1,0 +1,43 @@
+{
+    "name": "lasabro/rules",
+    "description": "Versioned business rules and legal parameters: validation, impact checks, activation through an independent approval, expiry.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Rules\\": "src/",
+            "Lasabro\\Rules\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Rules",
+            "title": "Rules and legal parameters",
+            "tier": "platform",
+            "provider": "Lasabro\\Rules\\RulesServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0",
+                "Lasabro.Approvals": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "menu"
+            ]
+        }
+    }
+}

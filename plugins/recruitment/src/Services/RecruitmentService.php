@@ -3,17 +3,17 @@
 namespace Lasabro\Recruitment\Services;
 
 use App\Models\AppNotification;
-use App\Models\ApprovalRequest;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Support\Html;
 use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\HrGrade;
 use Lasabro\Hr\Services\EmploymentService;

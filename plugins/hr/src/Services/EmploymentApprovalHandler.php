@@ -2,8 +2,8 @@
 
 namespace Lasabro\Hr\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 class EmploymentApprovalHandler implements ApprovalOutcomeHandler
 {

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Recruitment\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Selection approval: approval moves the applicant to the Offer stage; refusal leaves the stage unchanged. */
 class SelectionApprovalHandler implements ApprovalOutcomeHandler

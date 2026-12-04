@@ -1,0 +1,39 @@
+{
+  "plugin": "Lasabro.Clients",
+  "moved": {
+    "App\\Http\\Controllers\\Api\\V1\\ClientController": "Lasabro\\Clients\\Http\\Controllers\\ClientController",
+    "App\\Http\\Resources\\Api\\V1\\ClientResource": "Lasabro\\Clients\\Http\\Resources\\ClientResource",
+    "App\\Models\\Client": "Lasabro\\Clients\\Models\\Client",
+    "App\\Models\\ClientContact": "Lasabro\\Clients\\Models\\ClientContact",
+    "App\\Models\\ClientIdentity": "Lasabro\\Clients\\Models\\ClientIdentity",
+    "App\\Services\\ClientContext": "Lasabro\\Clients\\Services\\ClientContext",
+    "App\\Support\\BelongsToClient": "Lasabro\\Clients\\Support\\BelongsToClient"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "LookupValue",
+      "Organization"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Lookup"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app/Http/Middleware/ResolveClientContext.php": [
+      "Lasabro\\Clients\\Services\\ClientContext"
+    ],
+    "config/auth.php": [
+      "Lasabro\\Clients\\Models\\ClientIdentity"
+    ]
+  }
+}

@@ -3,16 +3,16 @@
 namespace Tests\Feature;
 
 use App\Models\AppNotification;
-use App\Models\ApprovalRequest;
 use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\EmploymentRecord;
 use Tests\TestCase;

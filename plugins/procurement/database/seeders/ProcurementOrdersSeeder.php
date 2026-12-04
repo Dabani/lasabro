@@ -2,7 +2,6 @@
 
 namespace Lasabro\Procurement\Database\Seeders;
 
-use App\Models\ApprovalFlow;
 use App\Models\Language;
 use App\Models\LookupType;
 use App\Models\LookupValue;
@@ -12,6 +11,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Models\ApprovalFlow;
 
 /** Purchase order statuses, the receiving permission, the order approval flow and the menu entry. Run after ProcurementSeeder. Idempotent. rw / sw labels need native review. */
 class ProcurementOrdersSeeder extends Seeder

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Attendance\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Attendance corrections: approved / rejected / cancelled update the correction; "returned" keeps it pending (resubmit or cancel). */
 class CorrectionApprovalHandler implements ApprovalOutcomeHandler

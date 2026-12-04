@@ -1,0 +1,70 @@
+{
+  "plugin": "Lasabro.Approvals",
+  "moved": {
+    "App\\Console\\Commands\\ApprovalsEscalate": "Lasabro\\Approvals\\Console\\ApprovalsEscalate",
+    "App\\Events\\ApprovalFinalised": "Lasabro\\Approvals\\Events\\ApprovalFinalised",
+    "App\\Http\\Controllers\\Api\\V1\\ApprovalController": "Lasabro\\Approvals\\Http\\Controllers\\ApprovalController",
+    "App\\Http\\Controllers\\Api\\V1\\ApprovalFlowController": "Lasabro\\Approvals\\Http\\Controllers\\ApprovalFlowController",
+    "App\\Http\\Resources\\Api\\V1\\ApprovalRequestResource": "Lasabro\\Approvals\\Http\\Resources\\ApprovalRequestResource",
+    "App\\Models\\ApprovalAction": "Lasabro\\Approvals\\Models\\ApprovalAction",
+    "App\\Models\\ApprovalDelegation": "Lasabro\\Approvals\\Models\\ApprovalDelegation",
+    "App\\Models\\ApprovalFlow": "Lasabro\\Approvals\\Models\\ApprovalFlow",
+    "App\\Models\\ApprovalRequest": "Lasabro\\Approvals\\Models\\ApprovalRequest",
+    "App\\Models\\ApprovalStep": "Lasabro\\Approvals\\Models\\ApprovalStep",
+    "App\\Services\\Approvals\\ApprovalEngine": "Lasabro\\Approvals\\Services\\ApprovalEngine",
+    "App\\Services\\Approvals\\ApprovalOutcomeHandler": "Lasabro\\Approvals\\Services\\ApprovalOutcomeHandler",
+    "App\\Services\\Approvals\\OutcomeDispatcher": "Lasabro\\Approvals\\Services\\OutcomeDispatcher"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "Department",
+      "LookupValue",
+      "Organization",
+      "Role",
+      "RuleVersion",
+      "User",
+      "UserDepartmentAssignment"
+    ],
+    "App\\Support": [
+      "AppliesListQuery",
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Immutable",
+      "Lookup"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "Notifier",
+      "OrganizationContext"
+    ],
+    "App\\Services\\Rules": [
+      "RuleResolver"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "app/Models/RuleOutcome.php": [
+      "Lasabro\\Approvals\\Models\\ApprovalFlow"
+    ],
+    "app/Services/Rules/RuleActivationHandler.php": [
+      "Lasabro\\Approvals\\Models\\ApprovalRequest",
+      "Lasabro\\Approvals\\Services\\ApprovalOutcomeHandler"
+    ],
+    "app/Services/Rules/RuleLifecycle.php": [
+      "Lasabro\\Approvals\\Models\\ApprovalRequest",
+      "Lasabro\\Approvals\\Services\\ApprovalEngine"
+    ],
+    "database/seeders/CopsFoundationSeeder.php": [
+      "Lasabro\\Approvals\\Models\\ApprovalFlow"
+    ],
+    "tests/Feature/RulesEngineTest.php": [
+      "Lasabro\\Approvals\\Models\\ApprovalFlow",
+      "Lasabro\\Approvals\\Services\\ApprovalEngine"
+    ],
+    "config/cops.php": [
+      "Lasabro\\Approvals\\Services\\ApprovalOutcomeHandler"
+    ]
+  }
+}

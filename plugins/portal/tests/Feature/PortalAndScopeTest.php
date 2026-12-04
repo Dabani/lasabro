@@ -2,9 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Client;
-use App\Models\ClientContact;
-use App\Models\ClientIdentity;
 use App\Models\Department;
 use App\Models\LookupValue;
 use App\Models\User;
@@ -13,6 +10,9 @@ use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Clients\Models\Client;
+use Lasabro\Clients\Models\ClientContact;
+use Lasabro\Clients\Models\ClientIdentity;
 use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 

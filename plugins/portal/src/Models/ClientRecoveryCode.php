@@ -2,9 +2,9 @@
 
 namespace Lasabro\Portal\Models;
 
-use App\Models\ClientIdentity;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Clients\Models\ClientIdentity;
 
 /** One-time two-factor recovery code of a client portal user. Only the hash is stored; the table has no organization or timestamp columns. */
 class ClientRecoveryCode extends Model

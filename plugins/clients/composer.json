@@ -1,0 +1,42 @@
+{
+    "name": "lasabro/clients",
+    "description": "External clients and their contacts and identities, kept apart from internal users, plus the client context other plugins use to scope data.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Clients\\": "src/",
+            "Lasabro\\Clients\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Clients",
+            "title": "Clients",
+            "tier": "platform",
+            "provider": "Lasabro\\Clients\\ClientsServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "menu"
+            ]
+        }
+    }
+}

@@ -2,9 +2,9 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 use Lasabro\Billing\Models\Invoice;
 
 class InvoiceApprovalHandler implements ApprovalOutcomeHandler

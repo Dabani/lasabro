@@ -1,0 +1,42 @@
+{
+    "name": "lasabro/approvals",
+    "description": "Approval engine: flows with ordered steps, requests, decisions that are never edited, delegations, escalation and outcome handlers other plugins register.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Approvals\\": "src/",
+            "Lasabro\\Approvals\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Approvals",
+            "title": "Approvals",
+            "tier": "platform",
+            "provider": "Lasabro\\Approvals\\ApprovalsServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0"
+            },
+            "suggests": {},
+            "frontends": {},
+            "declares": [
+                "menu"
+            ]
+        }
+    }
+}

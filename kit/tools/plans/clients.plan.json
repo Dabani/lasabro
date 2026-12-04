@@ -1,0 +1,91 @@
+{
+  "id": "Lasabro.Clients",
+  "slug": "clients",
+  "namespace": "Clients",
+  "title": "Clients",
+  "tier": "platform",
+  "description": "External clients and their contacts and identities, kept apart from internal users, plus the client context other plugins use to scope data.",
+  "requires": {
+    "Lasabro.Core": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "menu"
+  ],
+  "menu": [
+    "clients"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "Client",
+        "ClientContact",
+        "ClientIdentity"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "ClientController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "ClientResource"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "ClientContext"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Support",
+      "include": [
+        "BelongsToClient"
+      ],
+      "to": "src/Support",
+      "ns": "Support"
+    }
+  ],
+  "provider": {
+    "generate": "ClientsServiceProvider",
+    "commands": [],
+    "doc": "Keeps the client context fresh per request and per queue job.",
+    "uses": [
+      "App\\Services\\ClientContext"
+    ],
+    "register": "$this->app->scoped(ClientContext::class);"
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "clients",
+        "file": "routes/foundation.php",
+        "start": "// ---- clients",
+        "end": "// ---- end of foundation routes",
+        "controllers": [
+          "ClientController"
+        ]
+      }
+    ]
+  },
+  "migrations": [],
+  "lang": [],
+  "lang_blocks": {},
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": []
+}

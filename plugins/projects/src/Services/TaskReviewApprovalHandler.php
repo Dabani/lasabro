@@ -2,8 +2,8 @@
 
 namespace Lasabro\Projects\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 use Lasabro\Projects\Models\Task;
 
 /** Applies the reviewers' decision to the task: approved -> done; anything else sends it back to in_progress. */

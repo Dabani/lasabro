@@ -2,17 +2,17 @@
 
 namespace Tests\Feature;
 
-use App\Models\ApprovalRequest;
-use App\Models\Client;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\SettingsService;
 use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Models\InvoicePayment;
 use Lasabro\Billing\Models\TaxRate;
+use Lasabro\Clients\Models\Client;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use Lasabro\TimeTracking\Models\RateCard;

@@ -2,7 +2,6 @@
 
 namespace Lasabro\Hr\Database\Seeders;
 
-use App\Models\ApprovalFlow;
 use App\Models\Language;
 use App\Models\LookupType;
 use App\Models\LookupValue;
@@ -12,6 +11,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\EmploymentRecord;
 use Lasabro\Hr\Services\EmploymentService;

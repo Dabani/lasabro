@@ -2,7 +2,6 @@
 
 namespace Lasabro\Projects\Models;
 
-use App\Models\Client;
 use App\Models\Department;
 use App\Models\LookupValue;
 use App\Models\User;
@@ -13,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Lasabro\Clients\Models\Client;
 
 class Project extends Model
 {
@@ -20,7 +20,7 @@ class Project extends Model
 
     protected static string $codeEntity = 'project';
 
-    use \App\Support\BelongsToClient, BelongsToOrganization, HasUlids, SoftDeletes;
+    use \Lasabro\Clients\Support\BelongsToClient, BelongsToOrganization, HasUlids, SoftDeletes;
 
     protected $guarded = [];
 

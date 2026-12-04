@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\ClientContext;
 use App\Services\OrganizationContext;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Lasabro\Clients\Services\ClientContext;
 
 /** Portal counterpart of ResolveOrganizationContext: derives tenant and client from the "client" guard only. */
 class ResolveClientContext

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Meetings\Services\Events;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Approval subject "event_expense": the outcome is applied to the expense by ExpenseService. */
 class ExpenseApprovalHandler implements ApprovalOutcomeHandler

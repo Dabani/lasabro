@@ -4,11 +4,11 @@ namespace Lasabro\Leave\Services;
 
 use App\Models\LookupValue;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Models\PublicHoliday;
 use Lasabro\Attendance\Models\ScheduleAssignment;
 use Lasabro\Attendance\Services\AttendanceService;

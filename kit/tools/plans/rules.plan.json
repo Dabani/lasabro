@@ -1,0 +1,97 @@
+{
+  "id": "Lasabro.Rules",
+  "slug": "rules",
+  "namespace": "Rules",
+  "title": "Rules and legal parameters",
+  "tier": "platform",
+  "description": "Versioned business rules and legal parameters: validation, impact checks, activation through an independent approval, expiry.",
+  "requires": {
+    "Lasabro.Core": "^1.0",
+    "Lasabro.Approvals": "^1.0"
+  },
+  "suggests": {},
+  "frontends": {},
+  "declares": [
+    "menu"
+  ],
+  "menu": [
+    "admin.rules"
+  ],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "RuleActivation",
+        "RuleCondition",
+        "RuleOutcome",
+        "RuleSet",
+        "RuleVersion",
+        "LegalParameter"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "RuleController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Services/Rules",
+      "include": [
+        "*"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "RulesExpire"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    }
+  ],
+  "provider": {
+    "generate": "RulesServiceProvider",
+    "commands": [
+      "RulesExpire"
+    ],
+    "doc": "Lets the approval engine choose flows from rules, registers the rule-activation approval handler and expires rules every night.",
+    "uses": [
+      "App\\Models\\RuleVersion",
+      "App\\Services\\Rules\\RuleActivationHandler",
+      "App\\Services\\Rules\\RuleApprovalFlowResolver",
+      "Illuminate\\Console\\Scheduling\\Schedule",
+      "Lasabro\\Approvals\\Contracts\\ApprovalRuleResolver",
+      "Lasabro\\Approvals\\Models\\ApprovalRequest"
+    ],
+    "register": "$this->app->bind(ApprovalRuleResolver::class, RuleApprovalFlowResolver::class);\nconfig([\n    'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['rule_activation' => RuleActivationHandler::class]),\n    'cops.approval_permissions' => array_merge(config('cops.approval_permissions', []), ['rule_activation' => 'rules.approve']),\n]);",
+    "boot": "ApprovalRequest::resolveRelationUsing('ruleVersion', fn (ApprovalRequest $request) => $request->belongsTo(RuleVersion::class, 'rule_version_id'));\n$this->callAfterResolving(Schedule::class, function (Schedule $schedule) {\n    $schedule->command('cops:rules-expire')->dailyAt('01:15')->withoutOverlapping();\n});"
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "rules",
+        "file": "routes/foundation.php",
+        "start": "// ---- rules and policy engine",
+        "end": "// ---- department scope",
+        "controllers": [
+          "RuleController"
+        ]
+      }
+    ]
+  },
+  "migrations": [],
+  "lang": [],
+  "lang_blocks": {},
+  "tests": [
+    "tests/Feature/RulesEngineTest.php"
+  ],
+  "host_remove_lines": {},
+  "widgets": []
+}

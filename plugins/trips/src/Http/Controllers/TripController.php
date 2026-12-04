@@ -4,12 +4,12 @@ namespace Lasabro\Trips\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\LookupType;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Files\Http\Resources\FileResource;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Services\FileAccess;

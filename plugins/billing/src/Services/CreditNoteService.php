@@ -3,11 +3,11 @@
 namespace Lasabro\Billing\Services;
 
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Billing\Models\CreditNote;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Hr\Services\MoneyService;

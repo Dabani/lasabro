@@ -2,11 +2,11 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Services\Rules\RuleResolver;
 use Illuminate\Support\Facades\Cache;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeaveProfile;
 use Lasabro\Leave\Models\LegalLeaveRule;
+use Lasabro\Rules\Services\RuleResolver;
 
 /**
  * Company policy (shared rules engine, domain "leave") + statutory limits (verified legal rules) = the effective policy of one employee for one leave type on one date.

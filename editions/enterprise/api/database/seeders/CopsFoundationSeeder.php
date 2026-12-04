@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\ApprovalFlow;
 use App\Models\Language;
 use App\Models\LookupType;
 use App\Models\LookupValue;
@@ -12,6 +11,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Models\ApprovalFlow;
 
 /**
  * Lookups, permissions, menu, role grants, default approval flows.

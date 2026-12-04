@@ -2,15 +2,15 @@
 
 namespace Lasabro\Procurement\Services;
 
-use App\Models\ApprovalAction;
-use App\Models\ApprovalRequest;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\Notifier;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Models\ApprovalAction;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Procurement\Models\Supplier;
 use Lasabro\Procurement\Models\SupplierBankAccount;
 use Lasabro\Procurement\Models\SupplierStatusHistory;

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Procurement\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Approval subject "purchase_order": the outcome is applied by OrderService. */
 class OrderApprovalHandler implements ApprovalOutcomeHandler

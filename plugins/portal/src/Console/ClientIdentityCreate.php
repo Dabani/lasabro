@@ -2,11 +2,11 @@
 
 namespace Lasabro\Portal\Console;
 
-use App\Models\Client;
-use App\Models\ClientIdentity;
 use App\Models\Organization;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
+use Lasabro\Clients\Models\Client;
+use Lasabro\Clients\Models\ClientIdentity;
 
 class ClientIdentityCreate extends Command
 {

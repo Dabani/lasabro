@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\Organization;
-use App\Models\RuleSet;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Rules\Models\RuleSet;
 
 /**
  * Rule sets the system itself reads keep a fixed code (a "system key"); every other set gets a generated RUL-0001 code.

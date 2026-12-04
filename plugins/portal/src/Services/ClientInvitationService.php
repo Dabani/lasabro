@@ -3,13 +3,13 @@
 namespace Lasabro\Portal\Services;
 
 use App\Mail\UserInvitationMail;
-use App\Models\ClientIdentity;
 use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Lasabro\Clients\Models\ClientIdentity;
 use Lasabro\Portal\Models\ClientInvitation;
 
 /**

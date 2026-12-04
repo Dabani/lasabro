@@ -2,8 +2,8 @@
 
 namespace Lasabro\Trips\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Trips: approval issues the mission authorization; "returned" keeps the trip pending until it is resubmitted or cancelled. */
 class TripApprovalHandler implements ApprovalOutcomeHandler

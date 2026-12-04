@@ -2,8 +2,8 @@
 
 namespace Lasabro\TimeTracking\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 class TimesheetApprovalHandler implements ApprovalOutcomeHandler
 {

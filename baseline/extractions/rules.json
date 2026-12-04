@@ -1,0 +1,53 @@
+{
+  "plugin": "Lasabro.Rules",
+  "moved": {
+    "App\\Console\\Commands\\RulesExpire": "Lasabro\\Rules\\Console\\RulesExpire",
+    "App\\Http\\Controllers\\Api\\V1\\RuleController": "Lasabro\\Rules\\Http\\Controllers\\RuleController",
+    "App\\Models\\LegalParameter": "Lasabro\\Rules\\Models\\LegalParameter",
+    "App\\Models\\RuleActivation": "Lasabro\\Rules\\Models\\RuleActivation",
+    "App\\Models\\RuleCondition": "Lasabro\\Rules\\Models\\RuleCondition",
+    "App\\Models\\RuleOutcome": "Lasabro\\Rules\\Models\\RuleOutcome",
+    "App\\Models\\RuleSet": "Lasabro\\Rules\\Models\\RuleSet",
+    "App\\Models\\RuleVersion": "Lasabro\\Rules\\Models\\RuleVersion",
+    "App\\Services\\Rules\\ResolvedRule": "Lasabro\\Rules\\Services\\ResolvedRule",
+    "App\\Services\\Rules\\RuleActivationHandler": "Lasabro\\Rules\\Services\\RuleActivationHandler",
+    "App\\Services\\Rules\\RuleApprovalFlowResolver": "Lasabro\\Rules\\Services\\RuleApprovalFlowResolver",
+    "App\\Services\\Rules\\RuleLifecycle": "Lasabro\\Rules\\Services\\RuleLifecycle",
+    "App\\Services\\Rules\\RuleMatcher": "Lasabro\\Rules\\Services\\RuleMatcher",
+    "App\\Services\\Rules\\RuleResolver": "Lasabro\\Rules\\Services\\RuleResolver",
+    "App\\Services\\Rules\\RuleValidator": "Lasabro\\Rules\\Services\\RuleValidator"
+  },
+  "host_dependencies": {
+    "App\\Models": [
+      "LookupType",
+      "LookupValue",
+      "User"
+    ],
+    "App\\Support": [
+      "BelongsToOrganization",
+      "HasGeneratedCode",
+      "Immutable",
+      "Lookup"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ],
+    "App\\Services": [
+      "AuditLogger",
+      "CodeGenerator",
+      "OrganizationContext"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "database/seeders/CodesSeeder.php": [
+      "Lasabro\\Rules\\Models\\RuleSet"
+    ],
+    "tests/Unit/CopsPureLogicTest.php": [
+      "Lasabro\\Rules\\Services\\RuleMatcher"
+    ],
+    "tests/Feature/CodesTest.php": [
+      "Lasabro\\Rules\\Models\\LegalParameter",
+      "Lasabro\\Rules\\Models\\RuleSet"
+    ]
+  }
+}

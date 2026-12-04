@@ -2,8 +2,8 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Approval subject "meeting_minutes": approved freezes the version; rejected, returned or cancelled send it back to the secretary as a draft. */
 class MinutesApprovalHandler implements ApprovalOutcomeHandler

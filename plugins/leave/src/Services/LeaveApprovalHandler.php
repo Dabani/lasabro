@@ -2,8 +2,8 @@
 
 namespace Lasabro\Leave\Services;
 
-use App\Models\ApprovalRequest;
-use App\Services\Approvals\ApprovalOutcomeHandler;
+use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Approvals\Services\ApprovalOutcomeHandler;
 
 /** Leave: approved / rejected / cancelled settle the request; "returned" keeps it pending until it is resubmitted or cancelled. */
 class LeaveApprovalHandler implements ApprovalOutcomeHandler

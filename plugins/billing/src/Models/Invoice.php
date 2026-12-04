@@ -2,18 +2,18 @@
 
 namespace Lasabro\Billing\Models;
 
-use App\Models\Client;
 use App\Models\LookupValue;
 use App\Support\BelongsToOrganization;
 use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Clients\Models\Client;
 use Lasabro\Projects\Models\Project;
 use LogicException;
 
 class Invoice extends Model
 {
-    use \App\Support\BelongsToClient, BelongsToOrganization, HasUlids;
+    use \Lasabro\Clients\Support\BelongsToClient, BelongsToOrganization, HasUlids;
 
     protected $guarded = [];
 

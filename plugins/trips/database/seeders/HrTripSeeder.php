@@ -2,7 +2,6 @@
 
 namespace Lasabro\Trips\Database\Seeders;
 
-use App\Models\ApprovalFlow;
 use App\Models\Language;
 use App\Models\LookupType;
 use App\Models\LookupValue;
@@ -12,6 +11,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Models\ApprovalFlow;
 
 /**
  * Trip lookups, permissions, menu, default approval flow. NO rate is seeded: per diem, accommodation and transport

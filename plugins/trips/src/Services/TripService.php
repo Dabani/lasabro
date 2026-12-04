@@ -4,13 +4,13 @@ namespace Lasabro\Trips\Services;
 
 use App\Models\Organization;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Services\CodeGenerator;
 use App\Services\Notifier;
 use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Files\Models\FileLink;
 use Lasabro\Hr\Models\Employee;

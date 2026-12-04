@@ -4,7 +4,6 @@ namespace Lasabro\Attendance\Services;
 
 use App\Models\Organization;
 use App\Models\User;
-use App\Services\Approvals\ApprovalEngine;
 use App\Services\AuditLogger;
 use App\Support\Lookup;
 use Carbon\CarbonImmutable;
@@ -12,6 +11,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Models\AttendanceCorrection;
 use Lasabro\Attendance\Models\AttendanceDay;
 use Lasabro\Attendance\Models\AttendanceEvent;

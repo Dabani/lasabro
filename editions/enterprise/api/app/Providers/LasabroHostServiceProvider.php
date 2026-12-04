@@ -18,9 +18,6 @@ class LasabroHostServiceProvider extends ServiceProvider
 {
     private const PROVIDED = [
         'Lasabro.Core' => '1.0.0',
-        'Lasabro.Approvals' => '1.0.0',
-        'Lasabro.Rules' => '1.0.0',
-        'Lasabro.Clients' => '1.0.0',
     ];
 
     public function register(): void
