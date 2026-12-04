@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df9e69346be668aa6b144b561b542d9b",
+    "content-hash": "2c8bd39f24bee56c55118fa6d206faec",
     "packages": [
         {
             "name": "brick/math",
@@ -2178,7 +2178,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/archive",
-                "reference": "b9a8154078a363c08cff551c086f245e85ff6d8c"
+                "reference": "f19c409c646b38b1b0b58946f7e7e6a1ec28c722"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2199,7 +2199,9 @@
                         "Lasabro.Files": "^1.0",
                         "Lasabro.Compliance": "^1.0"
                     },
-                    "suggests": [],
+                    "suggests": {
+                        "Lasabro.Reports": "adds its reports to the report hub"
+                    },
                     "frontends": [],
                     "declares": [
                         "seeders",
@@ -2354,7 +2356,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/compliance",
-                "reference": "f890ec8d3891c34dc5b8bed2e669ccad933f9e5b"
+                "reference": "c62cb67d2e70c83733c280cdf53607314454adb2"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2374,7 +2376,9 @@
                         "Lasabro.Core": "^1.0",
                         "Lasabro.Files": "^1.0"
                     },
-                    "suggests": [],
+                    "suggests": {
+                        "Lasabro.Reports": "adds its reports to the report hub"
+                    },
                     "frontends": [],
                     "declares": [
                         "seeders",
@@ -3039,12 +3043,71 @@
             }
         },
         {
+            "name": "lasabro/reports",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/reports",
+                "reference": "c74e8fab6fc0766b6274fe8e4774c92c19f2dd9e"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Reports",
+                    "title": "Reports",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Reports\\ReportsServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0"
+                    },
+                    "suggests": {
+                        "Lasabro.ServiceDesk": "adds the service desk and asset reports",
+                        "Lasabro.Archive": "adds the archive report",
+                        "Lasabro.Compliance": "adds the compliance and training reports"
+                    },
+                    "frontends": [],
+                    "declares": [
+                        "seeders",
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Reports\\": "src/",
+                    "Lasabro\\Reports\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Report hub: catalogue, period filters, charts, CSV and XLSX export and audit of every view. Other plugins contribute reports through the ReportProvider contract.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lasabro/service-desk",
             "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/service-desk",
-                "reference": "18227124a31023e3d7b46fcdeb6cf3316bcd5ebb"
+                "reference": "3c349231aa2f1f9a37577343f8b530f1c42c5865"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3064,7 +3127,9 @@
                         "Lasabro.Core": "^1.0",
                         "Lasabro.Files": "^1.0"
                     },
-                    "suggests": [],
+                    "suggests": {
+                        "Lasabro.Reports": "adds its reports to the report hub"
+                    },
                     "frontends": [],
                     "declares": [
                         "seeders",
@@ -11510,6 +11575,7 @@
         "lasabro/procurement": 20,
         "lasabro/projects": 20,
         "lasabro/recruitment": 20,
+        "lasabro/reports": 20,
         "lasabro/service-desk": 20,
         "lasabro/time-tracking": 20,
         "lasabro/trips": 20
