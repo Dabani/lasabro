@@ -25,4 +25,4 @@ bootstrap/cache/*.php
 
 # https certificate
 .certs/
-__pycache__/ 
+__pycache__/

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c8bd39f24bee56c55118fa6d206faec",
+    "content-hash": "70731547dfc497ff9ecaabe647bd9963",
     "packages": [
         {
             "name": "brick/math",
@@ -2173,6 +2173,60 @@
             "time": "2026-11-11T14:11:46+00:00"
         },
         {
+            "name": "lasabro/approvals",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/approvals",
+                "reference": "a3ef347af8867988a1153cd4ded2489f08de0dc9"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Approvals",
+                    "title": "Approvals",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Approvals\\ApprovalsServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Approvals\\": "src/",
+                    "Lasabro\\Approvals\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Approval engine: flows with ordered steps, requests, decisions that are never edited, delegations, escalation and outcome handlers other plugins register.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lasabro/archive",
             "version": "dev-main",
             "dist": {
@@ -2345,6 +2399,60 @@
                 }
             ],
             "description": "Invoices from approved time and fixed fees, payments, credit notes, tax rates, PDF documents and overdue reminders.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/clients",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/clients",
+                "reference": "7bbbd2159b9e172d6da9395c71acd29c1ac1fc74"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Clients",
+                    "title": "Clients",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Clients\\ClientsServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Clients\\": "src/",
+                    "Lasabro\\Clients\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "External clients and their contacts and identities, kept apart from internal users, plus the client context other plugins use to scope data.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -3096,6 +3204,61 @@
                 }
             ],
             "description": "Report hub: catalogue, period filters, charts, CSV and XLSX export and audit of every view. Other plugins contribute reports through the ReportProvider contract.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "lasabro/rules",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../plugins/rules",
+                "reference": "e7f7aa42a32e2fbc832d3dc32495e0f4e9ed9181"
+            },
+            "require": {
+                "lasabro/framework": "^1.0",
+                "php": "^8.3"
+            },
+            "type": "lasabro-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                },
+                "lasabro": {
+                    "id": "Lasabro.Rules",
+                    "title": "Rules and legal parameters",
+                    "tier": "platform",
+                    "provider": "Lasabro\\Rules\\RulesServiceProvider",
+                    "requires": {
+                        "Lasabro.Core": "^1.0",
+                        "Lasabro.Approvals": "^1.0"
+                    },
+                    "suggests": [],
+                    "frontends": [],
+                    "declares": [
+                        "menu"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Lasabro\\Rules\\": "src/",
+                    "Lasabro\\Rules\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Robert MAKUTA",
+                    "email": "dabani.rm@gmail.com",
+                    "homepage": "https://dabani.github.io"
+                }
+            ],
+            "description": "Versioned business rules and legal parameters: validation, impact checks, activation through an independent approval, expiry.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11560,9 +11723,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "lasabro/approvals": 20,
         "lasabro/archive": 20,
         "lasabro/attendance": 20,
         "lasabro/billing": 20,
+        "lasabro/clients": 20,
         "lasabro/compliance": 20,
         "lasabro/files": 20,
         "lasabro/framework": 20,
@@ -11576,6 +11741,7 @@
         "lasabro/projects": 20,
         "lasabro/recruitment": 20,
         "lasabro/reports": 20,
+        "lasabro/rules": 20,
         "lasabro/service-desk": 20,
         "lasabro/time-tracking": 20,
         "lasabro/trips": 20
