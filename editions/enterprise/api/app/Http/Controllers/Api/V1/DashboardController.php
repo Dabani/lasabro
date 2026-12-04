@@ -2,26 +2,16 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Contracts\DashboardDataProvider;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\DashboardWidget;
 use App\Models\Department;
-use App\Models\LookupValue;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Services\OrganizationContext;
-use App\Support\Lookup;
+use App\Support\Extensions;
 use Illuminate\Support\Facades\DB;
-use Lasabro\Archive\Models\ArchiveRecord;
-use Lasabro\Compliance\Models\AuditFinding;
-use Lasabro\Compliance\Models\BackupVerification;
-use Lasabro\Compliance\Models\ComplianceObligation;
-use Lasabro\Files\Models\FileAsset;
-use Lasabro\Files\Models\FileDeletionRequest;
-use Lasabro\Files\Services\FileAccess;
-use Lasabro\ServiceDesk\Models\Asset;
-use Lasabro\ServiceDesk\Models\EquipmentMovement;
-use Lasabro\ServiceDesk\Models\SupportCase;
 
 class DashboardController extends Controller
 {
@@ -52,7 +42,7 @@ class DashboardController extends Controller
         return response()->json(['data' => $out]);
     }
 
-    /** Data providers. Later bundles register their own keys here; unknown keys return null (widget shows "coming soon"). */
+    /** Core widgets are answered here; any other code is answered by the plugin that seeded it (see Extensions). */
     private function data(string $code, OrganizationContext $ctx): mixed
     {
         $org = $ctx->organizationId();
@@ -71,50 +61,19 @@ class DashboardController extends Controller
             })->values(),
             'list_recent_activity' => AuditLog::with('user')->where('organization_id', $org)->latest('created_at')->limit(8)->get()
                 ->map(fn ($l) => ['action' => $l->action, 'user' => $l->user?->name, 'at' => $l->created_at->toIso8601String()])->values(),
-            'stat_open_cases' => SupportCase::whereHas('status', fn ($q) => $q->whereNotIn('code', ['resolved', 'closed', 'cancelled']))->count(),
-            'stat_my_cases' => SupportCase::where('requester_id', request()->user()->id)->whereHas('status', fn ($q) => $q->whereNotIn('code', ['resolved', 'closed', 'cancelled']))->count(),
-            'chart_cases_by_status' => $this->casesByStatus(),
-            'stat_files' => FileAccess::scopeVisible(FileAsset::query())->whereHas('status', fn ($q) => $q->where('code', 'active'))
-                ->whereDoesntHave('links', fn ($l) => $l->whereIn('link_type_id', [Lookup::id('file_link_type', 'user_avatar'), Lookup::id('file_link_type', 'org_logo'), ...array_filter([rescue(fn () => Lookup::id('file_link_type', 'trip_expense'), null, false)]), ...array_filter([rescue(fn () => Lookup::id('file_link_type', 'leave_request'), null, false)])]))->count(),
-            'stat_pending_deletions' => FileDeletionRequest::whereHas('status', fn ($q) => $q->where('code', 'pending'))->count(),
-            'stat_assets' => Asset::whereHas('status', fn ($q) => $q->where('code', '!=', 'retired'))->count(),
-            'stat_overdue_equipment' => EquipmentMovement::whereHas('status', fn ($q) => $q->where('code', 'checked_out'))->whereDate('expected_return_date', '<', today())->count(),
-            'stat_open_incidents' => SupportCase::whereHas('type', fn ($q) => $q->where('code', 'incident'))->whereHas('status', fn ($q) => $q->whereNotIn('code', ['resolved', 'closed', 'cancelled']))->count(),
-            'chart_assets_by_status' => $this->assetsByStatus(),
-            'stat_transfer_due' => ArchiveRecord::whereHas('status', fn ($q) => $q->where('code', 'inactive'))->whereDate('transfer_due_on', '<=', today())->count(),
-            'stat_disposal_due' => ArchiveRecord::whereHas('status', fn ($q) => $q->where('code', 'archived'))->whereDate('retention_until', '<=', today())->where('legal_hold', false)->count(),
-            'chart_records_by_status' => $this->recordsByStatus(),
-            'stat_obligations_overdue' => ComplianceObligation::where('is_active', true)->whereDate('next_due_on', '<', today())->count(),
-            'stat_open_findings' => AuditFinding::whereHas('audit')->whereHas('status', fn ($q) => $q->whereNotIn('code', ['resolved', 'accepted_risk']))->count(),
-            'stat_backup_age' => ($b = BackupVerification::orderByDesc('backup_date')->first()) ? $b->backup_date->diffInDays(today()).' d' : '—',
-            default => null,
+            default => $this->contributed($code),
         };
     }
 
-    private function casesByStatus()
+    /** Widgets of other plugins: the first registered provider that answers the code. Unknown codes return null (the widget shows "coming soon"). */
+    private function contributed(string $code): mixed
     {
-        $counts = SupportCase::selectRaw('status_id, count(*) as c')->groupBy('status_id')->pluck('c', 'status_id');
-        $lang = request()->user()->language_id;
+        foreach (app(Extensions::class)->all(DashboardDataProvider::class) as $provider) {
+            if (in_array($code, $provider->codes(), true)) {
+                return $provider->data($code);
+            }
+        }
 
-        return LookupValue::with('translations')->whereIn('id', $counts->keys())->orderBy('sort_order')->get()
-            ->map(fn ($v) => ['name' => $v->label($lang), 'value' => (int) $counts[$v->id], 'color' => ($v->color ?: 'gray').'.6'])->values();
-    }
-
-    private function assetsByStatus()
-    {
-        $counts = Asset::selectRaw('status_id, count(*) as c')->groupBy('status_id')->pluck('c', 'status_id');
-        $lang = request()->user()->language_id;
-
-        return LookupValue::with('translations')->whereIn('id', $counts->keys())->orderBy('sort_order')->get()
-            ->map(fn ($v) => ['name' => $v->label($lang), 'value' => (int) $counts[$v->id], 'color' => ($v->color ?: 'gray').'.6'])->values();
-    }
-
-    private function recordsByStatus()
-    {
-        $counts = ArchiveRecord::selectRaw('status_id, count(*) as c')->groupBy('status_id')->pluck('c', 'status_id');
-        $lang = request()->user()->language_id;
-
-        return LookupValue::with('translations')->whereIn('id', $counts->keys())->orderBy('sort_order')->get()
-            ->map(fn ($v) => ['name' => $v->label($lang), 'value' => (int) $counts[$v->id], 'color' => ($v->color ?: 'gray').'.6'])->values();
+        return null;
     }
 }

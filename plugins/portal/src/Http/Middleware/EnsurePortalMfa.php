@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace Lasabro\Portal\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;

@@ -2,7 +2,6 @@
 
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\RequirePermission;
-use App\Http\Middleware\ResolveClientContext;
 use App\Http\Middleware\ResolveOrganizationContext;
 use App\Http\Middleware\SanitizeRichText;
 use App\Http\Middleware\SecurityHeaders;
@@ -38,7 +37,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'org.context' => ResolveOrganizationContext::class,
             'perm' => RequirePermission::class,
-            'client.context' => ResolveClientContext::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

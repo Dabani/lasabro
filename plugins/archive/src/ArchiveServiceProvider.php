@@ -3,6 +3,11 @@
 namespace Lasabro\Archive;
 
 use Lasabro\Archive\Reports\ArchiveReportProvider;
+use App\Contracts\DashboardDataProvider;
+use App\Contracts\DeadlineCheck;
+use App\Support\Extensions;
+use Lasabro\Archive\Dashboard\ArchiveDashboardData;
+use Lasabro\Archive\Deadlines\ArchiveDeadlines;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Reports\Services\ReportRegistry;
 
@@ -15,5 +20,7 @@ class ArchiveServiceProvider extends PluginServiceProvider
     protected function bootPlugin(): void
     {
         $this->callAfterResolving(ReportRegistry::class, fn (ReportRegistry $registry) => $registry->register($this->app->make(ArchiveReportProvider::class)));
+        $this->callAfterResolving(Extensions::class, fn (Extensions $e) => $e->register(DashboardDataProvider::class, $this->app->make(ArchiveDashboardData::class)));
+        $this->callAfterResolving(Extensions::class, fn (Extensions $e) => $e->register(DeadlineCheck::class, $this->app->make(ArchiveDeadlines::class)));
     }
 }

@@ -2,6 +2,11 @@
 
 namespace Lasabro\ServiceDesk;
 
+use App\Contracts\DashboardDataProvider;
+use App\Contracts\DeadlineCheck;
+use App\Support\Extensions;
+use Lasabro\ServiceDesk\Dashboard\ServiceDeskDashboardData;
+use Lasabro\ServiceDesk\Deadlines\ServiceDeskDeadlines;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Reports\Services\ReportRegistry;
 use Lasabro\ServiceDesk\Reports\ServiceDeskReportProvider;
@@ -15,5 +20,7 @@ class ServiceDeskServiceProvider extends PluginServiceProvider
     protected function bootPlugin(): void
     {
         $this->callAfterResolving(ReportRegistry::class, fn (ReportRegistry $registry) => $registry->register($this->app->make(ServiceDeskReportProvider::class)));
+        $this->callAfterResolving(Extensions::class, fn (Extensions $e) => $e->register(DashboardDataProvider::class, $this->app->make(ServiceDeskDashboardData::class)));
+        $this->callAfterResolving(Extensions::class, fn (Extensions $e) => $e->register(DeadlineCheck::class, $this->app->make(ServiceDeskDeadlines::class)));
     }
 }

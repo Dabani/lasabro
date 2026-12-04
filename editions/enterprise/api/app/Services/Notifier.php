@@ -12,7 +12,6 @@ use App\Support\Phone;
 use App\Support\Realtime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
-use Lasabro\ServiceDesk\Models\SupportCase;
 
 /**
  * One call = in-app (live) notification + optional email + optional SMS, each in the recipient's own language.
@@ -24,7 +23,7 @@ class Notifier
         User|Collection|array $users,
         string $key,                      // lang key under notify.*, e.g. "case_created_admin"
         array $params = [],
-        ?SupportCase $case = null,
+        ?Model $case = null,
         array $channels = ['in_app', 'email'],
         ?string $link = null,
         ?string $organizationId = null,
@@ -58,7 +57,7 @@ class Notifier
         }
     }
 
-    private static function queue(?string $orgId, User $user, ?SupportCase $case, string $channel, string $recipient, string $subject, string $body, ?string $url, string $locale): void
+    private static function queue(?string $orgId, User $user, ?Model $case, string $channel, string $recipient, string $subject, string $body, ?string $url, string $locale): void
     {
         $d = NotificationDelivery::create([
             'organization_id' => $orgId, 'user_id' => $user->id, 'case_id' => $case?->id,

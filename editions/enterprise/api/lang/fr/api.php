@@ -28,6 +28,7 @@ return [
     'file_legal_hold' => 'Ce fichier est sous conservation légale et ne peut pas être supprimé.',
     'file_deletion_pending' => 'Une demande de suppression est déjà en attente pour ce fichier.',
     'file_not_available' => 'Le contenu de ce fichier n\'est plus disponible.',
+    'not_available' => 'Cette fonctionnalité n\'est pas installée.',
     'file_preview_unsupported' => 'L\'aperçu n\'est pas disponible pour ce type de fichier ; veuillez le télécharger.',
     'request_not_pending' => 'Cette demande a déjà été traitée.',
     'file_case_not_restricted' => 'Les pièces jointes d\'un dossier ne peuvent pas être classées « restreint ».',

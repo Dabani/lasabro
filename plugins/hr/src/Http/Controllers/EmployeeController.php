@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Hr\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\EmployeeResource;
+use Lasabro\Hr\Http\Resources\EmployeeResource;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use App\Support\AppliesListQuery;

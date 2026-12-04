@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use App\Support\Extensions;
 use Illuminate\Support\ServiceProvider;
 use Lasabro\Portal\Console\ClientIdentityCreate;
 
@@ -13,6 +14,7 @@ class CopsFoundationServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(Extensions::class);
         $this->mergeConfigFrom(__DIR__.'/../../config/cops.php', 'cops');
     }
 

@@ -28,6 +28,7 @@ return [
     'file_legal_hold' => 'This file is under legal hold and cannot be deleted.',
     'file_deletion_pending' => 'A deletion request is already pending for this file.',
     'file_not_available' => 'The content of this file is no longer available.',
+    'not_available' => 'This feature is not installed.',
     'file_preview_unsupported' => 'Preview is not available for this file type; please download it.',
     'request_not_pending' => 'This request has already been decided.',
     'file_case_not_restricted' => 'Case attachments cannot be classified as restricted.',

@@ -28,6 +28,7 @@ return [
     'file_legal_hold' => 'Faili hii iko chini ya zuio la kisheria na haiwezi kufutwa.',
     'file_deletion_pending' => 'Ombi la kufuta faili hii tayari linasubiri.',
     'file_not_available' => 'Maudhui ya faili hii hayapatikani tena.',
+    'not_available' => 'Kipengele hiki hakijasakinishwa.',
     'file_preview_unsupported' => 'Onyesho la awali halipatikani kwa aina hii ya faili; tafadhali ipakue.',
     'request_not_pending' => 'Ombi hili tayari limeshaamuliwa.',
     'file_case_not_restricted' => 'Viambatisho vya kesi haviwezi kuainishwa kama vimezuiliwa.',

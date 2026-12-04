@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Contracts\SingleFileStore;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\OrganizationResource;
 use App\Models\Membership;
@@ -13,7 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
-use Lasabro\Files\Services\FileService;
 
 class MeController extends Controller
 {
@@ -74,8 +74,9 @@ class MeController extends Controller
         $request->validate(['avatar' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048']);
         $user = $request->user();
         // Stored as a managed file (versioned, audited); avatar_path points at the current version.
-        $asset = FileService::storeSingle($request->file('avatar'), $user, 'user_avatar', $user->id);
-        $user->update(['avatar_path' => $asset->currentVersion->storage_path]);
+        abort_unless(app()->bound(SingleFileStore::class), 501, __('api.not_available'));
+        $path = app(SingleFileStore::class)->storeSingle($request->file('avatar'), $user, 'user_avatar', $user->id);
+        $user->update(['avatar_path' => $path]);
         AuditLogger::log('profile.avatar_changed', $user);
 
         return response()->json(['message' => __('api.saved')]);
@@ -84,9 +85,9 @@ class MeController extends Controller
     public function avatarFile(User $user)
     {
         $sameOrg = Membership::where('organization_id', app(OrganizationContext::class)->organizationId())->where('user_id', $user->id)->exists();
-        abort_unless($sameOrg && $user->avatar_path && Storage::disk(FileService::disk())->exists($user->avatar_path), 404);
+        abort_unless($sameOrg && $user->avatar_path && Storage::disk(config('ops.files.disk', 'local'))->exists($user->avatar_path), 404);
 
-        return Storage::disk(FileService::disk())->response($user->avatar_path, null, ['X-Content-Type-Options' => 'nosniff']);
+        return Storage::disk(config('ops.files.disk', 'local'))->response($user->avatar_path, null, ['X-Content-Type-Options' => 'nosniff']);
     }
 
     public function switchOrganization(Request $request)

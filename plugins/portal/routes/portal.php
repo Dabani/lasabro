@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\EnsurePortalMfa;
+use Lasabro\Portal\Http\Middleware\EnsurePortalMfa;
 use Illuminate\Support\Facades\Route;
 use Lasabro\Portal\Http\Controllers as V1;
 

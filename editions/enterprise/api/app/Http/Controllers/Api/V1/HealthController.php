@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\NotificationDelivery;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use App\Contracts\HealthContributor;
+use App\Support\Extensions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
-use Lasabro\Compliance\Models\BackupVerification;
 
 /**
  * Health endpoints (developer guide 15.4): readiness without secrets, topology or customer data.
@@ -33,9 +34,11 @@ class HealthController extends Controller
             'storage' => $this->storage(),
             'queue' => $this->queue(),
             'scheduler' => $this->scheduler(),
-            'backup' => $this->backup(),
-            'notifications' => $this->notifications(),
         ];
+        foreach (app(Extensions::class)->all(HealthContributor::class) as $contributor) {
+            $checks[$contributor->key()] = $contributor->check();
+        }
+        $checks['notifications'] = $this->notifications();
         $status = collect($checks)->every(fn ($c) => $c['ok']) ? 'ok' : 'degraded';
 
         return response()->json(['status' => $status, 'time' => now()->toIso8601String(), 'checks' => $checks], $checks['database']['ok'] ? 200 : 503);
@@ -113,18 +116,6 @@ class HealthController extends Controller
         $age = max(0, now()->timestamp - (int) $ts);
 
         return ['ok' => $age <= (int) config('ops.health.scheduler_max_age', 180), 'last_run_seconds_ago' => $age];
-    }
-
-    private function backup(): array
-    {
-        try {
-            $d = BackupVerification::whereHas('result', fn ($q) => $q->where('code', 'verified_ok'))->max('backup_date');
-            $days = $d ? (int) now()->startOfDay()->diffInDays(Carbon::parse($d)->startOfDay(), true) : null;
-
-            return ['ok' => $days !== null && $days <= (int) config('ops.health.backup_max_age_days', 14), 'days_since_verified_ok' => $days];
-        } catch (\Throwable) {
-            return ['ok' => false, 'days_since_verified_ok' => null];
-        }
     }
 
     private function notifications(): array

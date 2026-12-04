@@ -2,14 +2,19 @@
 
 namespace Lasabro\Files;
 
+use App\Contracts\DashboardDataProvider;
+use App\Contracts\SingleFileStore;
+use App\Support\Extensions;
 use Lasabro\Files\Console\PurgeDeletedFiles;
+use Lasabro\Files\Dashboard\FilesDashboardData;
 use Lasabro\Files\Services\ClamAvScanner;
 use Lasabro\Files\Services\FileScanner;
+use Lasabro\Files\Services\FileServiceSingleStore;
 use Lasabro\Files\Services\NullFileScanner;
 use Lasabro\Framework\PluginServiceProvider;
 
 /**
- * Binds the malware scanner (ClamAV when OPS_CLAMAV is enabled, a permissive scanner otherwise) and registers the purge command.
+ * Binds the malware scanner (ClamAV when OPS_CLAMAV is enabled, a permissive scanner otherwise) and the single-file store used for avatars and logos, answers the file widgets and registers the purge command.
  */
 class FilesServiceProvider extends PluginServiceProvider
 {
@@ -18,5 +23,11 @@ class FilesServiceProvider extends PluginServiceProvider
     protected function registerPlugin(): void
     {
         $this->app->bind(FileScanner::class, config('ops.clamav.enabled') ? ClamAvScanner::class : NullFileScanner::class);
+        $this->app->bind(SingleFileStore::class, FileServiceSingleStore::class);
+    }
+
+    protected function bootPlugin(): void
+    {
+        $this->callAfterResolving(Extensions::class, fn (Extensions $e) => $e->register(DashboardDataProvider::class, $this->app->make(FilesDashboardData::class)));
     }
 }

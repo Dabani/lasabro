@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\Organization;
 use Illuminate\Support\Facades\Storage;
-use Lasabro\Files\Services\FileService;
 
 class PublicController extends Controller
 {
@@ -26,8 +25,8 @@ class PublicController extends Controller
     public function logo()
     {
         $org = Organization::whereNotNull('logo_path')->orderBy('created_at')->first();
-        abort_unless($org && Storage::disk(FileService::disk())->exists($org->logo_path), 404);
+        abort_unless($org && Storage::disk(config('ops.files.disk', 'local'))->exists($org->logo_path), 404);
 
-        return Storage::disk(FileService::disk())->response($org->logo_path, null, ['X-Content-Type-Options' => 'nosniff']);
+        return Storage::disk(config('ops.files.disk', 'local'))->response($org->logo_path, null, ['X-Content-Type-Options' => 'nosniff']);
     }
 }

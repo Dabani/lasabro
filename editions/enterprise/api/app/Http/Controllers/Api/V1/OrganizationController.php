@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Contracts\SingleFileStore;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\OrganizationResource;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
-use Lasabro\Files\Services\FileService;
 
 class OrganizationController extends Controller
 {
@@ -43,8 +43,9 @@ class OrganizationController extends Controller
         // Raster images only (SVG can carry script).
         $request->validate(['logo' => 'required|image|mimes:png,jpg,jpeg,webp|max:2048']);
         $org = $ctx->organization();
-        $asset = FileService::storeSingle($request->file('logo'), $request->user(), 'org_logo', $org->id);
-        $org->update(['logo_path' => $asset->currentVersion->storage_path]);
+        abort_unless(app()->bound(SingleFileStore::class), 501, __('api.not_available'));
+        $path = app(SingleFileStore::class)->storeSingle($request->file('logo'), $request->user(), 'org_logo', $org->id);
+        $org->update(['logo_path' => $path]);
         AuditLogger::log('organization.logo_changed', $org);
 
         return response()->json(['message' => __('api.saved')]);

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace Lasabro\Clients\Http\Middleware;
 
 use App\Services\OrganizationContext;
 use Closure;

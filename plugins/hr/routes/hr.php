@@ -8,6 +8,17 @@ use Lasabro\Hr\Http\Controllers as V1;
  | Loaded by this plugin's routes/api.php inside the authenticated "org.context" group.
  */
 
+// ---- employee master ---------------------------------------------------------------------------------------------------------
+Route::get('employees', [V1\EmployeeController::class, 'index'])->middleware('perm:employee.view');
+Route::get('employees/{id}', [V1\EmployeeController::class, 'show'])->middleware('perm:employee.view');
+Route::get('employees/{id}/sensitive', [V1\EmployeeController::class, 'sensitive'])->middleware('perm:employee.view_sensitive');
+Route::middleware('perm:employee.manage')->group(function () {
+    Route::post('employees', [V1\EmployeeController::class, 'store']);
+    Route::patch('employees/{id}', [V1\EmployeeController::class, 'update']);
+    Route::delete('employees/{id}', [V1\EmployeeController::class, 'destroy']);
+    Route::post('employees/{id}/user', [V1\EmployeeController::class, 'linkUser']);
+});
+
 // ---- position / grade framework ----------------------------------------------------------------------------------------
 Route::get('hr/grades', [V1\HrStructureController::class, 'grades'])->middleware('perm:employee.view,hr.structure.manage');
 Route::get('hr/positions', [V1\HrStructureController::class, 'positions'])->middleware('perm:employee.view,hr.structure.manage');

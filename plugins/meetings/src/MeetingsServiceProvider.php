@@ -4,6 +4,7 @@ namespace Lasabro\Meetings;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Lasabro\Framework\PluginServiceProvider;
+use Lasabro\Meetings\Database\Seeders\MeetingBaselineAccessSeeder;
 use Lasabro\Meetings\Console\MeetingsFollowups;
 use Lasabro\Meetings\Console\MeetingsRemind;
 use Lasabro\Meetings\Services\Events\ExpenseApprovalHandler;
@@ -21,6 +22,7 @@ class MeetingsServiceProvider extends PluginServiceProvider
             $s->command('cops:meetings-followups')->hourly()->withoutOverlapping();
         });
         config([
+            'cops.role_baseline_permissions' => array_merge(config('cops.role_baseline_permissions', []), MeetingBaselineAccessSeeder::CODES),
             'cops.approval_handlers' => array_merge(config('cops.approval_handlers', []), ['meeting_minutes' => MinutesApprovalHandler::class, 'event_expense' => ExpenseApprovalHandler::class]),
             'cops.step_resolvers' => array_merge(config('cops.step_resolvers', []), ['meeting_chair' => MinutesChairResolver::class]),
         ]);

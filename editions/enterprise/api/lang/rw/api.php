@@ -28,6 +28,7 @@ return [
     'file_legal_hold' => 'Iyi dosiye iri mu kubungabungwa n\'amategeko kandi ntishobora gusibwa.',
     'file_deletion_pending' => 'Hari ubusabe bwo gusiba iyi dosiye butarasubizwa.',
     'file_not_available' => 'Ibiri muri iyi dosiye ntibikiboneka.',
+    'not_available' => 'Iyi serivisi ntabwo yashyizweho.',
     'file_preview_unsupported' => 'Iyi dosiye ntishobora kurebwa; yikure.',
     'request_not_pending' => 'Ubu busabe bwamaze gufatwaho icyemezo.',
     'file_case_not_restricted' => 'Ibyometse ku kibazo ntibishobora kuba mu cyiciro « byihariye cyane ».',
