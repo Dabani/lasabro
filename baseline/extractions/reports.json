@@ -1,0 +1,42 @@
+{
+  "plugin": "Lasabro.Reports",
+  "moved": {
+    "App\\Http\\Controllers\\Api\\V1\\ReportController": "Lasabro\\Reports\\Http\\Controllers\\ReportController",
+    "App\\Services\\ReportService": "Lasabro\\Reports\\Services\\ReportService",
+    "App\\Services\\Reports\\BuildsReports": "Lasabro\\Reports\\Support\\BuildsReports",
+    "App\\Services\\Reports\\Contracts\\ContributesToExecutiveOverview": "Lasabro\\Reports\\Contracts\\ContributesToExecutiveOverview",
+    "App\\Services\\Reports\\Contracts\\ReportProvider": "Lasabro\\Reports\\Contracts\\ReportProvider",
+    "App\\Services\\Reports\\DeliveryReportProvider": "Lasabro\\Reports\\Services\\DeliveryReportProvider",
+    "App\\Services\\Reports\\ExecutiveReportProvider": "Lasabro\\Reports\\Services\\ExecutiveReportProvider",
+    "App\\Services\\Reports\\ReportRegistry": "Lasabro\\Reports\\Services\\ReportRegistry",
+    "Database\\Seeders\\ReportsSeeder": "Lasabro\\Reports\\ReportsSeeder"
+  },
+  "host_dependencies": {
+    "App\\Services": [
+      "AuditLogger",
+      "OrganizationContext"
+    ],
+    "App\\Models": [
+      "LookupValue",
+      "MenuItem",
+      "NotificationDelivery",
+      "Organization",
+      "Permission",
+      "Role"
+    ],
+    "App\\Exports": [
+      "ListExport"
+    ],
+    "App\\Http\\Controllers": [
+      "Controller"
+    ]
+  },
+  "host_code_naming_plugin": {
+    "database/seeders/DatabaseSeeder.php": [
+      "Lasabro\\Reports\\ReportsSeeder"
+    ],
+    "tests/Feature/Bundle7Test.php": [
+      "Lasabro\\Reports\\Services\\ReportService"
+    ]
+  }
+}

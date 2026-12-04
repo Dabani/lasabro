@@ -3,6 +3,8 @@
 Legal and regulatory obligations calendar, backup register, training, audits with findings and management reports.
 
 > **Dependency notice:** Lasabro.Compliance requires **Lasabro.Core** `^1.0`, **Lasabro.Files** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Files are installed and active.
+>
+> Optional: with **Lasabro.Reports** installed and active, this plugin adds its reports to the report hub; without it everything else keeps working.
 
 ## Install
 

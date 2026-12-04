@@ -89,10 +89,6 @@ Route::prefix('v1')->group(function () {
         Route::post('notifications/read-all', [V1\NotificationController::class, 'readAll']);
         Route::post('notifications/{id}/read', [V1\NotificationController::class, 'read']);
 
-        // ---- Reports (view and export are separate permissions; each report also needs its module permission) ----
-        Route::get('reports', [V1\ReportController::class, 'index'])->middleware('perm:report.view,report.receive');
-        Route::get('reports/{code}', [V1\ReportController::class, 'show'])->middleware(['perm:report.view,report.receive', 'throttle:reports']);
-        Route::get('reports/{code}/export', [V1\ReportController::class, 'export'])->middleware(['perm:report.export', 'throttle:report-export']);
         Route::get('health/details', [V1\HealthController::class, 'details'])->middleware('perm:audit_log.view');
 
         Route::get('audit-logs', [V1\AuditLogController::class, 'index'])->middleware('perm:audit_log.view');

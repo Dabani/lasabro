@@ -31,6 +31,7 @@ use Lasabro\Procurement\Database\Seeders\ProcurementRfqSeeder;
 use Lasabro\Procurement\Database\Seeders\ProcurementSeeder;
 use Lasabro\Projects\Database\Seeders\ProjectsSeeder;
 use Lasabro\Recruitment\Database\Seeders\HrRecruitmentSeeder;
+use Lasabro\Reports\Database\Seeders\ReportsSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ITOperationsSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskFilesBotSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskRolesSeeder;

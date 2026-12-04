@@ -1,11 +1,12 @@
 <?php
 
-namespace Database\Seeders;
+namespace Lasabro\Reports\Database\Seeders;
 
 use App\Models\MenuItem;
 use App\Models\Organization;
 use App\Models\Permission;
 use App\Models\Role;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 
 /**

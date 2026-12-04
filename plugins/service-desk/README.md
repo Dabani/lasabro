@@ -3,6 +3,8 @@
 Support cases with SLA, comments and the support chat with its bot; IT assets, equipment movements with approval, the access register, and security incidents with SLA timers.
 
 > **Dependency notice:** Lasabro.ServiceDesk requires **Lasabro.Core** `^1.0`, **Lasabro.Files** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Files are installed and active.
+>
+> Optional: with **Lasabro.Reports** installed and active, this plugin adds its reports to the report hub; without it everything else keeps working.
 
 ## Install
 

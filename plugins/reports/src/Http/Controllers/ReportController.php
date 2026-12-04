@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace Lasabro\Reports\Http\Controllers;
 
 use App\Exports\ListExport;
 use App\Http\Controllers\Controller;
 use App\Services\AuditLogger;
 use App\Services\OrganizationContext;
-use App\Services\ReportService;
 use Illuminate\Http\Request;
+use Lasabro\Reports\Services\ReportService;
 use Maatwebsite\Excel\Facades\Excel;
 
 /**

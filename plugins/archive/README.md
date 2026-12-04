@@ -3,6 +3,8 @@
 Records and retention schedules, legal references, access requests, inventory checks and disposal with approval.
 
 > **Dependency notice:** Lasabro.Archive requires **Lasabro.Core** `^1.0`, **Lasabro.Files** `^1.0`, **Lasabro.Compliance** `^1.0`. It cannot be activated unless Lasabro.Core, Lasabro.Files, Lasabro.Compliance are installed and active.
+>
+> Optional: with **Lasabro.Reports** installed and active, this plugin adds its reports to the report hub; without it everything else keeps working.
 
 ## Install
 

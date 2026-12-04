@@ -1,0 +1,112 @@
+{
+  "id": "Lasabro.Reports",
+  "slug": "reports",
+  "namespace": "Reports",
+  "title": "Reports",
+  "tier": "platform",
+  "description": "Report hub: catalogue, period filters, charts, CSV and XLSX export and audit of every view. Other plugins contribute reports through the ReportProvider contract.",
+  "requires": {
+    "Lasabro.Core": "^1.0"
+  },
+  "suggests": {
+    "Lasabro.ServiceDesk": "adds the service desk and asset reports",
+    "Lasabro.Archive": "adds the archive report",
+    "Lasabro.Compliance": "adds the compliance and training reports"
+  },
+  "frontends": {},
+  "declares": [
+    "seeders",
+    "menu"
+  ],
+  "menu": [
+    "reports"
+  ],
+  "classes": [
+    {
+      "from": "app/Services",
+      "include": [
+        "ReportService"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Services/Reports",
+      "include": [
+        "ReportRegistry",
+        "ExecutiveReportProvider",
+        "DeliveryReportProvider"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Services/Reports",
+      "include": [
+        "BuildsReports"
+      ],
+      "to": "src/Support",
+      "ns": "Support"
+    },
+    {
+      "from": "app/Services/Reports/Contracts",
+      "include": [
+        "ReportProvider",
+        "ContributesToExecutiveOverview"
+      ],
+      "to": "src/Contracts",
+      "ns": "Contracts"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "ReportController"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "database/seeders",
+      "include": [
+        "ReportsSeeder"
+      ],
+      "to": "database/seeders"
+    }
+  ],
+  "provider": {
+    "generate": "ReportsServiceProvider",
+    "commands": [],
+    "doc": "Holds the registry of report providers and registers the executive overview and the delivery report.",
+    "uses": [
+      "App\\Services\\Reports\\ReportRegistry",
+      "App\\Services\\Reports\\ExecutiveReportProvider",
+      "App\\Services\\Reports\\DeliveryReportProvider"
+    ],
+    "register": "$this->app->singleton(ReportRegistry::class);",
+    "boot": "$this->callAfterResolving(ReportRegistry::class, function (ReportRegistry $registry) {\n    $registry->register($this->app->make(ExecutiveReportProvider::class));\n    $registry->register($this->app->make(DeliveryReportProvider::class));\n});"
+  },
+  "routes": {
+    "blocks": [
+      {
+        "name": "reports",
+        "file": "routes/api.php",
+        "start": "// ---- Reports",
+        "end": "Route::get('health/details'",
+        "controllers": [
+          "ReportController"
+        ]
+      }
+    ]
+  },
+  "migrations": [],
+  "lang": [
+    "en/reports.php",
+    "fr/reports.php",
+    "rw/reports.php",
+    "sw/reports.php"
+  ],
+  "lang_blocks": {},
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": []
+}

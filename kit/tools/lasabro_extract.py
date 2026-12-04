@@ -40,6 +40,28 @@ def run(cmd, cwd=None, check=True):
     return r
 
 
+def psr4_problems(plugin_dir):
+    """Every class file of a plugin must declare the namespace its composer.json autoload maps to its folder."""
+    import json
+    psr = json.loads((plugin_dir / 'composer.json').read_text(encoding='utf-8'))['autoload']['psr-4']
+    maps = sorted(((ns.rstrip('\\'), plugin_dir / p.rstrip('/')) for ns, p in psr.items()), key=lambda x: -len(str(x[1])))
+    out = []
+    for f in plugin_dir.rglob('*.php'):
+        if any(x in f.parts for x in ('tests', 'routes', 'resources', 'config', 'vendor')):
+            continue
+        m = re.search(r'^namespace\s+([^;]+);', f.read_text(encoding='utf-8'), re.M)
+        if not m:
+            continue
+        for ns, base in maps:
+            if base in f.parents:
+                rel = f.relative_to(base).parent.parts
+                exp = ns + ('\\' + '\\'.join(rel) if rel else '')
+                if m.group(1) != exp:
+                    out.append(f"{f.relative_to(plugin_dir)}: declares {m.group(1)}, expected {exp}")
+                break
+    return out
+
+
 class Tool:
     def __init__(self, a):
         self.root = Path(a.root).resolve()
@@ -134,7 +156,8 @@ class Tool:
                 old_ns, cls = self.declared(f.read_text(encoding='utf-8'))
                 if not cls:
                     die(f"{f} declares no class")
-                new_ns = self.ns + ('\\' + g['ns'] if g.get('ns') else '')
+                gns = g.get('ns') or ('Database\\Seeders' if g['to'].rstrip('/') == 'database/seeders' else '')   # PSR-4 root of database/seeders
+                new_ns = self.ns + ('\\' + gns if gns else '')
                 self.moves[f"{old_ns}\\{cls}"] = f"{new_ns}\\{cls}"
                 dst = self.pdir / g['to'] / f.name
                 pending.append((f, dst, 'class', old_ns, new_ns))
@@ -669,6 +692,9 @@ class Tool:
         expected = self.baseline_classes + (1 if (self.plan.get('provider') or {}).get('generate') else 0) - getattr(self, 'retired_classes', 0)
         if final['summary']['classes'] != expected:
             die(f"class count changed: expected {expected}, found {final['summary']['classes']}")
+        bad = psr4_problems(self.root / 'plugins' / self.slug)
+        if bad:
+            die('namespace does not match the composer autoload (PSR-4) of the new plugin:\n  ' + '\n  '.join(bad))
         self.say(f"  php -l clean; {final['summary']['classes']} classes (unchanged); all references resolve")
 
     def notice_text(self, plugin_id, requires):

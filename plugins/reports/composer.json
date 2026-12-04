@@ -1,0 +1,47 @@
+{
+    "name": "lasabro/reports",
+    "description": "Report hub: catalogue, period filters, charts, CSV and XLSX export and audit of every view. Other plugins contribute reports through the ReportProvider contract.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Reports\\": "src/",
+            "Lasabro\\Reports\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Reports",
+            "title": "Reports",
+            "tier": "platform",
+            "provider": "Lasabro\\Reports\\ReportsServiceProvider",
+            "requires": {
+                "Lasabro.Core": "^1.0"
+            },
+            "suggests": {
+                "Lasabro.ServiceDesk": "adds the service desk and asset reports",
+                "Lasabro.Archive": "adds the archive report",
+                "Lasabro.Compliance": "adds the compliance and training reports"
+            },
+            "frontends": {},
+            "declares": [
+                "seeders",
+                "menu"
+            ]
+        }
+    }
+}
