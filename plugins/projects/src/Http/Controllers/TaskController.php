@@ -2,11 +2,11 @@
 
 namespace Lasabro\Projects\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;
 use Lasabro\Projects\Models\Task;

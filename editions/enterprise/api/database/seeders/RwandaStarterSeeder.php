@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\LookupValue;
-use App\Models\Organization;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
 use Lasabro\Archive\Models\RetentionRule;
 use Lasabro\Compliance\Models\LegalReference;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Support\Lookup;
 
 /**
  * OPTIONAL starter pack for organizations operating in Rwanda (run manually):

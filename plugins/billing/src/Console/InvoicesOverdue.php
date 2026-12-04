@@ -2,13 +2,13 @@
 
 namespace Lasabro\Billing\Console;
 
-use App\Models\Organization;
-use App\Models\User;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
 use Illuminate\Console\Command;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Services\PaymentService;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
 
 class InvoicesOverdue extends Command
 {

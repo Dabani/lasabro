@@ -2,7 +2,7 @@
 
 namespace Lasabro\ServiceDesk\Services;
 
-use App\Models\Language;
+use Lasabro\Core\Models\Language;
 use Lasabro\ServiceDesk\Models\BotIntent;
 
 /** Keyword-scored FAQ bot driven entirely by tables (bot_intents, keywords, responses). No external AI service, no cost. */

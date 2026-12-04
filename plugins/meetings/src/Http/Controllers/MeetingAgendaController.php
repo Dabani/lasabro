@@ -2,11 +2,11 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Meetings\Models\MeetingAgendaItem;
 use Lasabro\Meetings\Services\Meetings\MeetingAccess;
 use Lasabro\Meetings\Services\Meetings\MeetingService;

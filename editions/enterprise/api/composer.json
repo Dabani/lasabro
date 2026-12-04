@@ -18,6 +18,7 @@
         "lasabro/billing": "@dev",
         "lasabro/compliance": "@dev",
         "lasabro/framework": "@dev",
+        "lasabro/core": "@dev",
         "lasabro/rules": "@dev",
         "lasabro/clients": "@dev",
         "lasabro/approvals": "@dev",

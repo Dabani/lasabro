@@ -2,12 +2,12 @@
 
 namespace Lasabro\Procurement\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Http\Resources\FileResource;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Services\FileAccess;

@@ -2,15 +2,15 @@
 
 namespace Lasabro\Payroll\Database\Seeders;
 
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\MenuItem;
-use App\Models\Organization;
-use App\Models\Permission;
-use App\Models\Role;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Support\Lookup;
 
 /**
  * Run / payslip lookups, one permission per payroll stage, menu. Stage permissions go to admin ONLY: create separate roles for the

@@ -2,10 +2,10 @@
 
 namespace Lasabro\Clients\Models;
 
-use App\Models\Organization;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 /** External (portal) login. Separate table, separate guard ("client"); it has no roles and never touches the permission matrix. */
 class ClientIdentity extends Authenticatable

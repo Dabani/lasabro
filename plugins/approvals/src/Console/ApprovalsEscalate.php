@@ -2,10 +2,10 @@
 
 namespace Lasabro\Approvals\Console;
 
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Illuminate\Console\Command;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 
 class ApprovalsEscalate extends Command
 {

@@ -2,10 +2,10 @@
 
 namespace Lasabro\Files\Services;
 
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Models\FileClassificationRule;
 

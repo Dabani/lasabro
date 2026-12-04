@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Meetings and events, core. Rooms, meetings (and their recurrence), room bookings with conflict detection,
  * agenda, invitations / RSVP, schedule history. No ENUM and no JSON columns: every state is a lookup.
- * Instants are stored in UTC (App\Casts\UtcDateTime); presentation uses the organization timezone.
+ * Instants are stored in UTC (Lasabro\Core\Casts\UtcDateTime); presentation uses the organization timezone.
  */
 return new class extends Migration
 {

@@ -2,12 +2,12 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingChatMessage;
 use Lasabro\Meetings\Models\MeetingInvitation;

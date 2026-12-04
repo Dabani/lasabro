@@ -2,8 +2,8 @@
 
 namespace Lasabro\Reports\Services;
 
-use App\Models\NotificationDelivery;
-use App\Services\OrganizationContext;
+use Lasabro\Core\Models\NotificationDelivery;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Contracts\ReportProvider;
 use Lasabro\Reports\Services\ReportService;
 use Lasabro\Reports\Support\BuildsReports;

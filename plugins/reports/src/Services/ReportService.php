@@ -2,8 +2,8 @@
 
 namespace Lasabro\Reports\Services;
 
-use App\Services\OrganizationContext;
 use Carbon\CarbonImmutable;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Services\ReportRegistry;
 
 /**

@@ -2,16 +2,16 @@
 
 namespace Lasabro\Files\Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\MenuItem;
-use App\Models\Permission;
-use App\Models\Role;
-use App\Support\Lookup;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileClassificationRule;
 
 /** Reference data. Idempotent. rw/sw text is first-pass and needs native review. */

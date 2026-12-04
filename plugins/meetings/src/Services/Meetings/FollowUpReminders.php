@@ -2,11 +2,11 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\Organization;
-use App\Models\User;
-use App\Services\Notifier;
-use App\Services\SettingsService;
-use App\Support\Lookup;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAction;
 use Lasabro\Meetings\Models\MeetingResolution;

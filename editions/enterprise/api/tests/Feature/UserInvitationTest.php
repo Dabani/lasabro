@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Mail\UserInvitationMail;
-use App\Models\Role;
-use App\Models\User;
-use App\Models\UserInvitation;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Core\Mail\UserInvitationMail;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Models\UserInvitation;
 use Tests\TestCase;
 
 /** Not executed in the build environment (no Laravel runtime) - run `php artisan test`. Needs the MySQL test database. */

@@ -2,12 +2,12 @@
 
 namespace Lasabro\Trips\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Trips\Models\TripRate;
 
 /** Per diem / accommodation / transport rate tables (perm hr.trip.configure). Effective-dated: a change is a new rate, the old one is ended, never edited. */

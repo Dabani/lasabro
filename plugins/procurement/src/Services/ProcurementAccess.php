@@ -2,10 +2,10 @@
 
 namespace Lasabro\Procurement\Services;
 
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Builder;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Procurement\Models\PurchaseRequisition;
 use Lasabro\Procurement\Models\Supplier;
 

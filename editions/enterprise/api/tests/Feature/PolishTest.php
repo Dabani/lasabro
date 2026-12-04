@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\TimeTracking\Models\Timesheet;
 use Tests\TestCase;

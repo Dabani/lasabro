@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Organization;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Rules\Models\RuleSet;
 
 /**

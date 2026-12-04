@@ -1,0 +1,39 @@
+{
+    "name": "lasabro/core",
+    "description": "Organizations and tenancy, users, invitations, roles and permissions, departments and locations, lookups, settings, audit log, notifications, menu, dashboard, health and the kit manifest: what every LASABRO edition needs.",
+    "type": "lasabro-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert MAKUTA",
+            "email": "dabani.rm@gmail.com",
+            "homepage": "https://dabani.github.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "lasabro/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lasabro\\Core\\": "src/",
+            "Lasabro\\Core\\Database\\Seeders\\": "database/seeders/",
+            "Lasabro\\Core\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "lasabro": {
+            "id": "Lasabro.Core",
+            "title": "Core",
+            "tier": "platform",
+            "provider": "Lasabro\\Core\\CoreServiceProvider",
+            "requires": {},
+            "suggests": {},
+            "frontends": {},
+            "declares": []
+        }
+    }
+}

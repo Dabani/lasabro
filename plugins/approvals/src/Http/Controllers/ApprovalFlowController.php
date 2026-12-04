@@ -2,16 +2,16 @@
 
 namespace Lasabro\Approvals\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Approvals\Models\ApprovalRequest;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 
 /**
  * Flow definitions are configuration: separate permission (approval.configure), versioned, and a new version only goes live

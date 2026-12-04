@@ -2,19 +2,19 @@
 
 namespace Lasabro\Compliance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Compliance\Http\Resources\BackupResource;
 use Lasabro\Compliance\Models\BackupVerification;
 use Lasabro\Compliance\Services\ObligationService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Http\Resources\FileResource;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Services\FileAccess;

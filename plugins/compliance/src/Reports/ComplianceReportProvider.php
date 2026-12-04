@@ -2,8 +2,6 @@
 
 namespace Lasabro\Compliance\Reports;
 
-use App\Models\Membership;
-use App\Services\OrganizationContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -13,6 +11,8 @@ use Lasabro\Compliance\Models\ComplianceAudit;
 use Lasabro\Compliance\Models\ComplianceObligation;
 use Lasabro\Compliance\Models\ObligationCompletion;
 use Lasabro\Compliance\Models\TrainingSession;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Contracts\ContributesToExecutiveOverview;
 use Lasabro\Reports\Contracts\ReportProvider;
 use Lasabro\Reports\Services\ReportService;

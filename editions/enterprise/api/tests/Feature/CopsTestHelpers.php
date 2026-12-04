@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Membership;
-use App\Models\Organization;
-use App\Models\Role;
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Database\Seeders\DatabaseSeeder;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 
 /** Shared setup for the COPS Phase 0 feature tests. Needs the MySQL test database (see .env.testing.example). */
 trait CopsTestHelpers

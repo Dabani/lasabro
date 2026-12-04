@@ -2,9 +2,6 @@
 
 namespace Lasabro\Attendance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +11,9 @@ use Lasabro\Attendance\Models\AttendanceDeviceCode;
 use Lasabro\Attendance\Models\AttendanceImport;
 use Lasabro\Attendance\Models\AttendanceImportProfile;
 use Lasabro\Attendance\Services\AttendanceImporter;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 
 /** Attendance file import (any format, configurable profiles), device codes. Every route needs hr.attendance.manage. */
 class AttendanceImportController extends Controller

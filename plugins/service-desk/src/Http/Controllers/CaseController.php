@@ -2,19 +2,19 @@
 
 namespace Lasabro\ServiceDesk\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Http\Resources\CaseResource;
 use Lasabro\ServiceDesk\Models\CaseComment;
 use Lasabro\ServiceDesk\Models\CaseEvent;

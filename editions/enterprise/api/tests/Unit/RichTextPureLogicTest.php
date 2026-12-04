@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Support\Html;
+use Lasabro\Core\Support\Html;
 use PHPUnit\Framework\TestCase;
 
 class RichTextPureLogicTest extends TestCase

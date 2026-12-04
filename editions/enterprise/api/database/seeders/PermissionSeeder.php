@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Permission;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Support\Lookup;
 
 class PermissionSeeder extends Seeder
 {

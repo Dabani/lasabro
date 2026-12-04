@@ -2,12 +2,12 @@
 
 namespace Lasabro\Trips\Models;
 
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasGeneratedCode;
 use Lasabro\Projects\Models\Project;
 
 class Trip extends Model
@@ -18,8 +18,8 @@ class Trip extends Model
 
     protected $table = 'hr_trips';
     protected $guarded = [];
-    protected $casts = ['start_date' => 'date:Y-m-d', 'end_date' => 'date:Y-m-d', 'budget_estimate' => 'decimal:2', 'authorized_at' => \App\Casts\UtcDateTime::class,
-        'report_submitted_at' => \App\Casts\UtcDateTime::class, 'cancelled_at' => \App\Casts\UtcDateTime::class];
+    protected $casts = ['start_date' => 'date:Y-m-d', 'end_date' => 'date:Y-m-d', 'budget_estimate' => 'decimal:2', 'authorized_at' => \Lasabro\Core\Casts\UtcDateTime::class,
+        'report_submitted_at' => \Lasabro\Core\Casts\UtcDateTime::class, 'cancelled_at' => \Lasabro\Core\Casts\UtcDateTime::class];
 
     public function status() { return $this->belongsTo(LookupValue::class, 'status_id'); }
     public function zone() { return $this->belongsTo(LookupValue::class, 'zone_id'); }

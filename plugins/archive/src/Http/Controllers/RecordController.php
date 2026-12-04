@@ -2,16 +2,6 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\Department;
-use App\Models\Location;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Services\References;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +11,16 @@ use Lasabro\Archive\Imports\RecordsImport;
 use Lasabro\Archive\Models\ArchiveAccessLog;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\Location;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\References;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Http\Resources\FileResource;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Models\FileClassificationRule;

@@ -2,16 +2,16 @@
 
 namespace Lasabro\Trips\Services;
 
-use App\Models\Organization;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\CodeGenerator;
-use App\Services\Notifier;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\CodeGenerator;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileLink;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\EmploymentService;
@@ -33,14 +33,14 @@ class TripService
     private function adv(string $c): string { return Lookup::id('trip_advance_status', $c); }
     private function exp(string $c): string { return Lookup::id('trip_expense_status', $c); }
     private function today(string $org): string { return \Illuminate\Support\Carbon::now(AttendanceService::tz($org))->format('Y-m-d'); }
-    private function code(string $lookupValueId): ?string { return \App\Models\LookupValue::find($lookupValueId)?->code; }
+    private function code(string $lookupValueId): ?string { return \Lasabro\Core\Models\LookupValue::find($lookupValueId)?->code; }
     private function fail(string $field, string $key, array $p = []): never { throw ValidationException::withMessages([$field => [__("trips.err.$key", $p)]]); }
 
     // ---- request ----------------------------------------------------------------------------------------------------------------------
     /** @param array $d purpose,destination,zone_id,start_date,end_date,currency_id,budget_estimate,project_id?,linked_meeting?,itinerary?,advances?[{employee_id,amount}] */
     public function request(User $by, array $d, array $travelerIds): Trip
     {
-        $org = app(\App\Services\OrganizationContext::class)->organizationId();
+        $org = app(\Lasabro\Core\Services\OrganizationContext::class)->organizationId();
         $travelerIds = array_values(array_unique($travelerIds));
         if ($d['end_date'] < $d['start_date']) {
             $this->fail('end_date', 'dates_inverted');

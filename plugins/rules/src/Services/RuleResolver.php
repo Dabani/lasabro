@@ -2,8 +2,8 @@
 
 namespace Lasabro\Rules\Services;
 
-use App\Services\OrganizationContext;
 use Illuminate\Support\Facades\Cache;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Rules\Models\RuleVersion;
 
 /**

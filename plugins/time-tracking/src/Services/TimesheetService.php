@@ -2,14 +2,14 @@
 
 namespace Lasabro\TimeTracking\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\TimeTracking\Models\TimeEntry;
 use Lasabro\TimeTracking\Models\Timesheet;

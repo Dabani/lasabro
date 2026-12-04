@@ -2,12 +2,12 @@
 
 namespace Lasabro\Clients\Models;
 
-use App\Models\LookupValue;
-use App\Support\BelongsToOrganization;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasGeneratedCode;
 
 class Client extends Model
 {

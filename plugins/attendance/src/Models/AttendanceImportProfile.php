@@ -2,9 +2,9 @@
 
 namespace Lasabro\Attendance\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 /** How to read one kind of attendance file (a device export, a spreadsheet layout). Shipped profiles are read-only starting points. */
 class AttendanceImportProfile extends Model

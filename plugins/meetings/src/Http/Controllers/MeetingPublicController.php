@@ -2,12 +2,12 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingInvitation;
 use Lasabro\Meetings\Services\Meetings\MeetingNotices;

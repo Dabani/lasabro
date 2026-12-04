@@ -2,12 +2,12 @@
 
 namespace Lasabro\TimeTracking\Models;
 
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use LogicException;

@@ -2,12 +2,12 @@
 
 namespace Lasabro\Leave\Models;
 
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasGeneratedCode;
 use Lasabro\Hr\Models\Employee;
 
 class LeaveRequest extends Model
@@ -19,7 +19,7 @@ class LeaveRequest extends Model
     protected $table = 'hr_leave_requests';
     protected $guarded = [];
     protected $casts = ['start_date' => 'date:Y-m-d', 'end_date' => 'date:Y-m-d', 'start_half' => 'boolean', 'end_half' => 'boolean', 'days' => 'decimal:2',
-        'decided_at' => \App\Casts\UtcDateTime::class, 'cancelled_at' => \App\Casts\UtcDateTime::class];
+        'decided_at' => \Lasabro\Core\Casts\UtcDateTime::class, 'cancelled_at' => \Lasabro\Core\Casts\UtcDateTime::class];
 
     public function employee() { return $this->belongsTo(Employee::class, 'employee_id'); }
     public function leaveType() { return $this->belongsTo(LookupValue::class, 'leave_type_id'); }

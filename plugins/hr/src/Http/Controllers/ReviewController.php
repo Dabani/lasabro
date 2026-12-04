@@ -2,14 +2,14 @@
 
 namespace Lasabro\Hr\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\PerformanceReview;
 use Lasabro\Hr\Models\ReviewCycle;

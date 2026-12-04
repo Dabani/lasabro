@@ -2,12 +2,12 @@
 
 namespace Lasabro\Reports\Database\Seeders;
 
-use App\Models\MenuItem;
-use App\Models\Organization;
-use App\Models\Permission;
-use App\Models\Role;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
 
 /**
  * Reports menu entry and report permissions per standard role. Idempotent.

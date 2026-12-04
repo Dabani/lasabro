@@ -2,11 +2,11 @@
 
 namespace Lasabro\ServiceDesk\Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
 
 /** Applies Bundle 2 defaults to the standard roles of every organization that has them. Safe to re-run. */
 class ServiceDeskRolesSeeder extends Seeder

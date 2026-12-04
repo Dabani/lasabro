@@ -2,8 +2,8 @@
 
 namespace Lasabro\Files\Dashboard;
 
-use App\Contracts\DashboardDataProvider;
-use App\Support\Lookup;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Models\FileDeletionRequest;
 use Lasabro\Files\Services\FileAccess;

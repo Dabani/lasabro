@@ -2,10 +2,6 @@
 
 namespace Lasabro\Attendance\Services;
 
-use App\Models\Organization;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -20,6 +16,10 @@ use Lasabro\Attendance\Models\AttendancePeriod;
 use Lasabro\Attendance\Models\AttendanceSite;
 use Lasabro\Attendance\Models\PublicHoliday;
 use Lasabro\Attendance\Services\Import\Geo;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\HrSettings;
 

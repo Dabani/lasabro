@@ -2,13 +2,13 @@
 
 namespace Lasabro\ServiceDesk;
 
-use App\Contracts\DashboardDataProvider;
-use App\Contracts\DeadlineCheck;
-use App\Support\Extensions;
-use Lasabro\ServiceDesk\Dashboard\ServiceDeskDashboardData;
-use Lasabro\ServiceDesk\Deadlines\ServiceDeskDeadlines;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Support\Extensions;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Reports\Services\ReportRegistry;
+use Lasabro\ServiceDesk\Dashboard\ServiceDeskDashboardData;
+use Lasabro\ServiceDesk\Deadlines\ServiceDeskDeadlines;
 use Lasabro\ServiceDesk\Reports\ServiceDeskReportProvider;
 
 /**

@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\Department;
-use App\Models\Language;
-use App\Models\Location;
-use App\Models\Membership;
-use App\Models\Organization;
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\User;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\Location;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 
 /**
  * Generic demo tenant with the five standard roles. Organization-specific content (for example the

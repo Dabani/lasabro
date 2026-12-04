@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\MenuItem;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Support\Lookup;
 
 /**
  * COPS polish seeds (idempotent): the currency lookup list (ISO 4217 codes) and professional sidebar icons for the menu entries added by Bundles 08-12.

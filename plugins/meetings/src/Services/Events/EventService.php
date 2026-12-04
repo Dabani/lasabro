@@ -2,17 +2,17 @@
 
 namespace Lasabro\Meetings\Services\Events;
 
-use App\Mail\NotificationMail;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Support\Html;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Mail\NotificationMail;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Support\Html;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Meetings\Models\Event;
 use Lasabro\Meetings\Models\EventAttendance;
 use Lasabro\Meetings\Models\EventRegistration;

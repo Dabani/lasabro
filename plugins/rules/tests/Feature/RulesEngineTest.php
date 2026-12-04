@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Rules\Models\LegalParameter;
 use Lasabro\Rules\Models\RuleSet;
 use Lasabro\Rules\Services\RuleLifecycle;

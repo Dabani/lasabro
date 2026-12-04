@@ -2,10 +2,10 @@
 
 namespace Lasabro\Compliance\Dashboard;
 
-use App\Contracts\DashboardDataProvider;
 use Lasabro\Compliance\Models\AuditFinding;
 use Lasabro\Compliance\Models\BackupVerification;
 use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Core\Contracts\DashboardDataProvider;
 
 /** Dashboard widgets of Lasabro.Compliance. */
 class ComplianceDashboardData implements DashboardDataProvider

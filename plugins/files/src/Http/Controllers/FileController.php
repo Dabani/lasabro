@@ -2,18 +2,18 @@
 
 namespace Lasabro\Files\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\AuditLog;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\AuditLog;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Http\Resources\FileResource;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Models\FileComment;

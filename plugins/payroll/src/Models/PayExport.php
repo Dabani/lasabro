@@ -2,12 +2,12 @@
 
 namespace Lasabro\Payroll\Models;
 
-use App\Casts\UtcDateTime;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\Immutable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Casts\UtcDateTime;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\Immutable;
 
 class PayExport extends Model
 {

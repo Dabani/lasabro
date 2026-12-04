@@ -2,13 +2,13 @@
 
 namespace Lasabro\Recruitment\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Rules\RichTextMin;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Rules\RichTextMin;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Recruitment\Models\Applicant;
 use Lasabro\Recruitment\Models\Requisition;

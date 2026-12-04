@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Language;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Language;
 
 class LanguageSeeder extends Seeder
 {

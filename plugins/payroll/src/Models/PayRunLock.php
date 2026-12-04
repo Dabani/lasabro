@@ -2,7 +2,7 @@
 
 namespace Lasabro\Payroll\Models;
 
-use App\Support\Lookup;
+use Lasabro\Core\Support\Lookup;
 use RuntimeException;
 
 /**

@@ -2,17 +2,17 @@
 
 namespace Lasabro\ServiceDesk\Http\Controllers;
 
-use App\Exports\ListExport;
-use App\Http\Controllers\Controller;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Services\References;
-use App\Support\Lookup;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Core\Exports\ListExport;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\References;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Models\Asset;
 use Lasabro\ServiceDesk\Models\EquipmentMovement;
 use Lasabro\ServiceDesk\Services\AssetLog;

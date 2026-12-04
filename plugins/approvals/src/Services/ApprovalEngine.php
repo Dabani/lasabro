@@ -2,23 +2,23 @@
 
 namespace Lasabro\Approvals\Services;
 
-use App\Models\Department;
-use App\Models\User;
-use App\Models\UserDepartmentAssignment;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Approvals\Contracts\ApprovalRuleResolver;
 use Lasabro\Approvals\Events\ApprovalFinalised;
 use Lasabro\Approvals\Models\ApprovalAction;
 use Lasabro\Approvals\Models\ApprovalDelegation;
 use Lasabro\Approvals\Models\ApprovalFlow;
-use Lasabro\Approvals\Contracts\ApprovalRuleResolver;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Models\ApprovalStep;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Models\UserDepartmentAssignment;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 
 /**
  * One reusable approval engine for every subject type (Guide 3.1). Sequential steps resolved by role, department head,

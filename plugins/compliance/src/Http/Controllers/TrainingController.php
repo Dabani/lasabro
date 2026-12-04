@@ -2,17 +2,6 @@
 
 namespace Lasabro\Compliance\Http\Controllers;
 
-use App\Exports\ListExport;
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\Membership;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Services\SettingsService;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
@@ -22,6 +11,17 @@ use Lasabro\Compliance\Http\Resources\TrainingSessionResource;
 use Lasabro\Compliance\Models\TrainingAttendee;
 use Lasabro\Compliance\Models\TrainingSession;
 use Lasabro\Compliance\Services\ObligationService;
+use Lasabro\Core\Exports\ListExport;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 use Maatwebsite\Excel\Facades\Excel;
 
 /** Mandatory training: sessions, attendance (recorded by the trainer, confirmed by the participant), retention, quarterly report. */

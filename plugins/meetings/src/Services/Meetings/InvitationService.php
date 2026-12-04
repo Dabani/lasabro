@@ -2,12 +2,12 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\User;
-use App\Models\UserDepartmentAssignment;
-use App\Support\Lookup;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Models\UserDepartmentAssignment;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingInvitation;

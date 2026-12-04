@@ -2,11 +2,11 @@
 
 namespace Lasabro\Procurement\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
 use Lasabro\Procurement\Http\Resources\PurchaseOrderRowResource;
 use Lasabro\Procurement\Models\PurchaseOrder;
 use Lasabro\Procurement\Models\PurchaseRequisition;

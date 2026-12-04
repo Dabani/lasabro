@@ -2,9 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Lasabro\Approvals\Models\ApprovalRequest;
@@ -13,6 +10,9 @@ use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Models\InvoicePayment;
 use Lasabro\Billing\Models\TaxRate;
 use Lasabro\Clients\Models\Client;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 use Lasabro\TimeTracking\Models\RateCard;

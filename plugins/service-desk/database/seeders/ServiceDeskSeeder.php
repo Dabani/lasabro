@@ -2,15 +2,15 @@
 
 namespace Lasabro\ServiceDesk\Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\MenuItem;
-use App\Models\Permission;
-use App\Support\Lookup;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Models\BotIntent;
 
 /** Reference data. Idempotent: safe to run again. rw/sw text is first-pass and needs native review. */

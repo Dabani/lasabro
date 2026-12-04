@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Support\DepartmentScope;
+use Lasabro\Core\Support\DepartmentScope;
 use Lasabro\Hr\Services\MoneyService;
 use Lasabro\Rules\Services\RuleMatcher;
 use PHPUnit\Framework\TestCase;

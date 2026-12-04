@@ -2,12 +2,12 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Billing\Models\Invoice;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\Task;
 

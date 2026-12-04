@@ -2,10 +2,10 @@
 
 namespace Lasabro\PluginManager\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
 use Lasabro\Framework\Packages\InstallReport;
 use Lasabro\Framework\Packages\PackageException;
 use Lasabro\Framework\Packages\PackageManager;

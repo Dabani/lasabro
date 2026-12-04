@@ -2,11 +2,11 @@
 
 namespace Lasabro\Leave\Models;
 
-use App\Models\LookupValue;
-use App\Support\BelongsToOrganization;
-use App\Support\Immutable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\Immutable;
 use Lasabro\Hr\Models\Employee;
 
 /** One line of a leave balance. Inserted, never changed or removed. */
@@ -17,7 +17,7 @@ class LeaveLedgerEntry extends Model
     protected $table = 'hr_leave_ledger';
     public $timestamps = false;
     protected $guarded = [];
-    protected $casts = ['entry_date' => 'date:Y-m-d', 'days' => 'decimal:2', 'created_at' => \App\Casts\UtcDateTime::class];
+    protected $casts = ['entry_date' => 'date:Y-m-d', 'days' => 'decimal:2', 'created_at' => \Lasabro\Core\Casts\UtcDateTime::class];
 
     protected static function booted(): void
     {

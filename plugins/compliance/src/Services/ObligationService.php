@@ -2,11 +2,11 @@
 
 namespace Lasabro\Compliance\Services;
 
-use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Lasabro\Compliance\Models\ComplianceObligation;
 use Lasabro\Compliance\Models\ObligationCompletion;
+use Lasabro\Core\Models\User;
 
 /** The compliance calendar engine: recurrence maths, completion, and automatic completion when the work is recorded elsewhere. */
 class ObligationService

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Projects\Services;
 
-use App\Models\User;
-use App\Services\OrganizationContext;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;
 

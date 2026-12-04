@@ -2,9 +2,9 @@
 
 namespace Lasabro\Files;
 
-use App\Contracts\DashboardDataProvider;
-use App\Contracts\SingleFileStore;
-use App\Support\Extensions;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Contracts\SingleFileStore;
+use Lasabro\Core\Support\Extensions;
 use Lasabro\Files\Console\PurgeDeletedFiles;
 use Lasabro\Files\Dashboard\FilesDashboardData;
 use Lasabro\Files\Services\ClamAvScanner;

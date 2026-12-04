@@ -2,11 +2,11 @@
 
 namespace Lasabro\Meetings\Database\Seeders;
 
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\Lookup;
 
 /** Attendance statuses and check-in methods. rw / sw are first-pass labels. */
 class MeetingsAttendanceSeeder extends Seeder

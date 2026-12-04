@@ -2,14 +2,14 @@
 
 namespace Lasabro\Files\Services;
 
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Models\FileVersion;
 

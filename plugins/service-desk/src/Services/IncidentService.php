@@ -2,13 +2,13 @@
 
 namespace Lasabro\ServiceDesk\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Models\Asset;
 use Lasabro\ServiceDesk\Models\CaseEvent;
 use Lasabro\ServiceDesk\Models\IncidentDetail;

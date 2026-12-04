@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Models\User;
 
 return [
 

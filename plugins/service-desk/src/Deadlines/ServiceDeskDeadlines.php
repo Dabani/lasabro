@@ -2,8 +2,8 @@
 
 namespace Lasabro\ServiceDesk\Deadlines;
 
-use App\Contracts\DeadlineCheck;
-use App\Services\Notifier;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Services\Notifier;
 use Lasabro\ServiceDesk\Models\EquipmentMovement;
 use Lasabro\ServiceDesk\Models\IncidentDetail;
 

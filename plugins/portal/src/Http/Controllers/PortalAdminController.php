@@ -2,14 +2,14 @@
 
 namespace Lasabro\Portal\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Clients\Models\Client;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Portal\Models\PortalFileShare;
 use Lasabro\Portal\Models\ProjectComment;

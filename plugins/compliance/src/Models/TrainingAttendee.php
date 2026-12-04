@@ -2,8 +2,8 @@
 
 namespace Lasabro\Compliance\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\User;
 
 class TrainingAttendee extends Model
 {

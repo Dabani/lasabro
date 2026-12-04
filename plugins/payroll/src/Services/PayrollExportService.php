@@ -2,11 +2,11 @@
 
 namespace Lasabro\Payroll\Services;
 
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Payroll\Models\PayExport;
 use Lasabro\Payroll\Models\PayExportProfile;

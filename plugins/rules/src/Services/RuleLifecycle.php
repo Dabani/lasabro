@@ -2,13 +2,13 @@
 
 namespace Lasabro\Rules\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Rules\Models\RuleActivation;
 use Lasabro\Rules\Models\RuleSet;
 use Lasabro\Rules\Models\RuleVersion;

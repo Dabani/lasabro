@@ -2,14 +2,14 @@
 
 namespace Lasabro\Archive\Services;
 
-use App\Models\LookupValue;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Models\RecordEvent;
 use Lasabro\Archive\Models\RetentionRule;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 
 /** Everything date- and code-related about a record lives here so the rules stay consistent. */
 class RecordRules

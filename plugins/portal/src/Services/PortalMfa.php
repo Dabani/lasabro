@@ -2,12 +2,12 @@
 
 namespace Lasabro\Portal\Services;
 
-use App\Services\AuditLogger;
-use App\Services\SettingsService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\SettingsService;
 use Lasabro\Portal\Models\ClientRecoveryCode;
 
 /** Two-factor authentication for client users (authenticator app + one-time recovery codes). Required by default (setting portal.mfa_required). */

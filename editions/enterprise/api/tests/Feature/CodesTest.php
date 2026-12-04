@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\LookupType;
-use App\Models\User;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Rules\Models\LegalParameter;
 use Lasabro\Rules\Models\RuleSet;

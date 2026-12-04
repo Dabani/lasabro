@@ -2,9 +2,9 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingIntervention;
 use Lasabro\Meetings\Services\Meetings\MeetingAccess;

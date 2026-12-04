@@ -2,7 +2,7 @@
 
 namespace Lasabro\Reports\Services;
 
-use App\Services\OrganizationContext;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Contracts\ReportProvider;
 use Lasabro\Reports\Support\BuildsReports;
 

@@ -2,17 +2,17 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Services\SettingsService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Models\RetentionRule;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\SettingsService;
 
 /** Retention schedule per record category + the two archive settings. Changes re-date the affected records. */
 class RetentionController extends Controller

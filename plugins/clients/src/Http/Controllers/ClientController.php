@@ -2,16 +2,16 @@
 
 namespace Lasabro\Clients\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Clients\Http\Resources\ClientResource;
 use Lasabro\Clients\Models\Client;
 use Lasabro\Clients\Models\ClientContact;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
 
 /** Internal client register. perm: client.view / client.manage. The external portal login is a separate identity (PortalController). */
 class ClientController extends Controller

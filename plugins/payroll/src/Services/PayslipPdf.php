@@ -2,9 +2,9 @@
 
 namespace Lasabro\Payroll\Services;
 
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Dompdf\Dompdf;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Payroll\Models\PayPayslip;
 
 /** Payslip as a PDF in the reader's language, from the STORED payslip. Same engine and fonts as the invoice and offer PDFs. */

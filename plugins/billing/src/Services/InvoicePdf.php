@@ -2,11 +2,11 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Dompdf\Dompdf;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Models\InvoiceLineSource;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 
 /**
  * Invoice PDF rendered from the stored snapshot (never from live rates), so it is identical years later.

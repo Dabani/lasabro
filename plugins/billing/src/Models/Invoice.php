@@ -2,12 +2,12 @@
 
 namespace Lasabro\Billing\Models;
 
-use App\Models\LookupValue;
-use App\Support\BelongsToOrganization;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Lasabro\Clients\Models\Client;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use LogicException;
 

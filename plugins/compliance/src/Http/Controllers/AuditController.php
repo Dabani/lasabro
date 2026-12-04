@@ -2,20 +2,20 @@
 
 namespace Lasabro\Compliance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Services\References;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Compliance\Models\AuditFinding;
 use Lasabro\Compliance\Models\ComplianceAudit;
 use Lasabro\Compliance\Services\ObligationService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\References;
+use Lasabro\Core\Support\Lookup;
 
 /** Compliance audits (e.g. semi-annual): plan -> run -> complete with summary -> report to senior management; findings tracked to closure. */
 class AuditController extends Controller

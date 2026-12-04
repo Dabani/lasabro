@@ -2,8 +2,8 @@
 
 namespace Lasabro\Leave\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 class LeaveRequestDay extends Model
 {

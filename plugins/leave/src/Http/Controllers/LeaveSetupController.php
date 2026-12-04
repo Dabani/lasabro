@@ -2,16 +2,16 @@
 
 namespace Lasabro\Leave\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Services\CodeGenerator;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\CodeGenerator;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Leave\Models\LeavePeriod;
 use Lasabro\Leave\Models\LeaveProfile;
@@ -189,7 +189,7 @@ class LeaveSetupController extends Controller
     {
         $d = $request->validate(['employee_id' => ['required', Rule::exists('hr_employees', 'id')->where('organization_id', $this->org())], 'leave_type_id' => $this->lookupRule('leave_type'), 'date' => 'nullable|date_format:Y-m-d']);
         $e = Employee::query()->visibleTo($request->user())->findOrFail($d['employee_id']);
-        $code = \App\Models\LookupValue::findOrFail($d['leave_type_id'])->code;
+        $code = \Lasabro\Core\Models\LookupValue::findOrFail($d['leave_type_id'])->code;
         $on = $d['date'] ?? now()->toDateString();
         $eff = $this->policy->effective($e, $code, $on);
         return ['data' => ['date' => $on, 'leave_type' => $code, 'values' => $eff['values'], 'detail' => $eff['detail'], 'rule_version_id' => $eff['rule_version_id'], 'missing_profile' => $eff['missing'],

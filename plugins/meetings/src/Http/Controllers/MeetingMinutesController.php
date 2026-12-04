@@ -2,14 +2,14 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Meetings\Http\Resources\MinutesLibraryResource;
 use Lasabro\Meetings\Models\Meeting;

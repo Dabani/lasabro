@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Trips\Models\Trip;

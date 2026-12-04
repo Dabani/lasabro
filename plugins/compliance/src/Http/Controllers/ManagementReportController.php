@@ -2,14 +2,14 @@
 
 namespace Lasabro\Compliance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Lasabro\Compliance\Models\ManagementReport;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 
 /** The trail of what was formally reported to senior management. */
 class ManagementReportController extends Controller

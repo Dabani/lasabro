@@ -2,15 +2,15 @@
 
 namespace Lasabro\Hr\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Lasabro\Hr\Http\Resources\EmployeeResource;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
+use Lasabro\Core\Support\Lookup;
+use Lasabro\Hr\Http\Resources\EmployeeResource;
 use Lasabro\Hr\Models\Employee;
 
 /** Canonical person record. Every query is department-scoped (visibleTo); sensitive fields have their own audited endpoint. */

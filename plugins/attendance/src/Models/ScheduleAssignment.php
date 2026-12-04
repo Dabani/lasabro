@@ -2,9 +2,9 @@
 
 namespace Lasabro\Attendance\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 use Lasabro\Hr\Models\Employee;
 
 class ScheduleAssignment extends Model

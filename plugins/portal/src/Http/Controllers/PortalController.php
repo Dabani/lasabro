@@ -2,11 +2,6 @@
 
 namespace Lasabro\Portal\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\SettingsService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -15,6 +10,11 @@ use Lasabro\Billing\Services\InvoicePdf;
 use Lasabro\Clients\Models\Client;
 use Lasabro\Clients\Models\ClientContact;
 use Lasabro\Clients\Services\ClientContext;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\SettingsService;
 use Lasabro\Files\Models\FileAsset;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Portal\Models\PortalFileShare;

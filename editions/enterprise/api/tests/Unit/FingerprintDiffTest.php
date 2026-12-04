@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Support\Fingerprint\FingerprintDiff;
+use Lasabro\Core\Support\Fingerprint\FingerprintDiff;
 use PHPUnit\Framework\TestCase;
 
 class FingerprintDiffTest extends TestCase

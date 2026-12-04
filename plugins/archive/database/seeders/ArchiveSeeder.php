@@ -2,18 +2,18 @@
 
 namespace Lasabro\Archive\Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\Language;
-use App\Models\LookupType;
-use App\Models\LookupValue;
-use App\Models\MenuItem;
-use App\Models\Organization;
-use App\Models\Permission;
-use App\Models\Role;
-use App\Support\Lookup;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 use Lasabro\Archive\Models\RetentionRule;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Support\Lookup;
 
 /** Reference data. Idempotent. rw/sw labels are first-pass and need native review. */
 class ArchiveSeeder extends Seeder

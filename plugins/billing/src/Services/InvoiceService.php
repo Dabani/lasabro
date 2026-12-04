@@ -2,11 +2,6 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Services\ApprovalEngine;
@@ -14,6 +9,11 @@ use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Models\InvoiceLine;
 use Lasabro\Billing\Models\InvoiceLineSource;
 use Lasabro\Billing\Models\TaxRate;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Services\MoneyService;
 use Lasabro\Projects\Models\Milestone;
 use Lasabro\Projects\Models\Project;

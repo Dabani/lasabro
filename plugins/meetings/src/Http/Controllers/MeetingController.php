@@ -2,15 +2,15 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
 use Lasabro\Meetings\Http\Resources\MeetingRowResource;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Services\Meetings\MeetingAccess;

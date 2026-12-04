@@ -2,10 +2,10 @@
 
 namespace Lasabro\Archive\Reports;
 
-use App\Services\OrganizationContext;
 use Illuminate\Support\Arr;
 use Lasabro\Archive\Models\ArchiveAccessLog;
 use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Contracts\ContributesToExecutiveOverview;
 use Lasabro\Reports\Contracts\ReportProvider;
 use Lasabro\Reports\Services\ReportService;

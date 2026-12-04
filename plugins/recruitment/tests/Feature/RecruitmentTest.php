@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Models\AppNotification;
-use App\Models\AuditLog;
-use App\Models\User;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Models\AppNotification;
+use Lasabro\Core\Models\AuditLog;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\EmploymentRecord;
 use Lasabro\Recruitment\Models\Applicant;

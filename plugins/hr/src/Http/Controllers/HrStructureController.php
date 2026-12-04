@@ -2,13 +2,13 @@
 
 namespace Lasabro\Hr\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\LookupRule;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\LookupRule;
 use Lasabro\Hr\Models\HrGrade;
 use Lasabro\Hr\Models\HrPosition;
 use Lasabro\Hr\Models\HrProgressionCriterion;

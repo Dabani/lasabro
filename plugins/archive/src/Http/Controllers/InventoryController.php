@@ -2,11 +2,6 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -14,6 +9,11 @@ use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Models\InventoryCount;
 use Lasabro\Archive\Models\InventoryCountItem;
 use Lasabro\Compliance\Services\ObligationService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 
 /** Periodic inventory of physical records. Missing items are discrepancies reported to the compliance role. */
 class InventoryController extends Controller

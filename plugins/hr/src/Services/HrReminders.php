@@ -2,12 +2,12 @@
 
 namespace Lasabro\Hr\Services;
 
-use App\Models\AppNotification;
-use App\Models\Membership;
-use App\Models\Role;
-use App\Models\User;
-use App\Support\Lookup;
 use Carbon\CarbonImmutable;
+use Lasabro\Core\Models\AppNotification;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\HrReminderLog;
 

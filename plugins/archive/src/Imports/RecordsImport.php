@@ -2,18 +2,18 @@
 
 namespace Lasabro\Archive\Imports;
 
-use App\Models\Department;
-use App\Models\Location;
-use App\Models\LookupValue;
-use App\Services\OrganizationContext;
-use App\Services\References;
-use App\Support\Lookup;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\Location;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\References;
+use Lasabro\Core\Support\Lookup;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 

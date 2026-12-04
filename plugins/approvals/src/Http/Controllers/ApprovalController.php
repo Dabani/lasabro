@@ -2,16 +2,16 @@
 
 namespace Lasabro\Approvals\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Approvals\Http\Resources\ApprovalRequestResource;
 use Lasabro\Approvals\Models\ApprovalDelegation;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
 
 class ApprovalController extends Controller
 {

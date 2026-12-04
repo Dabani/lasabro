@@ -2,9 +2,9 @@
 
 namespace Lasabro\Portal\Database\Seeders;
 
-use App\Models\MenuItem;
-use App\Models\Permission;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Permission;
 
 /** The staff menu entry for portal administration. Portal switches stay OFF until enabled per client or project. */
 class PortalSeeder extends Seeder

@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Sanctum;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Projects\Models\Project;
 use Lasabro\Projects\Models\ProjectMember;
 use Lasabro\Projects\Models\Task;

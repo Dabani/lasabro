@@ -2,12 +2,12 @@
 
 namespace Lasabro\Archive;
 
-use Lasabro\Archive\Reports\ArchiveReportProvider;
-use App\Contracts\DashboardDataProvider;
-use App\Contracts\DeadlineCheck;
-use App\Support\Extensions;
 use Lasabro\Archive\Dashboard\ArchiveDashboardData;
 use Lasabro\Archive\Deadlines\ArchiveDeadlines;
+use Lasabro\Archive\Reports\ArchiveReportProvider;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Support\Extensions;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Reports\Services\ReportRegistry;
 

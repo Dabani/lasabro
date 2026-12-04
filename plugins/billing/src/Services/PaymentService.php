@@ -2,14 +2,14 @@
 
 namespace Lasabro\Billing\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Billing\Models\CreditNote;
 use Lasabro\Billing\Models\Invoice;
 use Lasabro\Billing\Models\InvoicePayment;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Services\MoneyService;
 
 class PaymentService

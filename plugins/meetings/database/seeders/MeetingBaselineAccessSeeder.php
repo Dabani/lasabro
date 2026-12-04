@@ -2,10 +2,10 @@
 
 namespace Lasabro\Meetings\Database\Seeders;
 
-use App\Models\Organization;
-use App\Models\Permission;
-use App\Models\Role;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
 
 /**
  * COPS bundle 37. Every role may open the meetings it is part of and decide the approvals assigned to it.

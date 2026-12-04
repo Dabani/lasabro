@@ -2,10 +2,10 @@
 
 namespace Lasabro\Recruitment\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Recruitment\Models\Applicant;
 use Lasabro\Recruitment\Models\Interview;

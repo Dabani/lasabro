@@ -2,10 +2,10 @@
 
 namespace Lasabro\Meetings\Services\Events;
 
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Builder;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Meetings\Models\Event;
 
 /** Who sees and runs an event. Events are open to the organization once published; drafts belong to their organizer. */

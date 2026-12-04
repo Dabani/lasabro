@@ -2,9 +2,6 @@
 
 namespace Lasabro\Attendance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -19,6 +16,9 @@ use Lasabro\Attendance\Models\ShiftOverride;
 use Lasabro\Attendance\Models\WorkSchedule;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Attendance\Services\Cidr;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Hr\Models\Employee;
 
 /** Working-time setup: shifts, schedules and their assignments, one-day overrides, public holidays, allowed networks. Nothing here is pre-filled. */

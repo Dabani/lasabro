@@ -2,10 +2,10 @@
 
 namespace Lasabro\Hr\Models;
 
-use App\Support\BelongsToOrganization;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasGeneratedCode;
 
 class HrGrade extends Model
 {

@@ -2,8 +2,8 @@
 
 namespace Lasabro\ServiceDesk\Models;
 
-use App\Models\LookupValue;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
 
 class IncidentDetail extends Model
 {

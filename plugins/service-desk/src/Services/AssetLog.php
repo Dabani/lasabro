@@ -2,7 +2,7 @@
 
 namespace Lasabro\ServiceDesk\Services;
 
-use App\Support\Lookup;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Models\Asset;
 use Lasabro\ServiceDesk\Models\AssetEvent;
 

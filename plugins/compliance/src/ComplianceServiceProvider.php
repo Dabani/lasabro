@@ -2,14 +2,14 @@
 
 namespace Lasabro\Compliance;
 
-use Lasabro\Compliance\Reports\ComplianceReportProvider;
-use App\Contracts\DashboardDataProvider;
-use App\Contracts\DeadlineCheck;
-use App\Contracts\HealthContributor;
-use App\Support\Extensions;
 use Lasabro\Compliance\Dashboard\ComplianceDashboardData;
 use Lasabro\Compliance\Deadlines\ComplianceDeadlines;
 use Lasabro\Compliance\Health\BackupHealthContributor;
+use Lasabro\Compliance\Reports\ComplianceReportProvider;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Contracts\HealthContributor;
+use Lasabro\Core\Support\Extensions;
 use Lasabro\Framework\PluginServiceProvider;
 use Lasabro\Reports\Services\ReportRegistry;
 

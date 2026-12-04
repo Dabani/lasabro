@@ -2,14 +2,14 @@
 
 namespace Lasabro\Rules\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Services\CodeGenerator;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\CodeGenerator;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Rules\Models\LegalParameter;
 use Lasabro\Rules\Models\RuleSet;
 use Lasabro\Rules\Models\RuleVersion;

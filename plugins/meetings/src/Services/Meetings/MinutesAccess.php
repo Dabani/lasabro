@@ -2,10 +2,10 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\User;
-use App\Models\UserDepartmentAssignment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Models\UserDepartmentAssignment;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingMinuteVersion;
 

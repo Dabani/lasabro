@@ -1,7 +1,7 @@
 <?php
 
-use App\Services\OrganizationContext;
 use Illuminate\Support\Facades\Broadcast;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\ServiceDesk\Models\ChatConversation;
 
 Broadcast::channel('users.{id}', fn ($user, $id) => (string) $user->id === (string) $id);

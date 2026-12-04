@@ -2,14 +2,14 @@
 
 namespace Lasabro\Payroll\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Payroll\Models\PayPayslip;
 use Lasabro\Payroll\Models\PayRun;
 use Lasabro\Payroll\Models\PayRunExclusion;

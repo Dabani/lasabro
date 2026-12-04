@@ -2,13 +2,13 @@
 
 namespace Lasabro\Recruitment\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
-use App\Support\LookupRule;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
+use Lasabro\Core\Support\LookupRule;
 use Lasabro\Recruitment\Models\Applicant;
 use Lasabro\Recruitment\Models\Offer;
 use Lasabro\Recruitment\Services\OfferPdf;

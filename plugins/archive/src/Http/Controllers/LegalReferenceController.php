@@ -2,14 +2,14 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Compliance\Models\LegalReference;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 
 /** The laws, regulations and standards the organization relies on. Each is "unreviewed" until someone qualified verifies it. */
 class LegalReferenceController extends Controller

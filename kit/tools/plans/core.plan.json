@@ -1,0 +1,204 @@
+{
+  "id": "Lasabro.Core",
+  "slug": "core",
+  "namespace": "Core",
+  "title": "Core",
+  "tier": "platform",
+  "description": "Organizations and tenancy, users, invitations, roles and permissions, departments and locations, lookups, settings, audit log, notifications, menu, dashboard, health and the kit manifest: what every LASABRO edition needs.",
+  "requires": {},
+  "suggests": {},
+  "frontends": {},
+  "declares": [],
+  "menu": [],
+  "classes": [
+    {
+      "from": "app/Models",
+      "include": [
+        "*"
+      ],
+      "to": "src/Models",
+      "ns": "Models"
+    },
+    {
+      "from": "app/Http/Controllers",
+      "include": [
+        "Controller"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Controllers/Api/V1",
+      "include": [
+        "*"
+      ],
+      "to": "src/Http/Controllers",
+      "ns": "Http\\Controllers"
+    },
+    {
+      "from": "app/Http/Resources/Api/V1",
+      "include": [
+        "*"
+      ],
+      "to": "src/Http/Resources",
+      "ns": "Http\\Resources"
+    },
+    {
+      "from": "app/Http/Middleware",
+      "include": [
+        "*"
+      ],
+      "to": "src/Http/Middleware",
+      "ns": "Http\\Middleware"
+    },
+    {
+      "from": "app/Services",
+      "include": [
+        "*"
+      ],
+      "to": "src/Services",
+      "ns": "Services"
+    },
+    {
+      "from": "app/Services/Sms",
+      "include": [
+        "*"
+      ],
+      "to": "src/Services/Sms",
+      "ns": "Services\\Sms"
+    },
+    {
+      "from": "app/Support",
+      "include": [
+        "*"
+      ],
+      "to": "src/Support",
+      "ns": "Support"
+    },
+    {
+      "from": "app/Support/Database",
+      "include": [
+        "*"
+      ],
+      "to": "src/Support/Database",
+      "ns": "Support\\Database"
+    },
+    {
+      "from": "app/Support/Fingerprint",
+      "include": [
+        "*"
+      ],
+      "to": "src/Support/Fingerprint",
+      "ns": "Support\\Fingerprint"
+    },
+    {
+      "from": "app/Support/Lasabro",
+      "include": [
+        "*"
+      ],
+      "to": "src/Support/Lasabro",
+      "ns": "Support\\Lasabro"
+    },
+    {
+      "from": "app/Console/Commands",
+      "include": [
+        "*"
+      ],
+      "to": "src/Console",
+      "ns": "Console"
+    },
+    {
+      "from": "app/Contracts",
+      "include": [
+        "*"
+      ],
+      "to": "src/Contracts",
+      "ns": "Contracts"
+    },
+    {
+      "from": "app/Events",
+      "include": [
+        "*"
+      ],
+      "to": "src/Events",
+      "ns": "Events"
+    },
+    {
+      "from": "app/Exports",
+      "include": [
+        "*"
+      ],
+      "to": "src/Exports",
+      "ns": "Exports"
+    },
+    {
+      "from": "app/Imports",
+      "include": [
+        "*"
+      ],
+      "to": "src/Imports",
+      "ns": "Imports"
+    },
+    {
+      "from": "app/Jobs",
+      "include": [
+        "*"
+      ],
+      "to": "src/Jobs",
+      "ns": "Jobs"
+    },
+    {
+      "from": "app/Mail",
+      "include": [
+        "*"
+      ],
+      "to": "src/Mail",
+      "ns": "Mail"
+    },
+    {
+      "from": "app/Rules",
+      "include": [
+        "*"
+      ],
+      "to": "src/Rules",
+      "ns": "Rules"
+    },
+    {
+      "from": "app/Casts",
+      "include": [
+        "*"
+      ],
+      "to": "src/Casts",
+      "ns": "Casts"
+    },
+    {
+      "from": "database/factories",
+      "include": [
+        "UserFactory"
+      ],
+      "to": "database/factories",
+      "ns": "Database\\Factories"
+    }
+  ],
+  "provider": {
+    "generate": "CoreServiceProvider",
+    "commands": [
+      "CheckDeadlines",
+      "Heartbeat",
+      "LasabroFingerprint",
+      "Prune",
+      "ResetUserPasswords"
+    ],
+    "doc": "Core wiring.",
+    "uses": []
+  },
+  "routes": {
+    "blocks": []
+  },
+  "migrations": [],
+  "lang": [],
+  "lang_blocks": {},
+  "tests": [],
+  "host_remove_lines": {},
+  "widgets": []
+}

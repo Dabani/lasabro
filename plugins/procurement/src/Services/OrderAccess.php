@@ -2,9 +2,9 @@
 
 namespace Lasabro\Procurement\Services;
 
-use App\Models\User;
-use App\Support\Lookup;
 use Illuminate\Database\Eloquent\Builder;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Procurement\Models\PurchaseOrder;
 
 /** Buyers see every purchase order; a requester sees the orders raised for their own requisitions (to follow delivery and confirm receipt), once the order is issued. */

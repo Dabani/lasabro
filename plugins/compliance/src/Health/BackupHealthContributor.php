@@ -2,9 +2,9 @@
 
 namespace Lasabro\Compliance\Health;
 
-use App\Contracts\HealthContributor;
 use Carbon\Carbon;
 use Lasabro\Compliance\Models\BackupVerification;
+use Lasabro\Core\Contracts\HealthContributor;
 
 /** Backup freshness: the age of the last verification with result "verified OK" (ops.health.backup_max_age_days). */
 class BackupHealthContributor implements HealthContributor

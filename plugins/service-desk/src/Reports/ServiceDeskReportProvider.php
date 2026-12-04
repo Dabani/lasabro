@@ -2,11 +2,11 @@
 
 namespace Lasabro\ServiceDesk\Reports;
 
-use App\Models\User;
-use App\Services\OrganizationContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Contracts\ContributesToExecutiveOverview;
 use Lasabro\Reports\Contracts\ReportProvider;
 use Lasabro\Reports\Services\ReportService;

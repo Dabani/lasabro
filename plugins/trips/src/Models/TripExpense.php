@@ -2,10 +2,10 @@
 
 namespace Lasabro\Trips\Models;
 
-use App\Models\LookupValue;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\BelongsToOrganization;
 use Lasabro\Hr\Models\Employee;
 
 class TripExpense extends Model
@@ -14,7 +14,7 @@ class TripExpense extends Model
 
     protected $table = 'hr_trip_expenses';
     protected $guarded = [];
-    protected $casts = ['amount' => 'decimal:2', 'expense_date' => 'date:Y-m-d', 'is_generated' => 'boolean', 'reviewed_at' => \App\Casts\UtcDateTime::class];
+    protected $casts = ['amount' => 'decimal:2', 'expense_date' => 'date:Y-m-d', 'is_generated' => 'boolean', 'reviewed_at' => \Lasabro\Core\Casts\UtcDateTime::class];
 
     public function trip() { return $this->belongsTo(Trip::class); }
     public function employee() { return $this->belongsTo(Employee::class); }

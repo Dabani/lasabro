@@ -2,11 +2,11 @@
 
 namespace Lasabro\Recruitment\Services;
 
-use App\Models\Language;
-use App\Models\LookupValue;
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Dompdf\Dompdf;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Recruitment\Models\Offer;
 
 /** Offer letter in the candidate's language (en, fr, rw, sw). Same engine and fonts as the invoice PDF. */

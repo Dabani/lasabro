@@ -2,15 +2,15 @@
 
 namespace Lasabro\Hr\Models;
 
-use App\Models\Department;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\HasDepartmentScope;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasDepartmentScope;
+use Lasabro\Core\Support\HasGeneratedCode;
 
 /** Canonical person record. A COPS login (user_id) is optional and one-to-one. */
 class Employee extends Model

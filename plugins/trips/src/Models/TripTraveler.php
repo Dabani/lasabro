@@ -2,8 +2,8 @@
 
 namespace Lasabro\Trips\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 use Lasabro\Hr\Models\Employee;
 
 /** Link row (composite key trip_id + employee_id): no id column, no timestamps. */

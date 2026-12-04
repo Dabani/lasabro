@@ -2,10 +2,10 @@
 
 namespace Lasabro\Compliance\Deadlines;
 
-use App\Contracts\DeadlineCheck;
-use App\Models\User;
-use App\Services\Notifier;
 use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\Notifier;
 
 /** Deadline alerts of Lasabro.Compliance, sent by ops:check-deadlines (each alert once). */
 class ComplianceDeadlines implements DeadlineCheck

@@ -2,9 +2,9 @@
 
 namespace Lasabro\ServiceDesk\Models;
 
-use App\Models\LookupValue;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
 
 class BotIntent extends Model
 {

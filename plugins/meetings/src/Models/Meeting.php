@@ -2,17 +2,17 @@
 
 namespace Lasabro\Meetings\Models;
 
-use App\Casts\UtcDateTime;
-use App\Models\Department;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Support\BelongsToOrganization;
-use App\Support\DepartmentScope;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Casts\UtcDateTime;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\DepartmentScope;
+use Lasabro\Core\Support\HasGeneratedCode;
 use Lasabro\Projects\Models\Project;
 
 class Meeting extends Model

@@ -2,9 +2,9 @@
 
 namespace Lasabro\Files\Services;
 
-use App\Contracts\SingleFileStore;
-use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Lasabro\Core\Contracts\SingleFileStore;
+use Lasabro\Core\Models\User;
 
 /** Profile pictures and organization logos are managed files: versioned, scanned and audited like any other. */
 class FileServiceSingleStore implements SingleFileStore

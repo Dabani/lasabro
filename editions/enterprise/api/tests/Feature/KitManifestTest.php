@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\Organization;
-use App\Services\SettingsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\SettingsService;
 use Tests\TestCase;
 
 /** GET /api/v1/kit/manifest: the language-neutral description of the installation used by every frontend. */

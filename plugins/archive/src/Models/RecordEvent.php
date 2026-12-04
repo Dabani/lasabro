@@ -2,9 +2,9 @@
 
 namespace Lasabro\Archive\Models;
 
-use App\Models\LookupValue;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
 use LogicException;
 
 class RecordEvent extends Model

@@ -2,13 +2,13 @@
 
 namespace Lasabro\Compliance\Models;
 
-use App\Models\LookupValue;
-use App\Models\Role;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
-use App\Support\HasGeneratedCode;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
+use Lasabro\Core\Support\HasGeneratedCode;
 
 class ComplianceObligation extends Model
 {

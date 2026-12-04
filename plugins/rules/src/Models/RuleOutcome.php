@@ -2,10 +2,10 @@
 
 namespace Lasabro\Rules\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Lasabro\Approvals\Models\ApprovalFlow;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 class RuleOutcome extends Model
 {

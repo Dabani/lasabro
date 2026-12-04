@@ -2,9 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\AuditLog;
-use App\Models\User;
-use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -15,6 +12,9 @@ use Lasabro\Attendance\Models\AttendanceDay;
 use Lasabro\Attendance\Models\AttendanceEvent;
 use Lasabro\Attendance\Services\AttendanceCalculator;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Models\AuditLog;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 

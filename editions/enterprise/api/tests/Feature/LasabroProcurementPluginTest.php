@@ -27,11 +27,11 @@ class LasabroProcurementPluginTest extends TestCase
         return DB::table('menu_items')->where('code', 'like', 'procurement%')->where('is_active', true)->count();
     }
 
-    public function test_the_plugin_is_discovered_and_its_requirements_are_provided_by_the_host(): void
+    public function test_the_plugin_is_discovered_and_listed_with_the_core_it_requires(): void
     {
         $this->artisan('lasabro:plugin:list')
             ->expectsOutputToContain('Lasabro.Procurement')
-            ->expectsOutputToContain('provided')
+            ->expectsOutputToContain('Lasabro.Core')
             ->assertSuccessful();
     }
 

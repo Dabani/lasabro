@@ -2,9 +2,6 @@
 
 namespace Lasabro\Billing\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Billing\Http\Resources\InvoiceRowResource;
@@ -15,6 +12,9 @@ use Lasabro\Billing\Services\InvoicePdf;
 use Lasabro\Billing\Services\InvoiceService;
 use Lasabro\Billing\Services\PaymentService;
 use Lasabro\Billing\Services\ProjectLifecycle;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
 use Lasabro\Projects\Services\ProjectAccess;
 
 /**

@@ -2,8 +2,8 @@
 
 namespace Lasabro\Meetings\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Lasabro\Core\Http\Controllers\Controller;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingChatMessage;
 use Lasabro\Meetings\Models\MeetingPoll;

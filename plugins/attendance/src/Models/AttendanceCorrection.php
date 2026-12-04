@@ -2,12 +2,12 @@
 
 namespace Lasabro\Attendance\Models;
 
-use App\Casts\UtcDateTime;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Casts\UtcDateTime;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
 use Lasabro\Hr\Models\Employee;
 
 class AttendanceCorrection extends Model

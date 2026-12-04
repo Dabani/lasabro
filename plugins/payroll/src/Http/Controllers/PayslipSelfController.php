@@ -2,10 +2,10 @@
 
 namespace Lasabro\Payroll\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Payroll\Models\PayPayslip;
 use Lasabro\Payroll\Services\PayslipPdf;

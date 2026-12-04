@@ -2,9 +2,9 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingInvitation;
 

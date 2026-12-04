@@ -2,12 +2,12 @@
 
 namespace Lasabro\ServiceDesk\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
-use App\Support\Realtime;
 use Illuminate\Http\Request;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
+use Lasabro\Core\Support\Realtime;
 use Lasabro\ServiceDesk\Events\ChatMessageSent;
 use Lasabro\ServiceDesk\Models\ChatConversation;
 use Lasabro\ServiceDesk\Models\ChatMessage;

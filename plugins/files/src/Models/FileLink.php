@@ -2,8 +2,8 @@
 
 namespace Lasabro\Files\Models;
 
-use App\Models\LookupValue;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
 
 class FileLink extends Model
 {

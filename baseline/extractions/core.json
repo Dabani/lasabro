@@ -1,0 +1,263 @@
+{
+  "plugin": "Lasabro.Core",
+  "moved": {
+    "App\\Casts\\UtcDateTime": "Lasabro\\Core\\Casts\\UtcDateTime",
+    "App\\Console\\Commands\\CheckDeadlines": "Lasabro\\Core\\Console\\CheckDeadlines",
+    "App\\Console\\Commands\\Heartbeat": "Lasabro\\Core\\Console\\Heartbeat",
+    "App\\Console\\Commands\\LasabroFingerprint": "Lasabro\\Core\\Console\\LasabroFingerprint",
+    "App\\Console\\Commands\\Prune": "Lasabro\\Core\\Console\\Prune",
+    "App\\Console\\Commands\\ResetUserPasswords": "Lasabro\\Core\\Console\\ResetUserPasswords",
+    "App\\Contracts\\DashboardDataProvider": "Lasabro\\Core\\Contracts\\DashboardDataProvider",
+    "App\\Contracts\\DeadlineCheck": "Lasabro\\Core\\Contracts\\DeadlineCheck",
+    "App\\Contracts\\HealthContributor": "Lasabro\\Core\\Contracts\\HealthContributor",
+    "App\\Contracts\\SingleFileStore": "Lasabro\\Core\\Contracts\\SingleFileStore",
+    "App\\Events\\AppNotificationCreated": "Lasabro\\Core\\Events\\AppNotificationCreated",
+    "App\\Exports\\ListExport": "Lasabro\\Core\\Exports\\ListExport",
+    "App\\Http\\Controllers\\Api\\V1\\AuditLogController": "Lasabro\\Core\\Http\\Controllers\\AuditLogController",
+    "App\\Http\\Controllers\\Api\\V1\\AuthController": "Lasabro\\Core\\Http\\Controllers\\AuthController",
+    "App\\Http\\Controllers\\Api\\V1\\DashboardController": "Lasabro\\Core\\Http\\Controllers\\DashboardController",
+    "App\\Http\\Controllers\\Api\\V1\\DepartmentAccessController": "Lasabro\\Core\\Http\\Controllers\\DepartmentAccessController",
+    "App\\Http\\Controllers\\Api\\V1\\DepartmentController": "Lasabro\\Core\\Http\\Controllers\\DepartmentController",
+    "App\\Http\\Controllers\\Api\\V1\\HealthController": "Lasabro\\Core\\Http\\Controllers\\HealthController",
+    "App\\Http\\Controllers\\Api\\V1\\KitController": "Lasabro\\Core\\Http\\Controllers\\KitController",
+    "App\\Http\\Controllers\\Api\\V1\\LocationController": "Lasabro\\Core\\Http\\Controllers\\LocationController",
+    "App\\Http\\Controllers\\Api\\V1\\LookupController": "Lasabro\\Core\\Http\\Controllers\\LookupController",
+    "App\\Http\\Controllers\\Api\\V1\\MeController": "Lasabro\\Core\\Http\\Controllers\\MeController",
+    "App\\Http\\Controllers\\Api\\V1\\MenuController": "Lasabro\\Core\\Http\\Controllers\\MenuController",
+    "App\\Http\\Controllers\\Api\\V1\\NotificationController": "Lasabro\\Core\\Http\\Controllers\\NotificationController",
+    "App\\Http\\Controllers\\Api\\V1\\OrganizationController": "Lasabro\\Core\\Http\\Controllers\\OrganizationController",
+    "App\\Http\\Controllers\\Api\\V1\\PublicController": "Lasabro\\Core\\Http\\Controllers\\PublicController",
+    "App\\Http\\Controllers\\Api\\V1\\RoleController": "Lasabro\\Core\\Http\\Controllers\\RoleController",
+    "App\\Http\\Controllers\\Api\\V1\\UserController": "Lasabro\\Core\\Http\\Controllers\\UserController",
+    "App\\Http\\Controllers\\Controller": "Lasabro\\Core\\Http\\Controllers\\Controller",
+    "App\\Http\\Middleware\\AssignRequestId": "Lasabro\\Core\\Http\\Middleware\\AssignRequestId",
+    "App\\Http\\Middleware\\RequirePermission": "Lasabro\\Core\\Http\\Middleware\\RequirePermission",
+    "App\\Http\\Middleware\\ResolveOrganizationContext": "Lasabro\\Core\\Http\\Middleware\\ResolveOrganizationContext",
+    "App\\Http\\Middleware\\SanitizeRichText": "Lasabro\\Core\\Http\\Middleware\\SanitizeRichText",
+    "App\\Http\\Middleware\\SecurityHeaders": "Lasabro\\Core\\Http\\Middleware\\SecurityHeaders",
+    "App\\Http\\Middleware\\SetLocale": "Lasabro\\Core\\Http\\Middleware\\SetLocale",
+    "App\\Http\\Resources\\Api\\V1\\AuditLogResource": "Lasabro\\Core\\Http\\Resources\\AuditLogResource",
+    "App\\Http\\Resources\\Api\\V1\\DepartmentResource": "Lasabro\\Core\\Http\\Resources\\DepartmentResource",
+    "App\\Http\\Resources\\Api\\V1\\LocationResource": "Lasabro\\Core\\Http\\Resources\\LocationResource",
+    "App\\Http\\Resources\\Api\\V1\\LookupValueResource": "Lasabro\\Core\\Http\\Resources\\LookupValueResource",
+    "App\\Http\\Resources\\Api\\V1\\OrganizationResource": "Lasabro\\Core\\Http\\Resources\\OrganizationResource",
+    "App\\Http\\Resources\\Api\\V1\\RoleResource": "Lasabro\\Core\\Http\\Resources\\RoleResource",
+    "App\\Http\\Resources\\Api\\V1\\UserResource": "Lasabro\\Core\\Http\\Resources\\UserResource",
+    "App\\Imports\\UsersImport": "Lasabro\\Core\\Imports\\UsersImport",
+    "App\\Jobs\\DeliverNotification": "Lasabro\\Core\\Jobs\\DeliverNotification",
+    "App\\Mail\\NotificationMail": "Lasabro\\Core\\Mail\\NotificationMail",
+    "App\\Mail\\UserInvitationMail": "Lasabro\\Core\\Mail\\UserInvitationMail",
+    "App\\Models\\AppNotification": "Lasabro\\Core\\Models\\AppNotification",
+    "App\\Models\\AuditLog": "Lasabro\\Core\\Models\\AuditLog",
+    "App\\Models\\AuditLogChange": "Lasabro\\Core\\Models\\AuditLogChange",
+    "App\\Models\\DashboardWidget": "Lasabro\\Core\\Models\\DashboardWidget",
+    "App\\Models\\Department": "Lasabro\\Core\\Models\\Department",
+    "App\\Models\\Language": "Lasabro\\Core\\Models\\Language",
+    "App\\Models\\Location": "Lasabro\\Core\\Models\\Location",
+    "App\\Models\\LookupType": "Lasabro\\Core\\Models\\LookupType",
+    "App\\Models\\LookupValue": "Lasabro\\Core\\Models\\LookupValue",
+    "App\\Models\\LookupValueTranslation": "Lasabro\\Core\\Models\\LookupValueTranslation",
+    "App\\Models\\Membership": "Lasabro\\Core\\Models\\Membership",
+    "App\\Models\\MenuItem": "Lasabro\\Core\\Models\\MenuItem",
+    "App\\Models\\NotificationDelivery": "Lasabro\\Core\\Models\\NotificationDelivery",
+    "App\\Models\\Organization": "Lasabro\\Core\\Models\\Organization",
+    "App\\Models\\Permission": "Lasabro\\Core\\Models\\Permission",
+    "App\\Models\\Role": "Lasabro\\Core\\Models\\Role",
+    "App\\Models\\Setting": "Lasabro\\Core\\Models\\Setting",
+    "App\\Models\\User": "Lasabro\\Core\\Models\\User",
+    "App\\Models\\UserDepartmentAssignment": "Lasabro\\Core\\Models\\UserDepartmentAssignment",
+    "App\\Models\\UserInvitation": "Lasabro\\Core\\Models\\UserInvitation",
+    "App\\Rules\\RichTextMin": "Lasabro\\Core\\Rules\\RichTextMin",
+    "App\\Services\\AuditLogger": "Lasabro\\Core\\Services\\AuditLogger",
+    "App\\Services\\CodeGenerator": "Lasabro\\Core\\Services\\CodeGenerator",
+    "App\\Services\\InvitationService": "Lasabro\\Core\\Services\\InvitationService",
+    "App\\Services\\Notifier": "Lasabro\\Core\\Services\\Notifier",
+    "App\\Services\\OrganizationContext": "Lasabro\\Core\\Services\\OrganizationContext",
+    "App\\Services\\References": "Lasabro\\Core\\Services\\References",
+    "App\\Services\\SettingsService": "Lasabro\\Core\\Services\\SettingsService",
+    "App\\Services\\Sms\\AfricasTalkingSmsGateway": "Lasabro\\Core\\Services\\Sms\\AfricasTalkingSmsGateway",
+    "App\\Services\\Sms\\BrevoSmsGateway": "Lasabro\\Core\\Services\\Sms\\BrevoSmsGateway",
+    "App\\Services\\Sms\\LogSmsGateway": "Lasabro\\Core\\Services\\Sms\\LogSmsGateway",
+    "App\\Services\\Sms\\SmsGateway": "Lasabro\\Core\\Services\\Sms\\SmsGateway",
+    "App\\Support\\AppliesListQuery": "Lasabro\\Core\\Support\\AppliesListQuery",
+    "App\\Support\\BelongsToOrganization": "Lasabro\\Core\\Support\\BelongsToOrganization",
+    "App\\Support\\Database\\ShortNameBlueprint": "Lasabro\\Core\\Support\\Database\\ShortNameBlueprint",
+    "App\\Support\\Database\\ShortNameMySqlConnection": "Lasabro\\Core\\Support\\Database\\ShortNameMySqlConnection",
+    "App\\Support\\DepartmentScope": "Lasabro\\Core\\Support\\DepartmentScope",
+    "App\\Support\\Extensions": "Lasabro\\Core\\Support\\Extensions",
+    "App\\Support\\Fingerprint\\FingerprintCollector": "Lasabro\\Core\\Support\\Fingerprint\\FingerprintCollector",
+    "App\\Support\\Fingerprint\\FingerprintDiff": "Lasabro\\Core\\Support\\Fingerprint\\FingerprintDiff",
+    "App\\Support\\HasDepartmentScope": "Lasabro\\Core\\Support\\HasDepartmentScope",
+    "App\\Support\\HasGeneratedCode": "Lasabro\\Core\\Support\\HasGeneratedCode",
+    "App\\Support\\Html": "Lasabro\\Core\\Support\\Html",
+    "App\\Support\\Immutable": "Lasabro\\Core\\Support\\Immutable",
+    "App\\Support\\Lasabro\\CodeVisibilityHandler": "Lasabro\\Core\\Support\\Lasabro\\CodeVisibilityHandler",
+    "App\\Support\\Lasabro\\MenuVisibilityHandler": "Lasabro\\Core\\Support\\Lasabro\\MenuVisibilityHandler",
+    "App\\Support\\Lasabro\\WidgetVisibilityHandler": "Lasabro\\Core\\Support\\Lasabro\\WidgetVisibilityHandler",
+    "App\\Support\\Lookup": "Lasabro\\Core\\Support\\Lookup",
+    "App\\Support\\LookupRule": "Lasabro\\Core\\Support\\LookupRule",
+    "App\\Support\\PasswordRules": "Lasabro\\Core\\Support\\PasswordRules",
+    "App\\Support\\Phone": "Lasabro\\Core\\Support\\Phone",
+    "App\\Support\\Realtime": "Lasabro\\Core\\Support\\Realtime",
+    "Database\\Factories\\UserFactory": "Lasabro\\Core\\Database\\Factories\\UserFactory"
+  },
+  "host_dependencies": {},
+  "host_code_naming_plugin": {
+    "app/Providers/AppServiceProvider.php": [
+      "Lasabro\\Core\\Services\\OrganizationContext",
+      "Lasabro\\Core\\Services\\Sms\\AfricasTalkingSmsGateway",
+      "Lasabro\\Core\\Services\\Sms\\BrevoSmsGateway",
+      "Lasabro\\Core\\Services\\Sms\\LogSmsGateway",
+      "Lasabro\\Core\\Services\\Sms\\SmsGateway"
+    ],
+    "app/Providers/CopsFoundationServiceProvider.php": [
+      "Lasabro\\Core\\Support\\Extensions"
+    ],
+    "app/Providers/DatabaseServiceProvider.php": [
+      "Lasabro\\Core\\Support\\Database\\ShortNameMySqlConnection"
+    ],
+    "app/Providers/LasabroHostServiceProvider.php": [
+      "Lasabro\\Core\\Support\\Lasabro\\MenuVisibilityHandler",
+      "Lasabro\\Core\\Support\\Lasabro\\WidgetVisibilityHandler"
+    ],
+    "routes/foundation.php": [
+      "Lasabro\\Core\\Http\\Controllers\\DepartmentAccessController"
+    ],
+    "routes/channels.php": [
+      "Lasabro\\Core\\Services\\OrganizationContext"
+    ],
+    "routes/api.php": [
+      "Lasabro\\Core\\Http\\Controllers\\AuditLogController",
+      "Lasabro\\Core\\Http\\Controllers\\AuthController",
+      "Lasabro\\Core\\Http\\Controllers\\DashboardController",
+      "Lasabro\\Core\\Http\\Controllers\\DepartmentController",
+      "Lasabro\\Core\\Http\\Controllers\\HealthController",
+      "Lasabro\\Core\\Http\\Controllers\\KitController",
+      "Lasabro\\Core\\Http\\Controllers\\LocationController",
+      "Lasabro\\Core\\Http\\Controllers\\LookupController",
+      "Lasabro\\Core\\Http\\Controllers\\MeController",
+      "Lasabro\\Core\\Http\\Controllers\\MenuController",
+      "Lasabro\\Core\\Http\\Controllers\\NotificationController",
+      "Lasabro\\Core\\Http\\Controllers\\OrganizationController",
+      "Lasabro\\Core\\Http\\Controllers\\PublicController",
+      "Lasabro\\Core\\Http\\Controllers\\RoleController",
+      "Lasabro\\Core\\Http\\Controllers\\UserController"
+    ],
+    "database/seeders/CopsFoundationSeeder.php": [
+      "Lasabro\\Core\\Models\\Language",
+      "Lasabro\\Core\\Models\\LookupType",
+      "Lasabro\\Core\\Models\\LookupValue",
+      "Lasabro\\Core\\Models\\MenuItem",
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Models\\Permission",
+      "Lasabro\\Core\\Models\\Role",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/RwandaStarterSeeder.php": [
+      "Lasabro\\Core\\Models\\LookupValue",
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/PermissionSeeder.php": [
+      "Lasabro\\Core\\Models\\Permission",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/MenuAndWidgetSeeder.php": [
+      "Lasabro\\Core\\Models\\DashboardWidget",
+      "Lasabro\\Core\\Models\\MenuItem",
+      "Lasabro\\Core\\Models\\Permission",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/CodesSeeder.php": [
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/DemoOrganizationSeeder.php": [
+      "Lasabro\\Core\\Models\\DashboardWidget",
+      "Lasabro\\Core\\Models\\Department",
+      "Lasabro\\Core\\Models\\Language",
+      "Lasabro\\Core\\Models\\Location",
+      "Lasabro\\Core\\Models\\Membership",
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Models\\Permission",
+      "Lasabro\\Core\\Models\\Role",
+      "Lasabro\\Core\\Models\\User",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/LanguageSeeder.php": [
+      "Lasabro\\Core\\Models\\Language"
+    ],
+    "database/seeders/PolishSeeder.php": [
+      "Lasabro\\Core\\Models\\Language",
+      "Lasabro\\Core\\Models\\LookupType",
+      "Lasabro\\Core\\Models\\LookupValue",
+      "Lasabro\\Core\\Models\\MenuItem",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "database/seeders/LookupSeeder.php": [
+      "Lasabro\\Core\\Models\\Language",
+      "Lasabro\\Core\\Models\\LookupType",
+      "Lasabro\\Core\\Models\\LookupValue",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "tests/Unit/CopsPureLogicTest.php": [
+      "Lasabro\\Core\\Support\\DepartmentScope"
+    ],
+    "tests/Unit/FingerprintDiffTest.php": [
+      "Lasabro\\Core\\Support\\Fingerprint\\FingerprintDiff"
+    ],
+    "tests/Unit/CodeGeneratorTest.php": [
+      "Lasabro\\Core\\Services\\CodeGenerator"
+    ],
+    "tests/Unit/ExtensionsTest.php": [
+      "Lasabro\\Core\\Contracts\\DashboardDataProvider",
+      "Lasabro\\Core\\Contracts\\DeadlineCheck",
+      "Lasabro\\Core\\Support\\Extensions"
+    ],
+    "tests/Unit/RichTextPureLogicTest.php": [
+      "Lasabro\\Core\\Support\\Html"
+    ],
+    "tests/Feature/CodesTest.php": [
+      "Lasabro\\Core\\Models\\LookupType",
+      "Lasabro\\Core\\Models\\User",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "tests/Feature/UserInvitationTest.php": [
+      "Lasabro\\Core\\Mail\\UserInvitationMail",
+      "Lasabro\\Core\\Models\\Role",
+      "Lasabro\\Core\\Models\\User",
+      "Lasabro\\Core\\Models\\UserInvitation"
+    ],
+    "tests/Feature/Bundle7Test.php": [
+      "Lasabro\\Core\\Models\\Permission",
+      "Lasabro\\Core\\Models\\Role",
+      "Lasabro\\Core\\Models\\User"
+    ],
+    "tests/Feature/PolishTest.php": [
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "tests/Feature/KitManifestTest.php": [
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Services\\SettingsService"
+    ],
+    "tests/Feature/CopsTestHelpers.php": [
+      "Lasabro\\Core\\Models\\Membership",
+      "Lasabro\\Core\\Models\\Organization",
+      "Lasabro\\Core\\Models\\Role",
+      "Lasabro\\Core\\Models\\User",
+      "Lasabro\\Core\\Services\\OrganizationContext",
+      "Lasabro\\Core\\Support\\Lookup"
+    ],
+    "config/auth.php": [
+      "Lasabro\\Core\\Models\\User"
+    ],
+    "bootstrap/app.php": [
+      "Lasabro\\Core\\Http\\Middleware\\AssignRequestId",
+      "Lasabro\\Core\\Http\\Middleware\\RequirePermission",
+      "Lasabro\\Core\\Http\\Middleware\\ResolveOrganizationContext",
+      "Lasabro\\Core\\Http\\Middleware\\SanitizeRichText",
+      "Lasabro\\Core\\Http\\Middleware\\SecurityHeaders",
+      "Lasabro\\Core\\Http\\Middleware\\SetLocale"
+    ]
+  }
+}

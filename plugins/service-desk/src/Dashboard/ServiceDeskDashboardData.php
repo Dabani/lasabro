@@ -2,8 +2,8 @@
 
 namespace Lasabro\ServiceDesk\Dashboard;
 
-use App\Contracts\DashboardDataProvider;
-use App\Models\LookupValue;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Models\LookupValue;
 use Lasabro\ServiceDesk\Models\Asset;
 use Lasabro\ServiceDesk\Models\EquipmentMovement;
 use Lasabro\ServiceDesk\Models\SupportCase;

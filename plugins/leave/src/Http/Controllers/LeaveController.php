@@ -2,15 +2,15 @@
 
 namespace Lasabro\Leave\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\LookupType;
-use App\Rules\RichTextMin;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\LookupType;
+use Lasabro\Core\Rules\RichTextMin;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\HrSettings;
 use Lasabro\Leave\Models\LeaveLedgerEntry;

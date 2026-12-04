@@ -2,16 +2,16 @@
 
 namespace Lasabro\Procurement\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Approvals\Models\ApprovalAction;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Procurement\Models\GoodsReceipt;
 use Lasabro\Procurement\Models\GoodsReceiptLine;
 use Lasabro\Procurement\Models\PurchaseOrder;

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Services\CodeGenerator;
+use Lasabro\Core\Services\CodeGenerator;
 use PHPUnit\Framework\TestCase;
 
 class CodeGeneratorTest extends TestCase

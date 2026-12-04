@@ -2,10 +2,6 @@
 
 namespace Lasabro\Attendance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Rules\RichTextMin;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -17,6 +13,10 @@ use Lasabro\Attendance\Models\AttendancePeriod;
 use Lasabro\Attendance\Services\AttendanceCalculator;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Attendance\Services\ScheduleResolver;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Rules\RichTextMin;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 
 /** Clocking, my attendance, team attendance and corrections (Guide 5.3). */

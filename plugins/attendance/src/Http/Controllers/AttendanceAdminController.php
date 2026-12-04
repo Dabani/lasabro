@@ -2,12 +2,12 @@
 
 namespace Lasabro\Attendance\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Rules\RichTextMin;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
 use Lasabro\Attendance\Models\AttendancePeriod;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Rules\RichTextMin;
+use Lasabro\Core\Services\OrganizationContext;
 
 /** Month validation (the lock payroll relies on) and recomputation. The file import lives in AttendanceImportController. */
 class AttendanceAdminController extends Controller

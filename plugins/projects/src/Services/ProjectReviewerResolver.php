@@ -2,10 +2,10 @@
 
 namespace Lasabro\Projects\Services;
 
-use App\Models\User;
 use Illuminate\Support\Collection;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Models\ApprovalStep;
+use Lasabro\Core\Models\User;
 use Lasabro\Projects\Models\ProjectMember;
 use Lasabro\Projects\Models\Task;
 

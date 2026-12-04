@@ -2,9 +2,9 @@
 
 namespace Lasabro\Attendance\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 /** A place people may clock in from: a circle on the map. */
 class AttendanceSite extends Model

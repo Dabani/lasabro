@@ -2,11 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\UserInvitationMail;
-use App\Models\User;
-use App\Services\OrganizationContext;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -16,6 +11,11 @@ use Lasabro\Billing\Models\Invoice;
 use Lasabro\Clients\Models\Client;
 use Lasabro\Clients\Models\ClientContact;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Mail\UserInvitationMail;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Portal\Models\ProjectComment;
 use Lasabro\Portal\Services\PortalMfa;

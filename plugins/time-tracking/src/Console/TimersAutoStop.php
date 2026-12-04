@@ -2,9 +2,9 @@
 
 namespace Lasabro\TimeTracking\Console;
 
-use App\Models\Organization;
-use App\Services\OrganizationContext;
 use Illuminate\Console\Command;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\TimeTracking\Services\TimeService;
 
 class TimersAutoStop extends Command

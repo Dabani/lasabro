@@ -2,11 +2,11 @@
 
 namespace Lasabro\Approvals\Models;
 
-use App\Models\LookupValue;
-use App\Models\Role;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 class ApprovalStep extends Model
 {

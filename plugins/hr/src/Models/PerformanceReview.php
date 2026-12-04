@@ -2,10 +2,10 @@
 
 namespace Lasabro\Hr\Models;
 
-use App\Models\LookupValue;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 class PerformanceReview extends Model
 {

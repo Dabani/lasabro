@@ -2,12 +2,12 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Mail\NotificationMail;
-use App\Services\Notifier;
-use App\Support\Html;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Mail;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Mail\NotificationMail;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Support\Html;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingInvitation;
 use Throwable;

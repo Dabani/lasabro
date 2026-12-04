@@ -2,17 +2,17 @@
 
 namespace Tests\Feature;
 
-use App\Models\Department;
-use App\Models\LookupValue;
-use App\Models\User;
-use App\Models\UserDepartmentAssignment;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Lasabro\Clients\Models\Client;
 use Lasabro\Clients\Models\ClientContact;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Models\Department;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Models\UserDepartmentAssignment;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Tests\TestCase;
 

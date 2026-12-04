@@ -2,11 +2,11 @@
 
 namespace Lasabro\Procurement\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\OrganizationContext;
-use App\Support\AppliesListQuery;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\AppliesListQuery;
 use Lasabro\Procurement\Http\Resources\RfqRowResource;
 use Lasabro\Procurement\Models\PurchaseOrder;
 use Lasabro\Procurement\Models\PurchaseRequisition;
@@ -32,11 +32,11 @@ class RfqController extends Controller
         $eligible = $this->svc->eligible($r);
         $lowest = RfqRules::lowest($eligible);
         $lineCount = $r->requisition->lines->count();
-        $order = PurchaseOrder::where('rfq_id', $r->id)->where('status_id', '!=', \App\Support\Lookup::id('po_status', 'cancelled'))->first();
+        $order = PurchaseOrder::where('rfq_id', $r->id)->where('status_id', '!=', \Lasabro\Core\Support\Lookup::id('po_status', 'cancelled'))->first();
         return [
             'id' => $r->id, 'code' => $r->code, 'title' => $r->title, 'instructions' => $r->instructions, 'status' => $code, 'closing_date' => $r->closing_date->toDateString(), 'sole_source_reason' => $r->sole_source_reason,
             'award_reason' => $r->award_reason, 'awarded_quote_id' => $r->awarded_quote_id, 'status_note' => $r->status_note, 'created_by' => $r->creator?->name, 'currency_code' => $r->requisition->currency_code,
-            'min_suppliers' => (int) \App\Services\SettingsService::get($r->organization_id, 'procurement.rfq_min_suppliers'),
+            'min_suppliers' => (int) \Lasabro\Core\Services\SettingsService::get($r->organization_id, 'procurement.rfq_min_suppliers'),
             'requisition' => ['id' => $r->requisition_id, 'code' => $r->requisition->code, 'total_amount' => $r->requisition->total_amount],
             'order' => $order ? ['id' => $order->id, 'code' => $order->code] : null,
             'lines' => $r->requisition->lines->map(fn ($l) => ['id' => $l->id, 'line_no' => $l->line_no, 'description' => $l->description, 'quantity' => $l->quantity, 'unit' => $l->unit, 'estimated_price' => $l->unit_price])->values(),

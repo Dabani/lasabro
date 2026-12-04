@@ -2,9 +2,9 @@
 
 namespace Lasabro\Archive\Dashboard;
 
-use App\Contracts\DashboardDataProvider;
-use App\Models\LookupValue;
 use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Core\Contracts\DashboardDataProvider;
+use Lasabro\Core\Models\LookupValue;
 
 /** Dashboard widgets of Lasabro.Archive. */
 class ArchiveDashboardData implements DashboardDataProvider

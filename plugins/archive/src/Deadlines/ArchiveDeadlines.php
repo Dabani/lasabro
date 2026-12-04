@@ -2,9 +2,9 @@
 
 namespace Lasabro\Archive\Deadlines;
 
-use App\Contracts\DeadlineCheck;
-use App\Services\Notifier;
 use Lasabro\Archive\Models\ArchiveRecord;
+use Lasabro\Core\Contracts\DeadlineCheck;
+use Lasabro\Core\Services\Notifier;
 
 /** Deadline alerts of Lasabro.Archive, sent by ops:check-deadlines (each alert once). */
 class ArchiveDeadlines implements DeadlineCheck

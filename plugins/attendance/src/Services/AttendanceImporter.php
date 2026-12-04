@@ -2,9 +2,6 @@
 
 namespace Lasabro\Attendance\Services;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Support\Lookup;
 use DateTimeImmutable;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Attendance\Models\AttendanceDeviceCode;
@@ -16,6 +13,9 @@ use Lasabro\Attendance\Services\Import\ColumnRef;
 use Lasabro\Attendance\Services\Import\ImportFileException;
 use Lasabro\Attendance\Services\Import\ImportMapper;
 use Lasabro\Attendance\Services\Import\SpreadsheetReader;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Services\HrSettings;
 

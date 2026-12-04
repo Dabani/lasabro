@@ -2,11 +2,11 @@
 
 namespace Lasabro\Meetings\Models;
 
-use App\Casts\UtcDateTime;
-use App\Models\User;
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Casts\UtcDateTime;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 class MeetingChatMessage extends Model
 {

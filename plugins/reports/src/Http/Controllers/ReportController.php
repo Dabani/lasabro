@@ -2,11 +2,11 @@
 
 namespace Lasabro\Reports\Http\Controllers;
 
-use App\Exports\ListExport;
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
 use Illuminate\Http\Request;
+use Lasabro\Core\Exports\ListExport;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
 use Lasabro\Reports\Services\ReportService;
 use Maatwebsite\Excel\Facades\Excel;
 

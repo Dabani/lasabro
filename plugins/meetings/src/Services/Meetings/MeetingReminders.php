@@ -2,11 +2,11 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\Organization;
-use App\Services\SettingsService;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\SettingsService;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Meetings\Models\Meeting;
 
 /**

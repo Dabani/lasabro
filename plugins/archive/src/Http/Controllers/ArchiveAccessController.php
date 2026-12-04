@@ -2,16 +2,16 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Exports\ListExport;
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
 use Illuminate\Http\Request;
 use Lasabro\Archive\Models\ArchiveAccessLog;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Core\Exports\ListExport;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
 use Maatwebsite\Excel\Facades\Excel;
 
 /** Physical archive access register: request -> authorised by someone else -> returned. */

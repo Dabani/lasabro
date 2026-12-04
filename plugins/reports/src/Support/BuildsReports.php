@@ -2,9 +2,9 @@
 
 namespace Lasabro\Reports\Support;
 
-use App\Models\LookupValue;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Lasabro\Core\Models\LookupValue;
 
 /**
  * Helpers shared by report providers: indicator and table builders, period buckets, lookup labels and localised report text. The using class needs a `$ctx` (OrganizationContext).

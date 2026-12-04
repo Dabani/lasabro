@@ -2,10 +2,10 @@
 
 namespace Lasabro\Hr\Services;
 
-use App\Models\User;
 use Illuminate\Support\Collection;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Models\ApprovalStep;
+use Lasabro\Core\Models\User;
 use Lasabro\Hr\Models\Employee;
 
 /** Approval step type "line_manager": the active user account of the requester's manager. Registered in cops.step_resolvers. */

@@ -2,16 +2,16 @@
 
 namespace Lasabro\Hr\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Lasabro\Hr\Http\Resources\EmployeeResource;
-use App\Services\AuditLogger;
-use App\Services\OrganizationContext;
-use App\Support\Lookup;
-use App\Support\LookupRule;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Lasabro\Approvals\Services\ApprovalEngine;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Support\Lookup;
+use Lasabro\Core\Support\LookupRule;
+use Lasabro\Hr\Http\Resources\EmployeeResource;
 use Lasabro\Hr\Models\Employee;
 use Lasabro\Hr\Models\EmploymentRecord;
 use Lasabro\Hr\Models\HrProgressionCriterion;

@@ -2,15 +2,15 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Support\Html;
-use App\Support\Lookup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Attendance\Services\AttendanceService;
 use Lasabro\Compliance\Models\ComplianceObligation;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Support\Html;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileLink;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAction;

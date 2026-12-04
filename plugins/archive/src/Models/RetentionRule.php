@@ -2,10 +2,10 @@
 
 namespace Lasabro\Archive\Models;
 
-use App\Models\LookupValue;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Lasabro\Compliance\Models\LegalReference;
+use Lasabro\Core\Models\LookupValue;
 
 class RetentionRule extends Model
 {

@@ -2,18 +2,18 @@
 
 namespace Lasabro\Archive\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Services\OrganizationContext;
-use App\Services\References;
-use App\Support\Lookup;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Lasabro\Archive\Models\ArchiveRecord;
 use Lasabro\Archive\Models\DisposalBatch;
 use Lasabro\Archive\Services\RecordRules;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Services\OrganizationContext;
+use Lasabro\Core\Services\References;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Models\FileAsset;
 
 /** Retention-based disposal: propose -> second person approves -> execute (certificate). */

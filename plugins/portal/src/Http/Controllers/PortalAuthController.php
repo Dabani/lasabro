@@ -2,15 +2,15 @@
 
 namespace Lasabro\Portal\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\Organization;
-use App\Services\AuditLogger;
-use App\Support\PasswordRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Lasabro\Clients\Models\ClientIdentity;
+use Lasabro\Core\Http\Controllers\Controller;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Support\PasswordRules;
 use Lasabro\Portal\Services\ClientInvitationService;
 use Lasabro\Portal\Services\PortalMfa;
 

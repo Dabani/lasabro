@@ -2,10 +2,10 @@
 
 namespace Lasabro\Compliance\Models;
 
-use App\Models\LookupValue;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Models\LookupValue;
+use Lasabro\Core\Models\User;
 
 class AuditFinding extends Model
 {

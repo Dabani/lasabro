@@ -2,8 +2,8 @@
 
 namespace Lasabro\Payroll\Models;
 
-use App\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Model;
+use Lasabro\Core\Support\BelongsToOrganization;
 
 /** Link row (composite key run_id + employee_id): no id column, no timestamps. */
 class PayRunExclusion extends Model

@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\DashboardWidget;
-use App\Models\MenuItem;
-use App\Models\Permission;
-use App\Support\Lookup;
 use Illuminate\Database\Seeder;
+use Lasabro\Core\Models\DashboardWidget;
+use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Support\Lookup;
 
 class MenuAndWidgetSeeder extends Seeder
 {

@@ -2,11 +2,6 @@
 
 namespace Lasabro\Meetings\Services\Meetings;
 
-use App\Models\Organization;
-use App\Models\User;
-use App\Services\AuditLogger;
-use App\Services\Notifier;
-use App\Support\Lookup;
 use Dompdf\Dompdf;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +10,11 @@ use Lasabro\Approvals\Models\ApprovalAction;
 use Lasabro\Approvals\Models\ApprovalRequest;
 use Lasabro\Approvals\Services\ApprovalEngine;
 use Lasabro\Attendance\Services\AttendanceService;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Services\AuditLogger;
+use Lasabro\Core\Services\Notifier;
+use Lasabro\Core\Support\Lookup;
 use Lasabro\Files\Services\FileService;
 use Lasabro\Meetings\Models\Meeting;
 use Lasabro\Meetings\Models\MeetingAttendance;
