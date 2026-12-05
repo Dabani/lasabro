@@ -2,7 +2,7 @@
 
 namespace Lasabro\Reports\Database\Seeders;
 
-use Database\Seeders\PermissionSeeder;
+use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;

@@ -33,7 +33,11 @@
             "requires": {},
             "suggests": {},
             "frontends": {},
-            "declares": []
+            "declares": [
+                "lookups",
+                "permissions",
+                "seeders"
+            ]
         }
     }
 }

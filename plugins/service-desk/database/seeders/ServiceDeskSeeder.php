@@ -2,7 +2,7 @@
 
 namespace Lasabro\ServiceDesk\Database\Seeders;
 
-use Database\Seeders\PermissionSeeder;
+use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;

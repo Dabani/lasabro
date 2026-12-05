@@ -3,11 +3,19 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Lasabro\Approvals\Database\Seeders\ApprovalsSeeder;
 use Lasabro\Archive\Database\Seeders\ArchiveSeeder;
 use Lasabro\Attendance\Database\Seeders\HrAttendanceSeeder;
 use Lasabro\Billing\Database\Seeders\BillingSeeder;
+use Lasabro\Clients\Database\Seeders\ClientsSeeder;
 use Lasabro\Compliance\Database\Seeders\ComplianceSeeder;
+use Lasabro\Core\Database\Seeders\DepartmentScopeSeeder;
+use Lasabro\Core\Database\Seeders\LanguageSeeder;
+use Lasabro\Core\Database\Seeders\LookupSeeder;
+use Lasabro\Core\Database\Seeders\MenuAndWidgetSeeder;
+use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Lasabro\Files\Database\Seeders\FilesSeeder;
+use Lasabro\Hr\Database\Seeders\HrEmployeeSeeder;
 use Lasabro\Hr\Database\Seeders\HrSeeder;
 use Lasabro\Leave\Database\Seeders\HrLeaveSeeder;
 use Lasabro\Meetings\Database\Seeders\EventsExpensesSeeder;
@@ -32,6 +40,8 @@ use Lasabro\Procurement\Database\Seeders\ProcurementSeeder;
 use Lasabro\Projects\Database\Seeders\ProjectsSeeder;
 use Lasabro\Recruitment\Database\Seeders\HrRecruitmentSeeder;
 use Lasabro\Reports\Database\Seeders\ReportsSeeder;
+use Lasabro\Rules\Database\Seeders\CodesSeeder;
+use Lasabro\Rules\Database\Seeders\RulesSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ITOperationsSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskFilesBotSeeder;
 use Lasabro\ServiceDesk\Database\Seeders\ServiceDeskRolesSeeder;
@@ -57,11 +67,16 @@ class DatabaseSeeder extends Seeder
             ArchiveSeeder::class,            // Records, retention, disposal, legal references, records manager + compliance officer roles
             ComplianceSeeder::class,         // Backups, training, compliance calendar, audits
             ReportsSeeder::class,            // Reports menu and report permissions per role
-            CopsFoundationSeeder::class,
+            DepartmentScopeSeeder::class,    // Department access screen, scope permissions
+            ApprovalsSeeder::class,          // Approvals menu, grants, default flows
+            RulesSeeder::class,              // Rules menu and grants
+            CodesSeeder::class,              // System rule sets with fixed keys
+            ClientsSeeder::class,            // Clients menu and grants
+            HrEmployeeSeeder::class,         // Employee master menu and grants
             ProjectsSeeder::class,
             TimeSeeder::class,
             BillingSeeder::class,
-            PortalSeeder::class,             // // COPS Phase 2b               // // COPS Phase 1     // Approvals, rules, scope, employees, clients
+            PortalSeeder::class,             // Client portal lookups, permissions, menu
             HrSeeder::class,                 // HR lookups, permissions, hr_manager role, employment-change flow
             HrRecruitmentSeeder::class,      // Recruitment lookups, permissions, approval flows, onboarding template
             HrAttendanceSeeder::class,       // Attendance lookups, permissions, correction approval flow
@@ -83,10 +98,9 @@ class DatabaseSeeder extends Seeder
             ProcurementFilesSeeder::class, // File link types for quote and invoice documents
             MeetingsOnlineSeeder::class, // Online meeting lookups
             MeetingsCollabSeeder::class,
-            MeetingBaselineAccessSeeder::class, // COPS b37: every role may open its own meetings and decide its approvals
+            MeetingBaselineAccessSeeder::class, // Every role may open its own meetings and decide its approvals
             PluginManagerSeeder::class,      // plugin manager permissions and menu
             PolishSeeder::class,             // currency list and menu icons
-            CodesSeeder::class,              // system rule sets with fixed keys
         ]);
     }
 }

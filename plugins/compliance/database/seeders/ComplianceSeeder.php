@@ -2,7 +2,7 @@
 
 namespace Lasabro\Compliance\Database\Seeders;
 
-use Database\Seeders\PermissionSeeder;
+use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Lasabro\Compliance\Models\ComplianceObligation;

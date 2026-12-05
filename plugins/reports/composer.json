@@ -39,6 +39,7 @@
             },
             "frontends": {},
             "declares": [
+                "permissions",
                 "seeders",
                 "menu"
             ]

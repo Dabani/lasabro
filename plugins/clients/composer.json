@@ -35,6 +35,9 @@
             "suggests": {},
             "frontends": {},
             "declares": [
+                "lookups",
+                "permissions",
+                "seeders",
                 "menu"
             ]
         }

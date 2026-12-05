@@ -315,7 +315,7 @@ class ApprovalEngine
     private function defaultFlow(): ApprovalFlow
     {
         $flow = ApprovalFlow::where('code', 'default_two_level')->where('is_active', true)->orderByDesc('version')->first();
-        abort_unless($flow, 500, 'default approval flow missing - run CopsFoundationSeeder');
+        abort_unless($flow, 500, 'default approval flow missing - run ApprovalsSeeder');
 
         return $flow;
     }

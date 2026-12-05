@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace Lasabro\Core\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
