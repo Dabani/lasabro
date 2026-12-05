@@ -42,9 +42,10 @@ from reading the code, not from executing it.
    measured in bundle 00 (128/128; 324.7 KB).
 4. **Test database differs from production**: `phpunit.xml` runs on SQLite in memory while production is MySQL 8.4.
    Migrations split across plugins (below) must therefore also be verified on MySQL; the fingerprint tool does that.
-5. **Authorization is route-level only.** There is no `app/Policies` folder; `Gate`/`authorize` appear 4 times.
-   Everything relies on `perm:` middleware plus Eloquent global scopes. That is sound but it is not the "policies per
-   plugin" you asked for; policies will be introduced per plugin **replicating existing checks exactly**, not changing them.
+5. **Authorization is permission middleware plus data scopes, not policies.** Decision (bundle 15b): permissions are declared by each
+   plugin, permission codes are Laravel abilities through `PermissionGate`, and a plugin adds a policy only for an object rule that a
+   query scope cannot express. A policy per model was rejected because it would turn 404 into 403 and duplicate the scope rules; see
+   [AUTHORIZATION.md](AUTHORIZATION.md).
 6. **Two-factor authentication exists for the client portal only.** Guide 8.6 requires it for staff (payroll, finance,
    directors) before HR/payroll go-live. Not part of the refactor; tracked as a Core plugin item.
 7. **Repository hygiene**: 78 stray files (68 translation `.snippet` files, 4 `snippets/*.txt`, `*.php.bak`, the SQL dump, an empty

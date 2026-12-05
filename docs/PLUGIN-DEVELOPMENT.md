@@ -58,7 +58,7 @@ class HrServiceProvider extends PluginServiceProvider
     protected function bootPlugin(): void { /* schedule tasks, observers, listeners */ }
 }
 ```
-Migrations, routes, translations and policies that exist are loaded automatically.
+Migrations, routes, translations and policies that exist are loaded automatically. When to write a policy, and when a permission and a query scope are enough, is in [AUTHORIZATION.md](AUTHORIZATION.md).
 
 ## Rules a plugin follows
 1. Own your controllers, models, services, policies, migrations, permissions, translations and tests.
