@@ -19,6 +19,7 @@
             <directory>../../../plugins/leave/tests/Unit</directory>
             <directory>../../../plugins/procurement/tests/Unit</directory>
             <directory>../../../plugins/reports/tests/Unit</directory>
+            <directory>../../../plugins/core/tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>

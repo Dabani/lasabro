@@ -8,7 +8,7 @@ use Lasabro\Framework\Contracts\ManifestSource;
 use Lasabro\Framework\Plugin\PluginManager;
 use Tests\TestCase;
 
-/** The Plugin Manager API with the fixture plugin of tests/Fixtures/plugins/demo. Not executed where it was written: run `php artisan test`. */
+/** The Plugin Manager API with the fixture plugin of tests/fixtures/plugins/demo. Not executed where it was written: run `php artisan test`. */
 class PluginManagerApiTest extends TestCase
 {
     use RefreshDatabase, CopsTestHelpers;
@@ -16,8 +16,8 @@ class PluginManagerApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        require_once base_path('tests/Fixtures/plugins/demo/src/DemoServiceProvider.php');
-        config(['lasabro.plugin_paths' => [base_path('tests/Fixtures/plugins')], 'lasabro.cache_path' => sys_get_temp_dir() . '/lasabro-pmapi-' . bin2hex(random_bytes(4)) . '/lasabro.php']);
+        require_once base_path('tests/fixtures/plugins/demo/src/DemoServiceProvider.php');
+        config(['lasabro.plugin_paths' => [base_path('tests/fixtures/plugins')], 'lasabro.cache_path' => sys_get_temp_dir() . '/lasabro-pmapi-' . bin2hex(random_bytes(4)) . '/lasabro.php']);
         $this->app->forgetInstance(ManifestSource::class);
         $this->app->forgetInstance(PluginManager::class);
         $this->bootCops();

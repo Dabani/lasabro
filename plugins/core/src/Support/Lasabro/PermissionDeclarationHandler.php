@@ -19,6 +19,8 @@ final class PermissionDeclarationHandler implements DeclarationHandler
 
     public function sync(Manifest $plugin, array $items): array
     {
+        DeclarationShape::permissions($plugin->id, $items);
+
         return Declared::permissions($items, false);
     }
 

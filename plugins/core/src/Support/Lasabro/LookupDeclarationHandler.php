@@ -19,6 +19,8 @@ final class LookupDeclarationHandler implements DeclarationHandler
 
     public function sync(Manifest $plugin, array $items): array
     {
+        DeclarationShape::lookups($plugin->id, $items);
+
         return Declared::lookups($items, false);
     }
 

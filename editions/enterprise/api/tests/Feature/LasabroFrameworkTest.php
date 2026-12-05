@@ -9,7 +9,7 @@ use Lasabro\Framework\Plugin\PluginCache;
 use Lasabro\Framework\Plugin\PluginManager;
 use Tests\TestCase;
 
-/** The kit's plugin engine inside the real application, using the fixture plugin in tests/Fixtures/plugins/demo. */
+/** The kit's plugin engine inside the real application, using the fixture plugin in tests/fixtures/plugins/demo. */
 class LasabroFrameworkTest extends TestCase
 {
     use RefreshDatabase;
@@ -19,9 +19,9 @@ class LasabroFrameworkTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        require_once base_path('tests/Fixtures/plugins/demo/src/DemoServiceProvider.php');
+        require_once base_path('tests/fixtures/plugins/demo/src/DemoServiceProvider.php');
         $this->cacheFile = sys_get_temp_dir().'/lasabro-feature-'.bin2hex(random_bytes(4)).'/lasabro.php';
-        config(['lasabro.plugin_paths' => [base_path('tests/Fixtures/plugins')], 'lasabro.cache_path' => $this->cacheFile]);
+        config(['lasabro.plugin_paths' => [base_path('tests/fixtures/plugins')], 'lasabro.cache_path' => $this->cacheFile]);
         $this->app->forgetInstance(ManifestSource::class);
         $this->app->forgetInstance(PluginManager::class);
     }
@@ -57,7 +57,7 @@ class LasabroFrameworkTest extends TestCase
     public function test_a_declared_resource_without_a_handler_is_a_warning_not_an_error(): void
     {
         $this->artisan('lasabro:plugin:activate', ['plugin' => 'Lasabro.Demo'])
-            ->expectsOutputToContain('no handler for "permissions"')
+            ->expectsOutputToContain('no handler for "gadgets"')
             ->assertSuccessful();
     }
 
