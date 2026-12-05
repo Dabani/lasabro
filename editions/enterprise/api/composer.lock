@@ -2178,7 +2178,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/approvals",
-                "reference": "a3ef347af8867988a1153cd4ded2489f08de0dc9"
+                "reference": "96f97ffae57fd3e9505e8c5b3690c8d5cb5b209e"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2200,6 +2200,9 @@
                     "suggests": [],
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
+                        "seeders",
                         "menu"
                     ]
                 }
@@ -2232,7 +2235,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/archive",
-                "reference": "f19c409c646b38b1b0b58946f7e7e6a1ec28c722"
+                "reference": "9519a046b38aae650ff58f11fe8b3a27ff04e955"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2258,6 +2261,8 @@
                     },
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
                         "seeders",
                         "menu",
                         "widgets"
@@ -2410,7 +2415,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/clients",
-                "reference": "7bbbd2159b9e172d6da9395c71acd29c1ac1fc74"
+                "reference": "82c3cbe2c8b3e35a411fea56a51ccead3db65fd6"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2432,6 +2437,9 @@
                     "suggests": [],
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
+                        "seeders",
                         "menu"
                     ]
                 }
@@ -2464,7 +2472,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/compliance",
-                "reference": "c62cb67d2e70c83733c280cdf53607314454adb2"
+                "reference": "595269de0df9877739deb166dc243c3683f0a798"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2489,6 +2497,7 @@
                     },
                     "frontends": [],
                     "declares": [
+                        "permissions",
                         "seeders",
                         "menu",
                         "widgets"
@@ -2523,7 +2532,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/core",
-                "reference": "74576362f9c13b40fc36f62f5eaa897665fbdd86"
+                "reference": "523004eff8d2045f3e7f487ab629779c98ac7f1e"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2542,7 +2551,11 @@
                     "requires": [],
                     "suggests": [],
                     "frontends": [],
-                    "declares": []
+                    "declares": [
+                        "lookups",
+                        "permissions",
+                        "seeders"
+                    ]
                 }
             },
             "autoload": {
@@ -2574,7 +2587,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/files",
-                "reference": "b03d017b49220e994043d04b33d2b8f27f8ec1a4"
+                "reference": "eb40c0cf52774d46883e928cb0b70bcff1f9623f"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2596,6 +2609,8 @@
                     "suggests": [],
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
                         "seeders",
                         "menu",
                         "widgets"
@@ -2683,7 +2698,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/hr",
-                "reference": "dd2db3a47b73717f0f0156e3384f8d0b54014d98"
+                "reference": "b6adeec507864046bdee7b45853451509dcad316"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2706,6 +2721,8 @@
                     "suggests": [],
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
                         "seeders",
                         "menu"
                     ]
@@ -3207,7 +3224,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/reports",
-                "reference": "c74e8fab6fc0766b6274fe8e4774c92c19f2dd9e"
+                "reference": "84b9082e3153c4f8d628dcdc67d7abd8aff65fe9"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3233,6 +3250,7 @@
                     },
                     "frontends": [],
                     "declares": [
+                        "permissions",
                         "seeders",
                         "menu"
                     ]
@@ -3266,7 +3284,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/rules",
-                "reference": "e7f7aa42a32e2fbc832d3dc32495e0f4e9ed9181"
+                "reference": "f31ce132e2589aa03370f9fc68a6b8c8f4ce77ff"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3289,6 +3307,9 @@
                     "suggests": [],
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
+                        "seeders",
                         "menu"
                     ]
                 }
@@ -3321,7 +3342,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/service-desk",
-                "reference": "3c349231aa2f1f9a37577343f8b530f1c42c5865"
+                "reference": "265121ecd4a681ccfb407cd7f7a74177cdaca90e"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3346,6 +3367,8 @@
                     },
                     "frontends": [],
                     "declares": [
+                        "lookups",
+                        "permissions",
                         "seeders",
                         "menu",
                         "widgets"
