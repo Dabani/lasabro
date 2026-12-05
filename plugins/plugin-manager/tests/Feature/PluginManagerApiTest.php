@@ -23,6 +23,14 @@ class PluginManagerApiTest extends TestCase
         $this->bootCops();
     }
 
+    public function test_the_core_cannot_be_switched_off_uninstalled_or_removed(): void
+    {
+        Sanctum::actingAs($this->makeUser('admin'));
+        foreach (['deactivate', 'uninstall', 'remove'] as $action) {
+            $this->postJson("/api/v1/plugins/Lasabro.Core/{$action}")->assertStatus(422)->assertJsonFragment(['message' => __('plugins.core_locked')]);
+        }
+    }
+
     public function test_only_people_with_the_permission_can_see_the_plugins(): void
     {
         Sanctum::actingAs($this->makeUser('staff'));
@@ -31,11 +39,13 @@ class PluginManagerApiTest extends TestCase
         $this->getJson('/api/v1/plugins')->assertOk()->assertJsonPath('meta.packages.mode', 'cli');
     }
 
-    public function test_the_list_shows_the_host_capabilities_and_the_fixture_plugin(): void
+    public function test_the_list_shows_the_core_the_manager_and_the_fixture_plugin(): void
     {
         Sanctum::actingAs($this->makeUser('admin'));
         $rows = collect($this->getJson('/api/v1/plugins')->assertOk()->json('data'))->keyBy('id');
-        $this->assertSame('provided', $rows['Lasabro.Core']['state']);
+        $this->assertSame('not_installed', $rows['Lasabro.Core']['state']);   // a real plugin now; the test database has not adopted it
+        $this->assertTrue($rows['Lasabro.Core']['protected']);
+        $this->assertFalse($rows['Lasabro.Core']['can']['uninstall']);
         $this->assertSame('not_installed', $rows['Lasabro.Demo']['state']);
         $this->assertTrue($rows['Lasabro.PluginManager']['protected']);
     }

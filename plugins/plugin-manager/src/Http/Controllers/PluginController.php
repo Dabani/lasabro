@@ -48,8 +48,8 @@ class PluginController extends Controller
     public function deactivate(Request $request, string $id): JsonResponse
     {
         $data = $request->validate(['cascade' => ['sometimes', 'boolean']]);
-        if ($id === PluginPresenter::SELF) {
-            abort(422, __('plugins.self_locked'));
+        if (PluginPresenter::isProtected($id)) {
+            abort(422, __(PluginPresenter::lockKey($id)));
         }
 
         return $this->guarded(function () use ($id, $data) {
@@ -73,8 +73,8 @@ class PluginController extends Controller
     public function uninstall(Request $request, string $id): JsonResponse
     {
         $data = $request->validate(['purge' => ['sometimes', 'boolean'], 'confirm' => ['sometimes', 'string']]);
-        if ($id === PluginPresenter::SELF) {
-            abort(422, __('plugins.self_locked'));
+        if (PluginPresenter::isProtected($id)) {
+            abort(422, __(PluginPresenter::lockKey($id)));
         }
         $purge = (bool) ($data['purge'] ?? false);
         if ($purge && ($data['confirm'] ?? null) !== $id) {

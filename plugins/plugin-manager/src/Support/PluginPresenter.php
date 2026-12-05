@@ -18,6 +18,21 @@ final class PluginPresenter
     /** The plugin that manages the others: it must stay active, or nobody could switch anything on again. */
     public const SELF = 'Lasabro.PluginManager';
 
+    /** The foundation every other plugin requires: it can be neither switched off nor removed from the screen. */
+    public const CORE = 'Lasabro.Core';
+
+    /** Plugins the screen never lets anyone switch off or remove. */
+    public static function isProtected(string $id): bool
+    {
+        return $id === self::SELF || $id === self::CORE;
+    }
+
+    /** Translation key of the refusal for a protected plugin. */
+    public static function lockKey(string $id): string
+    {
+        return $id === self::CORE ? 'plugins.core_locked' : 'plugins.self_locked';
+    }
+
     public function __construct(private readonly PluginManager $plugins, private readonly StateStore $states, private readonly ResourceLedger $ledger)
     {
     }
@@ -78,7 +93,7 @@ final class PluginPresenter
         }
         $activeUsers = $resolver->activeDependents($m->id);
         $installedUsers = $resolver->installedDependents($m->id);
-        $self = $m->id === self::SELF;
+        $self = self::isProtected($m->id);
         $blocked = [];
 
         $canActivate = $state === 'inactive' || $state === 'not installed';
@@ -87,7 +102,7 @@ final class PluginPresenter
         }
         $canDeactivate = $state === 'active' && ! $self;
         if ($state === 'active' && $self) {
-            $blocked['deactivate'] = 'The Plugin Manager cannot be switched off from its own screen.';
+            $blocked['deactivate'] = $m->id === self::CORE ? 'Lasabro.Core is the foundation of every plugin and cannot be switched off.' : 'The Plugin Manager cannot be switched off from its own screen.';
         } elseif ($canDeactivate && $activeUsers) {
             $blocked['deactivate'] = "{$m->id} is required by active " . implode(', ', $activeUsers) . '. Use "with dependents" to switch them off too.';
         }

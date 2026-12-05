@@ -133,6 +133,15 @@ class PluginPresenterTest extends TestCase
         $this->assertStringContainsString('cannot be switched off', $r['blocked']['deactivate']);
     }
 
+    public function test_the_core_and_the_manager_are_protected_and_nothing_else_is(): void
+    {
+        $this->assertTrue(PluginPresenter::isProtected('Lasabro.Core'));
+        $this->assertTrue(PluginPresenter::isProtected('Lasabro.PluginManager'));
+        $this->assertFalse(PluginPresenter::isProtected('Lasabro.Hr'));
+        $this->assertSame('plugins.core_locked', PluginPresenter::lockKey('Lasabro.Core'));
+        $this->assertSame('plugins.self_locked', PluginPresenter::lockKey('Lasabro.PluginManager'));
+    }
+
     public function test_a_plugin_that_is_not_installed_can_be_installed_and_one_that_is_active_cannot_be_removed(): void
     {
         $rows = $this->byId($this->presenter(['Lasabro.PluginManager', 'Lasabro.Hr']));

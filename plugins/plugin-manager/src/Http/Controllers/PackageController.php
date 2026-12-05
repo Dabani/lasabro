@@ -42,8 +42,8 @@ class PackageController extends Controller
     public function remove(Request $request, string $id): JsonResponse
     {
         $data = $request->validate(['purge' => ['sometimes', 'boolean'], 'confirm' => ['sometimes', 'string'], 'web' => ['sometimes', 'boolean']]);
-        if ($id === PluginPresenter::SELF) {
-            abort(422, __('plugins.self_locked'));
+        if (PluginPresenter::isProtected($id)) {
+            abort(422, __(PluginPresenter::lockKey($id)));
         }
         $purge = (bool) ($data['purge'] ?? false);
         if ($purge && ($data['confirm'] ?? null) !== $id) {
