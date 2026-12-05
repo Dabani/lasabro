@@ -9,7 +9,7 @@ use Lasabro\Framework\Plugin\PluginManager;
 use Tests\TestCase;
 
 /** Lasabro.Procurement as a real plugin: discovered, activated on existing data (--adopt), hidden and shown again. */
-class LasabroProcurementPluginTest extends TestCase
+class ProcurementPluginTest extends TestCase
 {
     use CopsTestHelpers, RefreshDatabase;
 

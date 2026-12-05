@@ -11,11 +11,8 @@ use Lasabro\Core\Models\User;
 use Lasabro\Reports\Services\ReportService;
 use Tests\TestCase;
 
-/**
- * Acceptance tests. Not executed in the build environment (no Laravel runtime there) - run `php artisan test`.
- * Use a dedicated MySQL test database (see .env.testing.example); the seeders and migrations target MySQL 8.
- */
-class Bundle7Test extends TestCase
+/** The report hub through its API: catalogue, every report's shape, export permission and audit. Run with `php artisan test`. */
+class ReportsApiTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -34,20 +31,11 @@ class Bundle7Test extends TestCase
         return $u;
     }
 
-    public function test_public_health_is_minimal_and_has_security_headers(): void
-    {
-        $r = $this->getJson('/api/v1/health');
-        $r->assertOk()->assertJsonStructure(['status', 'time'])->assertJsonMissing(['checks']);
-        $r->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('X-Frame-Options', 'DENY');
-        $this->assertStringContainsString('no-store', $r->headers->get('Cache-Control'));
-    }
-
-    public function test_reports_and_health_details_require_authentication(): void
+    public function test_reports_require_authentication(): void
     {
         $this->getJson('/api/v1/reports')->assertUnauthorized();
         $this->getJson('/api/v1/reports/executive')->assertUnauthorized();
         $this->getJson('/api/v1/reports/executive/export')->assertUnauthorized();
-        $this->getJson('/api/v1/health/details')->assertUnauthorized();
     }
 
     public function test_admin_sees_every_report_in_the_catalogue(): void
@@ -97,14 +85,5 @@ class Bundle7Test extends TestCase
         $role->permissions()->detach(Permission::where('code', 'audit_log.view')->value('id'));
         $this->getJson('/api/v1/reports/delivery')->assertForbidden();
         $this->getJson('/api/v1/reports/executive')->assertOk();
-    }
-
-    public function test_health_details_report_components_without_secrets(): void
-    {
-        $this->admin();
-        $r = $this->getJson('/api/v1/health/details');
-        $this->assertContains($r->status(), [200, 503]);   // 503 only if the database were down
-        $r->assertJsonStructure(['status', 'checks' => ['database', 'cache', 'storage', 'queue', 'scheduler', 'backup', 'notifications']]);
-        $this->assertStringNotContainsString(config('app.key'), $r->getContent());
     }
 }

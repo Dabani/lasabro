@@ -71,6 +71,12 @@ class OrganizationContext
         return $this->organization?->id;
     }
 
+    /** The signed-in user the context was resolved for (null for a context resolved from an organization alone). */
+    public function userId(): ?string
+    {
+        return $this->membership?->user_id;
+    }
+
     public function membership(): ?Membership
     {
         return $this->membership;

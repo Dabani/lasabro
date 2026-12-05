@@ -20,9 +20,14 @@
             <directory>../../../plugins/procurement/tests/Unit</directory>
             <directory>../../../plugins/reports/tests/Unit</directory>
             <directory>../../../plugins/core/tests/Unit</directory>
+            <directory>../../../plugins/plugin-manager/tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>../../../plugins/core/tests/Feature</directory>
+            <directory>../../../plugins/reports/tests/Feature</directory>
+            <directory>../../../plugins/procurement/tests/Feature</directory>
+            <directory>../../../plugins/plugin-manager/tests/Feature</directory>
             <directory>../../../plugins/rules/tests/Feature</directory>
             <directory>../../../plugins/approvals/tests/Feature</directory>
             <directory>../../../plugins/payroll/tests/Feature</directory>

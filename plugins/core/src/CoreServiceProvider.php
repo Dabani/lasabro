@@ -8,6 +8,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Lasabro\Core\Console\CheckDeadlines;
@@ -23,6 +24,7 @@ use Lasabro\Core\Services\Sms\LogSmsGateway;
 use Lasabro\Core\Services\Sms\SmsGateway;
 use Lasabro\Core\Support\Database\ShortNameMySqlConnection;
 use Lasabro\Core\Support\Extensions;
+use Lasabro\Core\Support\PermissionGate;
 use Lasabro\Core\Support\Lasabro\LookupDeclarationHandler;
 use Lasabro\Core\Support\Lasabro\MenuVisibilityHandler;
 use Lasabro\Core\Support\Lasabro\PermissionDeclarationHandler;
@@ -72,6 +74,9 @@ class CoreServiceProvider extends PluginServiceProvider
 
     protected function bootPlugin(): void
     {
+        // A permission code is an ability: `$user->can('case.view_all')` answers from the organization context.
+        Gate::before(fn ($user, string $ability) => PermissionGate::check($user, $ability, app(OrganizationContext::class)));
+
         // API tokens issued before the user model moved into this plugin are stored with the old class name; keep reading and writing that name.
         Relation::morphMap(['App\\Models\\User' => User::class], true);
 
