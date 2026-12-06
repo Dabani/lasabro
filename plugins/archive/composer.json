@@ -37,7 +37,9 @@
             "suggests": {
                 "Lasabro.Reports": "adds its reports to the report hub"
             },
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/archive-react"
+            },
             "declares": [
                 "lookups",
                 "permissions",

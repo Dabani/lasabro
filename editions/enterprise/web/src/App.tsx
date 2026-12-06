@@ -1,24 +1,25 @@
 import { Center, Loader } from '@mantine/core';
 import type { ReactElement } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { useAuth } from './auth/AuthContext';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
 import { layouts } from './layouts';
 import type { Permission } from '@lasabro/kit';
 import { useKit } from '@lasabro/kit-react';
 import { RequirePermission } from './components/RequirePermission';
 import { RouteBoundary } from './components/RouteBoundary';
-import { page } from './lib/lazyPage';
+import { page } from '@lasabro/ui/lib/lazyPage';
 import { ActivatePage, ForgotPasswordPage, ResetPasswordPage } from './pages/PasswordPages';
+import { NoActivePlugins } from '@/components/NoActivePlugins';
 
 const pg = page;   // route-level code splitting: each screen is its own chunk, fetched on first visit
 const LoginPage = pg(() => import('./pages/LoginPage'), 'LoginPage');
 const PortalApp = pg(() => import('./portal/PortalApp'), 'PortalApp');
-const NotFoundPage = pg(() => import('./pages/ErrorPages'), 'NotFoundPage');
-const MyPayslipsPage = pg(() => import('./pages/MyPayslipsPage'), 'MyPayslipsPage');
-const MeetingRsvpPage = pg(() => import('./pages/MeetingRsvpPage'), 'MeetingRsvpPage');
-const MeetingGuestJoinPage = pg(() => import('./pages/MeetingGuestJoinPage'), 'MeetingGuestJoinPage');
-const EventRegisterPage = pg(() => import('./pages/EventRegisterPage'), 'EventRegisterPage');
-const EventTicketPage = pg(() => import('./pages/EventTicketPage'), 'EventTicketPage');
+const NotFoundPage = pg(() => import('@lasabro/ui/pages/ErrorPages'), 'NotFoundPage');
+const MyPayslipsPage = pg(() => import('@lasabro/payroll-react/pages/MyPayslipsPage'), 'MyPayslipsPage');
+const MeetingRsvpPage = pg(() => import('@lasabro/meetings-react/pages/MeetingRsvpPage'), 'MeetingRsvpPage');
+const MeetingGuestJoinPage = pg(() => import('@lasabro/meetings-react/pages/MeetingGuestJoinPage'), 'MeetingGuestJoinPage');
+const EventRegisterPage = pg(() => import('@lasabro/meetings-react/pages/EventRegisterPage'), 'EventRegisterPage');
+const EventTicketPage = pg(() => import('@lasabro/meetings-react/pages/EventTicketPage'), 'EventTicketPage');
 
 export default function App() {
   const { me, loading } = useAuth();
@@ -55,6 +56,8 @@ export default function App() {
   }
 
   if (!pluginsReady) return <Center h="100dvh"><Loader /></Center>;   // the signed-in user's plugin list is still loading
+
+  if (resolved.routes.length === 0) return <NoActivePlugins />;   // nothing is mounted: tell the administrator how to activate the plugins
 
   const guard = (perm: Permission | undefined, el: ReactElement) =>
     perm === undefined ? el : <RequirePermission permission={perm as string | string[]}>{el}</RequirePermission>;

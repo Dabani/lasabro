@@ -32,7 +32,9 @@
             "provider": "Lasabro\\Core\\CoreServiceProvider",
             "requires": {},
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/core-react"
+            },
             "declares": [
                 "lookups",
                 "permissions",

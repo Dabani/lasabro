@@ -1,0 +1,42 @@
+{
+  "name": "@lasabro/compliance-react",
+  "version": "0.1.0",
+  "description": "Web screens of Lasabro.Compliance (React + Mantine).",
+  "license": "MIT",
+  "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./pages/AuditsPage": "./src/pages/AuditsPage.tsx",
+    "./pages/BackupsPage": "./src/pages/BackupsPage.tsx",
+    "./pages/ComplianceCalendarPage": "./src/pages/ComplianceCalendarPage.tsx",
+    "./pages/LegalReferencesPage": "./src/pages/LegalReferencesPage.tsx",
+    "./pages/ManagementReportsPage": "./src/pages/ManagementReportsPage.tsx",
+    "./pages/TrainingPage": "./src/pages/TrainingPage.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "lasabro": {
+    "plugin": "Lasabro.Compliance",
+    "frontend": "react"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lasabro/kit": "*",
+    "@lasabro/kit-react": "*",
+    "@lasabro/ui": "*"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { parseError } from '@/api/client';
+import { parseError } from '@lasabro/ui/api/client';
 import { ORG_KEY, papi, pcsrf, type PortalStatus } from './portalApi';
 
 const orgDefault = (sp: URLSearchParams) => sp.get('org') ?? localStorage.getItem(ORG_KEY) ?? '';

@@ -16,6 +16,8 @@
   "workspaces": [
     "kit/web-core",
     "kit/web-react",
-    "editions/enterprise/web"
+    "editions/enterprise/web",
+    "kit/ui",
+    "plugins/*/web/react"
   ]
 }

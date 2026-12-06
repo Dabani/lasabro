@@ -5,10 +5,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { api } from '@/api/client';
-import { useAuth } from '@/auth/AuthContext';
-import { realtimeEnabled, useEchoEvent } from '@/lib/echo';
-import { timeAgo } from '@/lib/time';
+import { api } from '@lasabro/ui/api/client';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
+import { realtimeEnabled, useEchoEvent } from '@lasabro/ui/lib/echo';
+import { timeAgo } from '@lasabro/ui/lib/time';
 
 interface Item { id: string; title: string; body: string | null; link: string | null; read: boolean; created_at: string }
 

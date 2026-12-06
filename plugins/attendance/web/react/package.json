@@ -1,0 +1,40 @@
+{
+  "name": "@lasabro/attendance-react",
+  "version": "0.1.0",
+  "description": "Web screens of Lasabro.Attendance (React + Mantine).",
+  "license": "MIT",
+  "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./pages/AttendanceImportPage": "./src/pages/AttendanceImportPage.tsx",
+    "./pages/AttendanceSetupPage": "./src/pages/AttendanceSetupPage.tsx",
+    "./pages/ClockPage": "./src/pages/ClockPage.tsx",
+    "./pages/TeamAttendancePage": "./src/pages/TeamAttendancePage.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "lasabro": {
+    "plugin": "Lasabro.Attendance",
+    "frontend": "react"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lasabro/kit": "*",
+    "@lasabro/kit-react": "*",
+    "@lasabro/ui": "*"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

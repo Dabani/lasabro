@@ -36,7 +36,9 @@
                 "Lasabro.Files": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/projects-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

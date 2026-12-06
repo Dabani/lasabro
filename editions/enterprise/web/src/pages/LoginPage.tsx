@@ -6,10 +6,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
-import { parseError } from '@/api/client';
-import { useAuth } from '@/auth/AuthContext';
-import { BrandLogo } from '@/components/BrandLogo';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { parseError } from '@lasabro/ui/api/client';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
+import { BrandLogo } from '@lasabro/ui/components/BrandLogo';
+import { LanguageSwitcher } from '@lasabro/meetings-react/components/LanguageSwitcher';
 
 export function LoginPage() {
   const { t } = useTranslation();

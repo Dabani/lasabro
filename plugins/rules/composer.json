@@ -34,7 +34,9 @@
                 "Lasabro.Approvals": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/rules-react"
+            },
             "declares": [
                 "lookups",
                 "permissions",

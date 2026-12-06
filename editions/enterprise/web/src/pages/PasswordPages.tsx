@@ -4,9 +4,9 @@ import { IconAlertTriangle, IconCircleCheck } from '@tabler/icons-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { api, csrf, parseError } from '@/api/client';
-import { useAuth } from '@/auth/AuthContext';
-import { BrandLogo } from '@/components/BrandLogo';
+import { api, csrf, parseError } from '@lasabro/ui/api/client';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
+import { BrandLogo } from '@lasabro/ui/components/BrandLogo';
 import { PasswordChecklist } from '@/components/PasswordChecklist';
 import { checkPassword, passwordAcceptable } from '@/lib/passwordRules';
 

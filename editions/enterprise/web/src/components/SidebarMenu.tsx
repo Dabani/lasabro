@@ -3,9 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { api } from '@/api/client';
-import { iconFor } from '@/lib/icons';
-import type { MenuNode } from '@/types';
+import { api } from '@lasabro/ui/api/client';
+import { iconFor } from '@lasabro/ui/lib/icons';
+import type { MenuNode } from '@lasabro/ui/types';
 
 const containsRoute = (n: MenuNode, path: string): boolean =>
   n.route === path || n.children.some((c) => containsRoute(c, path));

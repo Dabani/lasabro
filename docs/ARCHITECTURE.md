@@ -97,7 +97,7 @@ lasabro/
 ├─ editions/
 │  └─ enterprise/
 │     ├─ api/                     thin Laravel app: composer.json lists the plugins, config, .env.example
-│     └─ web/                     thin Vite app: package.json lists the web plugins, generated registry
+│     └─ web/                     the shell (layouts, sidebar, login, portal, translations); package.json lists the web plugins, generated registry; screens live in plugins/<name>/web/react and kit/ui
 ├─ docs/  .github/  baseline/
 └─ composer.json, package.json    workspace roots
 ```

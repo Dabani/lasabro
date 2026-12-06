@@ -1,0 +1,38 @@
+{
+  "name": "@lasabro/projects-react",
+  "version": "0.1.0",
+  "description": "Web screens of Lasabro.Projects (React + Mantine).",
+  "license": "MIT",
+  "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./pages/ProjectDetailPage": "./src/pages/ProjectDetailPage.tsx",
+    "./pages/ProjectsPage": "./src/pages/ProjectsPage.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "lasabro": {
+    "plugin": "Lasabro.Projects",
+    "frontend": "react"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lasabro/kit": "*",
+    "@lasabro/kit-react": "*",
+    "@lasabro/ui": "*"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,12 +1,11 @@
 import { MantineProvider } from '@mantine/core';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { KitProvider, buildMantineTheme, useKit } from '@lasabro/kit-react';
-import { useAuth } from '@/auth/AuthContext';
-import { enterprise } from '@/plugins/enterprise';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
 import { plugins as webPlugins } from '@/plugins.generated';
 import { cacheManifest, fetchManifest, readCachedManifest } from './manifestClient';
 
-const definitions = [enterprise, ...webPlugins];
+const definitions = webPlugins;
 
 const RefreshContext = createContext<() => Promise<void>>(async () => {});
 

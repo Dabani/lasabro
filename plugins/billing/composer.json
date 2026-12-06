@@ -39,7 +39,9 @@
                 "Lasabro.Hr": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/billing-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

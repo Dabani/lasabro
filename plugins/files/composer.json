@@ -33,7 +33,9 @@
                 "Lasabro.Core": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/files-react"
+            },
             "declares": [
                 "lookups",
                 "permissions",

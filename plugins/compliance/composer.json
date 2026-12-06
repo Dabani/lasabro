@@ -36,7 +36,9 @@
             "suggests": {
                 "Lasabro.Reports": "adds its reports to the report hub"
             },
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/compliance-react"
+            },
             "declares": [
                 "permissions",
                 "seeders",

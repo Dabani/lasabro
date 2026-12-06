@@ -36,7 +36,9 @@
                 "Lasabro.Projects": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/time-tracking-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

@@ -49,5 +49,31 @@ The client validates every value again (colours are `#rrggbb`, widths are clampe
 
 Layouts are registered by id in `src/layouts/index.ts` (`sidebar` today); the token `layout` selects one, an unknown id falls back to `sidebar`.
 
+## One web package per plugin, one shared UI package
+The screens of every plugin live in the plugin, next to its PHP:
+
+```
+plugins/hr/
+├─ src/ ...                      the PHP plugin
+└─ web/react/                    @lasabro/hr-react
+   ├─ package.json               "lasabro": { "plugin": "Lasabro.Hr", "frontend": "react" }
+   └─ src/
+      ├─ index.ts                definePlugin({ id, routes, slots, widgets }) with lazy pages
+      ├─ pages/  components/  lib/   the screens and what only they use (their tests sit beside them)
+kit/ui/                          @lasabro/ui: what several plugins share
+   └─ src/api/client, auth/AuthContext, lib/*, components/* (PageHeader, DataList, StatusBadge, ...), types
+editions/enterprise/web/         the shell: layouts, sidebar, login, portal, translations, and the list of web plugins it uses
+```
+Rules the packages follow, checked by `kit/tools/check-web.py`:
+* a web plugin imports `@lasabro/ui/...`, `@lasabro/kit` and `@lasabro/kit-react`, its own files, and libraries; **never the edition (`@/...`) and never another plugin's web package**;
+* a screen that needs something from another plugin gets it through a **slot** (for example the billing tab of a project is the slot `project.detail.billing`, filled by `@lasabro/billing-react`), never by importing it;
+* the shell (layout, sidebar) fills the same way: the timer is contributed to `header.tools`, the support chat to `shell.floating`.
+
+**A plugin's screens appear only when the server reports the plugin active** (`GET /api/v1/kit/manifest`). On an existing installation, check `php artisan lasabro:plugin:list` and run `php artisan lasabro:plugin:activate --all --adopt` once (it records the state and seeds nothing). With no active plugin the application shows a notice with that command instead of an empty screen.
+
+Adding a plugin's screens to an edition: `npm install @lasabro/<plugin>-react` (or add it to the edition's `package.json`), then `npm run plugins:sync`. Making a plugin's screens: create `web/react` as above and give the plugin's `composer.json` `"frontends": { "react": "@lasabro/<plugin>-react" }`.
+
+Translations are still loaded from the edition's `src/i18n` (flat keys); moving each plugin's texts into its package is the next step.
+
 ## For an existing COPS installation
 Set `LASABRO_THEME_PRESET=cops-classic` in the API `.env` to keep the previous colours. Nothing else changes visually: all slots are empty until a plugin fills them.

@@ -39,7 +39,9 @@
                 "Lasabro.Projects": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/trips-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

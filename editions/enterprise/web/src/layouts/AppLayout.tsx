@@ -3,16 +3,14 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconLogout, IconMoon, IconSun, IconUserCircle } from '@tabler/icons-react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '@/auth/AuthContext';
-import { BrandLogo } from '@/components/BrandLogo';
+import { useAuth } from '@lasabro/ui/auth/AuthContext';
+import { BrandLogo } from '@lasabro/ui/components/BrandLogo';
 import { SidebarMenu } from '@/components/SidebarMenu';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { LanguageSwitcher } from '@lasabro/meetings-react/components/LanguageSwitcher';
 import { NotificationBell } from '@/components/NotificationBell';
-import { TimerWidget } from '@/components/TimerWidget';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { OfflineBanner } from '@/components/OfflineBanner';
-import { UserAvatar } from '@/components/UserAvatar';
-import { ChatWidget } from '@/components/ChatWidget';
+import { UserAvatar } from '@lasabro/ui/components/UserAvatar';
 import { RouteBoundary } from '@/components/RouteBoundary';
 import { Slot, useKit } from '@lasabro/kit-react';
 
@@ -44,7 +42,7 @@ export function AppLayout() {
             <ActionIcon variant="subtle" size="lg" aria-label={t('common.theme')} onClick={() => setColorScheme(scheme === 'dark' ? 'light' : 'dark')}>
               {scheme === 'dark' ? <IconSun size={20} /> : <IconMoon size={20} />}
             </ActionIcon>
-            <TimerWidget />
+            <Slot name="header.tools" can={can} />   {/* the time tracker of Lasabro.TimeTracking, and anything another plugin adds */}
             <NotificationBell />
             <Menu position="bottom-end" width={230} shadow="md">
               <Menu.Target>
@@ -76,7 +74,7 @@ export function AppLayout() {
         <Slot name="page.header" can={can} />
         <RouteBoundary><Outlet /></RouteBoundary>
         <Slot name="page.footer" can={can} />
-        {can('chat.use') && <ChatWidget />}
+        <Slot name="shell.floating" can={can} />   {/* the support chat of Lasabro.ServiceDesk (needs chat.use) */}
       </AppShell.Main>
     </AppShell>
   );

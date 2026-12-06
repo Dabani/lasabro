@@ -39,7 +39,9 @@
                 "Lasabro.Attendance": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/meetings-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

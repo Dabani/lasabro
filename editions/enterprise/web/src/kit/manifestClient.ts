@@ -1,5 +1,5 @@
 import { defaultManifest, parseManifest, type KitManifest } from '@lasabro/kit';
-import { api } from '@/api/client';
+import { api } from '@lasabro/ui/api/client';
 
 const KEY = 'lasabro.manifest';
 

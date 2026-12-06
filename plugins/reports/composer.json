@@ -37,7 +37,9 @@
                 "Lasabro.Archive": "adds the archive report",
                 "Lasabro.Compliance": "adds the compliance and training reports"
             },
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/reports-react"
+            },
             "declares": [
                 "permissions",
                 "seeders",

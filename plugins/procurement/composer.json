@@ -38,7 +38,9 @@
                 "Lasabro.Attendance": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/procurement-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

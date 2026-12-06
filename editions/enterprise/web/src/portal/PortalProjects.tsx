@@ -4,10 +4,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
-import { parseError } from '@/api/client';
-import { RichTextField } from '@/components/RichTextField';
-import { SafeHtml } from '@/components/SafeHtml';
-import { toastError, toastOk } from '@/lib/ui';
+import { parseError } from '@lasabro/ui/api/client';
+import { RichTextField } from '@lasabro/ui/components/RichTextField';
+import { SafeHtml } from '@lasabro/ui/components/SafeHtml';
+import { toastError, toastOk } from '@lasabro/ui/lib/ui';
 import { papi, pdownload } from './portalApi';
 
 interface Row { id: string; code: string; name: string; status: string; start_date: string | null; end_date: string | null; progress: number }

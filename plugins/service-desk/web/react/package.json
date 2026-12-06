@@ -1,0 +1,43 @@
+{
+  "name": "@lasabro/service-desk-react",
+  "version": "0.1.0",
+  "description": "Web screens of Lasabro.ServiceDesk (React + Mantine).",
+  "license": "MIT",
+  "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./pages/AccessRegisterPage": "./src/pages/AccessRegisterPage.tsx",
+    "./pages/AssetsPage": "./src/pages/AssetsPage.tsx",
+    "./pages/CaseDetailPage": "./src/pages/CaseDetailPage.tsx",
+    "./pages/CasesPage": "./src/pages/CasesPage.tsx",
+    "./pages/IncidentsPage": "./src/pages/IncidentsPage.tsx",
+    "./pages/MovementsPage": "./src/pages/MovementsPage.tsx",
+    "./pages/SupportChatsPage": "./src/pages/SupportChatsPage.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "lasabro": {
+    "plugin": "Lasabro.ServiceDesk",
+    "frontend": "react"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lasabro/kit": "*",
+    "@lasabro/kit-react": "*",
+    "@lasabro/ui": "*"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

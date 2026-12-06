@@ -35,7 +35,9 @@
                 "Lasabro.Hr": "^1.0"
             },
             "suggests": {},
-            "frontends": {},
+            "frontends": {
+                "react": "@lasabro/attendance-react"
+            },
             "declares": [
                 "seeders",
                 "menu"

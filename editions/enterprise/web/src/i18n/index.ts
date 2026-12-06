@@ -2,12 +2,9 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { bundleOrder } from './slice';
 
-export const LANGS = [
-  { code: 'en', label: 'English' },
-  { code: 'fr', label: 'Français' },
-  { code: 'rw', label: 'Ikinyarwanda' },
-  { code: 'sw', label: 'Kiswahili' },
-];
+import { LANGS } from '@lasabro/ui/languages';
+
+export { LANGS };
 
 type Dict = Record<string, string>;
 

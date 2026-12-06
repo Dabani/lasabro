@@ -3,15 +3,15 @@ import { MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PluginsPage } from './PluginsPage';
+import { PluginsPage } from '@lasabro/plugin-manager-react/pages/PluginsPage';
 
 const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
 const perms = vi.hoisted(() => ({ list: ['plugins.view', 'plugins.manage', 'plugins.install'] as string[] }));
 const toasts = vi.hoisted(() => ({ ok: vi.fn(), error: vi.fn() }));
 
-vi.mock('@/api/client', () => ({ api }));
-vi.mock('@/auth/AuthContext', () => ({ useAuth: () => ({ can: (p: string) => perms.list.includes(p) }) }));
-vi.mock('@/lib/ui', () => ({ toastOk: toasts.ok, toastError: toasts.error }));
+vi.mock('@lasabro/ui/api/client', () => ({ api }));
+vi.mock('@lasabro/ui/auth/AuthContext', () => ({ useAuth: () => ({ can: (p: string) => perms.list.includes(p) }) }));
+vi.mock('@lasabro/ui/lib/ui', () => ({ toastOk: toasts.ok, toastError: toasts.error }));
 vi.mock('@mantine/notifications', () => ({ notifications: { show: vi.fn() } }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, opts?: Record<string, string>) => (opts ? `${key}|${Object.values(opts).join(',')}` : key) }),

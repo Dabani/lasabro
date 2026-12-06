@@ -10,7 +10,7 @@ import '@mantine/dropzone/styles.css';
 import './styles.css';
 import { i18nReady } from './i18n';
 import { KitRoot, ManifestSync } from './kit/KitRoot';
-import { AuthProvider } from './auth/AuthContext';
+import { AuthProvider } from '@lasabro/ui/auth/AuthContext';
 import App from './App';
 import { UpdatePrompt } from './components/UpdatePrompt';
 

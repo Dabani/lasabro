@@ -1,0 +1,50 @@
+{
+  "name": "@lasabro/meetings-react",
+  "version": "0.1.0",
+  "description": "Web screens of Lasabro.Meetings (React + Mantine).",
+  "license": "MIT",
+  "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./components/LanguageSwitcher": "./src/components/LanguageSwitcher.tsx",
+    "./pages/EventDetailPage": "./src/pages/EventDetailPage.tsx",
+    "./pages/EventRegisterPage": "./src/pages/EventRegisterPage.tsx",
+    "./pages/EventTicketPage": "./src/pages/EventTicketPage.tsx",
+    "./pages/EventsPage": "./src/pages/EventsPage.tsx",
+    "./pages/FollowUpsPage": "./src/pages/FollowUpsPage.tsx",
+    "./pages/MeetingCheckinPage": "./src/pages/MeetingCheckinPage.tsx",
+    "./pages/MeetingDetailPage": "./src/pages/MeetingDetailPage.tsx",
+    "./pages/MeetingGuestJoinPage": "./src/pages/MeetingGuestJoinPage.tsx",
+    "./pages/MeetingRoomsPage": "./src/pages/MeetingRoomsPage.tsx",
+    "./pages/MeetingRsvpPage": "./src/pages/MeetingRsvpPage.tsx",
+    "./pages/MeetingsPage": "./src/pages/MeetingsPage.tsx",
+    "./pages/MinutesDetailPage": "./src/pages/MinutesDetailPage.tsx",
+    "./pages/MinutesPage": "./src/pages/MinutesPage.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "lasabro": {
+    "plugin": "Lasabro.Meetings",
+    "frontend": "react"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lasabro/kit": "*",
+    "@lasabro/kit-react": "*",
+    "@lasabro/ui": "*"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
