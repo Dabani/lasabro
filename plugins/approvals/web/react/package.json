@@ -12,14 +12,18 @@
     ".": "./src/index.ts",
     "./package.json": "./package.json",
     "./pages/ApprovalFlowsPage": "./src/pages/ApprovalFlowsPage.tsx",
-    "./pages/ApprovalsPage": "./src/pages/ApprovalsPage.tsx"
+    "./pages/ApprovalsPage": "./src/pages/ApprovalsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Approvals",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/approvals"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

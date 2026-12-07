@@ -14,14 +14,18 @@
     "./pages/AttendanceImportPage": "./src/pages/AttendanceImportPage.tsx",
     "./pages/AttendanceSetupPage": "./src/pages/AttendanceSetupPage.tsx",
     "./pages/ClockPage": "./src/pages/ClockPage.tsx",
-    "./pages/TeamAttendancePage": "./src/pages/TeamAttendancePage.tsx"
+    "./pages/TeamAttendancePage": "./src/pages/TeamAttendancePage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Attendance",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/attendance"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

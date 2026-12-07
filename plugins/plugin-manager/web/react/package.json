@@ -11,14 +11,18 @@
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json",
-    "./pages/PluginsPage": "./src/pages/PluginsPage.tsx"
+    "./pages/PluginsPage": "./src/pages/PluginsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.PluginManager",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/plugin-manager"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

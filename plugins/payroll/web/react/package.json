@@ -16,14 +16,18 @@
     "./pages/PayrollRunDetailPage": "./src/pages/PayrollRunDetailPage.tsx",
     "./pages/PayrollRunsPage": "./src/pages/PayrollRunsPage.tsx",
     "./pages/PayrollSetupPage": "./src/pages/PayrollSetupPage.tsx",
-    "./pages/PayslipPage": "./src/pages/PayslipPage.tsx"
+    "./pages/PayslipPage": "./src/pages/PayslipPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Payroll",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/payroll"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

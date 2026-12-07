@@ -12,14 +12,18 @@
     ".": "./src/index.ts",
     "./package.json": "./package.json",
     "./pages/RateCardsPage": "./src/pages/RateCardsPage.tsx",
-    "./pages/TimePage": "./src/pages/TimePage.tsx"
+    "./pages/TimePage": "./src/pages/TimePage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.TimeTracking",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/time-tracking"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

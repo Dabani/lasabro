@@ -15,14 +15,18 @@
     "./pages/TripDetailPage": "./src/pages/TripDetailPage.tsx",
     "./pages/TripRatesPage": "./src/pages/TripRatesPage.tsx",
     "./pages/TripsFinancePage": "./src/pages/TripsFinancePage.tsx",
-    "./pages/TripsPage": "./src/pages/TripsPage.tsx"
+    "./pages/TripsPage": "./src/pages/TripsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Trips",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/trips"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

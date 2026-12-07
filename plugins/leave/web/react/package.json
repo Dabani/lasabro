@@ -13,14 +13,18 @@
     "./package.json": "./package.json",
     "./pages/LeaveSetupPage": "./src/pages/LeaveSetupPage.tsx",
     "./pages/MyLeavePage": "./src/pages/MyLeavePage.tsx",
-    "./pages/TeamLeavePage": "./src/pages/TeamLeavePage.tsx"
+    "./pages/TeamLeavePage": "./src/pages/TeamLeavePage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Leave",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/leave"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

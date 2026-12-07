@@ -20,14 +20,18 @@
     "./pages/OrganizationPage": "./src/pages/OrganizationPage.tsx",
     "./pages/ProfilePage": "./src/pages/ProfilePage.tsx",
     "./pages/RolesPage": "./src/pages/RolesPage.tsx",
-    "./pages/UsersPage": "./src/pages/UsersPage.tsx"
+    "./pages/UsersPage": "./src/pages/UsersPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Core",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/core"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

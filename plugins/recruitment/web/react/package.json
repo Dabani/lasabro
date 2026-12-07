@@ -13,14 +13,18 @@
     "./package.json": "./package.json",
     "./pages/InterviewsPage": "./src/pages/InterviewsPage.tsx",
     "./pages/RecruitmentPage": "./src/pages/RecruitmentPage.tsx",
-    "./pages/RequisitionsPage": "./src/pages/RequisitionsPage.tsx"
+    "./pages/RequisitionsPage": "./src/pages/RequisitionsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Recruitment",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/recruitment"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

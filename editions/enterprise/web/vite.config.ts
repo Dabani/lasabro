@@ -5,13 +5,13 @@ import path from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { sliceLanguage, type LangCode } from './src/i18n/slice';
 
-/** Serves `bundleNN.ts?lang=xx` / `patchNN.ts?lang=xx` as a flat dictionary of that one language (see src/i18n/index.ts). */
+/** Serves a translation file (`.../i18n/<name>.ts?lang=xx`, in the edition's features folder, @lasabro/ui or a web plugin) as a flat dictionary of that one language (see src/i18n/index.ts). */
 function i18nLanguageSlices(): Plugin {
   return {
     name: 'i18n-language-slices',
     enforce: 'pre',
     load(id) {
-      const m = /^(.*[\\/](?:(?:bundle|patch)\d+[a-z]*|features[\\/][a-z0-9-]+)\.ts)\?(?:.*&)?lang=(en|fr|rw|sw)(?:&|$)/.exec(id);
+      const m = /^(.*[\\/]i18n[\\/](?:features[\\/])?[a-z0-9-]+\.ts)\?(?:.*&)?lang=(en|fr|rw|sw)(?:&|$)/.exec(id);
       if (!m) return null;
       const slice = sliceLanguage(readFileSync(m[1], 'utf8'), m[2] as LangCode);
       if (slice === null) this.error(`i18n: no "${m[2]}" block found in ${m[1]}`);

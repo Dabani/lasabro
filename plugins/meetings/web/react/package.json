@@ -24,14 +24,18 @@
     "./pages/MeetingRsvpPage": "./src/pages/MeetingRsvpPage.tsx",
     "./pages/MeetingsPage": "./src/pages/MeetingsPage.tsx",
     "./pages/MinutesDetailPage": "./src/pages/MinutesDetailPage.tsx",
-    "./pages/MinutesPage": "./src/pages/MinutesPage.tsx"
+    "./pages/MinutesPage": "./src/pages/MinutesPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Meetings",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/meetings"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

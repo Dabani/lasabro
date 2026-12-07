@@ -1,8 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { bundleOrder } from './slice';
 
 import { LANGS } from '@lasabro/ui/languages';
+import { pluginTexts } from '@/plugins.generated';
 
 export { LANGS };
 
@@ -10,17 +10,22 @@ type Dict = Record<string, string>;
 
 /**
  * Each language is its own chunk, fetched only when it is needed (English is always loaded: it is the fallback).
- * The per-language slice of every bundle*.ts / patch*.ts file is produced by the Vite plugin in vite.config.ts,
- * so adding a new bundle file needs no change here.
+ * A language is assembled from: this edition's base file and shell texts, the texts shared by the plugins (@lasabro/ui), and the texts of
+ * every web plugin the edition uses (listed in plugins.generated.ts). The per-language slice of each of those files is produced by the Vite
+ * plugin in vite.config.ts.
  */
 const base: Record<string, () => Promise<{ default: Dict }>> = {
   en: () => import('./en'), fr: () => import('./fr'), rw: () => import('./rw'), sw: () => import('./sw'),
 };
-const slices: Record<string, Record<string, () => Promise<unknown>>> = {
-  en: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'en' }, import: 'default' }),
-  fr: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'fr' }, import: 'default' }),
-  rw: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'rw' }, import: 'default' }),
-  sw: import.meta.glob(['./{bundle,patch}[0-9]*.ts', './features/*.ts'], { query: { lang: 'sw' }, import: 'default' }),
+const shell: Record<string, Record<string, () => Promise<unknown>>> = {
+  en: import.meta.glob('./features/*.ts', { query: { lang: 'en' } }),
+  fr: import.meta.glob('./features/*.ts', { query: { lang: 'fr' } }),
+  rw: import.meta.glob('./features/*.ts', { query: { lang: 'rw' } }),
+  sw: import.meta.glob('./features/*.ts', { query: { lang: 'sw' } }),
+};
+const shared: Record<string, () => Promise<unknown>> = {
+  en: () => import('@lasabro/ui/i18n/common?lang=en'), fr: () => import('@lasabro/ui/i18n/common?lang=fr'),
+  rw: () => import('@lasabro/ui/i18n/common?lang=rw'), sw: () => import('@lasabro/ui/i18n/common?lang=sw'),
 };
 
 const loading = new Map<string, Promise<void>>();
@@ -30,9 +35,8 @@ export function loadLanguage(code: string): Promise<void> {
   let p = loading.get(lang);
   if (!p) {
     p = (async () => {
-      const parts = bundleOrder(Object.keys(slices[lang]));
-      const [main, ...rest] = await Promise.all([base[lang](), ...parts.map((k) => slices[lang][k]())]);
-      const merged: Dict = Object.assign({}, main.default, ...(rest as Dict[]));
+      const [main, ...rest] = await Promise.all([base[lang](), ...Object.values(shell[lang]).map((load) => load()), shared[lang](), ...(pluginTexts[lang] ?? []).map((load) => load())]);
+      const merged: Dict = Object.assign({}, main.default, ...rest.map((m) => (m as { default: Dict }).default));
       i18n.addResourceBundle(lang, 'translation', merged, true, true);
     })();
     p.catch(() => loading.delete(lang));            // a failed download can be retried

@@ -17,14 +17,18 @@
     "./pages/CasesPage": "./src/pages/CasesPage.tsx",
     "./pages/IncidentsPage": "./src/pages/IncidentsPage.tsx",
     "./pages/MovementsPage": "./src/pages/MovementsPage.tsx",
-    "./pages/SupportChatsPage": "./src/pages/SupportChatsPage.tsx"
+    "./pages/SupportChatsPage": "./src/pages/SupportChatsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.ServiceDesk",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/service-desk"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

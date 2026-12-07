@@ -12,14 +12,18 @@
     ".": "./src/index.ts",
     "./package.json": "./package.json",
     "./pages/ReportViewPage": "./src/pages/ReportViewPage.tsx",
-    "./pages/ReportsPage": "./src/pages/ReportsPage.tsx"
+    "./pages/ReportsPage": "./src/pages/ReportsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Reports",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/reports"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

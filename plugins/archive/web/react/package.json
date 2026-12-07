@@ -15,14 +15,18 @@
     "./pages/DisposalPage": "./src/pages/DisposalPage.tsx",
     "./pages/InventoryPage": "./src/pages/InventoryPage.tsx",
     "./pages/RecordsPage": "./src/pages/RecordsPage.tsx",
-    "./pages/RetentionPage": "./src/pages/RetentionPage.tsx"
+    "./pages/RetentionPage": "./src/pages/RetentionPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Archive",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/archive"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

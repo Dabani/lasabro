@@ -16,14 +16,18 @@
     "./pages/ComplianceCalendarPage": "./src/pages/ComplianceCalendarPage.tsx",
     "./pages/LegalReferencesPage": "./src/pages/LegalReferencesPage.tsx",
     "./pages/ManagementReportsPage": "./src/pages/ManagementReportsPage.tsx",
-    "./pages/TrainingPage": "./src/pages/TrainingPage.tsx"
+    "./pages/TrainingPage": "./src/pages/TrainingPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Compliance",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/compliance"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

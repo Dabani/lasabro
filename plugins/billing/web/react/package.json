@@ -13,14 +13,18 @@
     "./package.json": "./package.json",
     "./pages/InvoiceDetailPage": "./src/pages/InvoiceDetailPage.tsx",
     "./pages/InvoicesPage": "./src/pages/InvoicesPage.tsx",
-    "./pages/TaxRatesPage": "./src/pages/TaxRatesPage.tsx"
+    "./pages/TaxRatesPage": "./src/pages/TaxRatesPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Billing",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/billing"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

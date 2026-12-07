@@ -15,14 +15,18 @@
     "./pages/EmploymentChangesPage": "./src/pages/EmploymentChangesPage.tsx",
     "./pages/MyEmploymentPage": "./src/pages/MyEmploymentPage.tsx",
     "./pages/PositionsPage": "./src/pages/PositionsPage.tsx",
-    "./pages/ReviewsPage": "./src/pages/ReviewsPage.tsx"
+    "./pages/ReviewsPage": "./src/pages/ReviewsPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Hr",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/hr"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

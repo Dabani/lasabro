@@ -20,14 +20,18 @@
     "./pages/SupplierDetailPage": "./src/pages/SupplierDetailPage.tsx",
     "./pages/SupplierInvoiceDetailPage": "./src/pages/SupplierInvoiceDetailPage.tsx",
     "./pages/SupplierInvoicesPage": "./src/pages/SupplierInvoicesPage.tsx",
-    "./pages/SuppliersPage": "./src/pages/SuppliersPage.tsx"
+    "./pages/SuppliersPage": "./src/pages/SuppliersPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Procurement",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/procurement"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

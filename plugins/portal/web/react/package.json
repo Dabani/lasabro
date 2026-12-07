@@ -11,14 +11,18 @@
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json",
-    "./pages/ClientPortalAdminPage": "./src/pages/ClientPortalAdminPage.tsx"
+    "./pages/ClientPortalAdminPage": "./src/pages/ClientPortalAdminPage.tsx",
+    "./i18n/*": "./src/i18n/*.ts"
   },
   "files": [
     "src"
   ],
   "lasabro": {
     "plugin": "Lasabro.Portal",
-    "frontend": "react"
+    "frontend": "react",
+    "i18n": [
+      "./i18n/portal"
+    ]
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

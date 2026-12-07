@@ -73,7 +73,20 @@ Rules the packages follow, checked by `kit/tools/check-web.py`:
 
 Adding a plugin's screens to an edition: `npm install @lasabro/<plugin>-react` (or add it to the edition's `package.json`), then `npm run plugins:sync`. Making a plugin's screens: create `web/react` as above and give the plugin's `composer.json` `"frontends": { "react": "@lasabro/<plugin>-react" }`.
 
-Translations are still loaded from the edition's `src/i18n` (flat keys); moving each plugin's texts into its package is the next step.
+## Translations travel with the plugin
+Texts are flat keys (`leave.status.approved`) in four languages. Each web package keeps its own in `src/i18n/<name>.ts`:
+
+```ts
+type D = Record<string, string>;
+const en: D = { 'leave.title': 'Leave' };
+const fr: D = { 'leave.title': 'Congés' };
+const rw: D = { 'leave.title': '…' };   // rw / sw: have native speakers review them
+const sw: D = { 'leave.title': '…' };
+export default { en, fr, rw, sw };
+```
+and lists the file in its `package.json` (`"lasabro": { "plugin": "...", "frontend": "react", "i18n": ["./i18n/leave"] }`, with `"./i18n/*": "./src/i18n/*.ts"` in `exports`). `npm run plugins:sync` writes the loaders into `plugins.generated.ts`; each language is its own chunk and is fetched only when somebody uses it. Texts several plugins need go in `@lasabro/ui` (`kit/ui/src/i18n/common.ts`); the edition keeps only its own shell texts (`src/i18n/en.ts` ... and `features/app.ts`).
+
+`src/i18n/translations.test.ts` checks every translation file: no empty text, the same `{{placeholders}}` in every language, no key English lacks, and no missing translation except those recorded in `src/i18n/known-gaps.json` (159 texts per language that were never translated: delete a line there once the text is translated). Texts the screens build at run time (`t(`leave.status.${s}`)`) are listed in the package's `src/i18n/required.test.ts`, because searching the code for the whole key cannot find them.
 
 ## For an existing COPS installation
 Set `LASABRO_THEME_PRESET=cops-classic` in the API `.env` to keep the previous colours. Nothing else changes visually: all slots are empty until a plugin fills them.

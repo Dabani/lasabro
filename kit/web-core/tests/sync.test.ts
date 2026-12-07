@@ -4,7 +4,7 @@ import { discoverWebPlugins, generateRegistrySource } from '../src';
 const packages: Record<string, Record<string, unknown>> = {
   '@lasabro/hr-react': { lasabro: { plugin: 'Lasabro.Hr', frontend: 'react' } },
   '@lasabro/hr-vue': { lasabro: { plugin: 'Lasabro.Hr', frontend: 'vue' } },
-  '@lasabro/payroll-react': { lasabro: { plugin: 'Lasabro.Payroll', frontend: 'react' } },
+  '@lasabro/payroll-react': { lasabro: { plugin: 'Lasabro.Payroll', frontend: 'react', i18n: ['./i18n/payroll', '../escape', 7] } },
   '@lasabro/broken-react': { lasabro: { plugin: 'not-an-id', frontend: 'react' } },
   react: { name: 'react' },
 };
@@ -15,7 +15,7 @@ describe('discoverWebPlugins', () => {
     const found = discoverWebPlugins(['react', '@lasabro/payroll-react', '@lasabro/hr-vue', '@lasabro/hr-react', '@lasabro/broken-react', 'missing'], read, 'react');
     expect(found).toEqual([
       { name: '@lasabro/hr-react', plugin: 'Lasabro.Hr', frontend: 'react' },
-      { name: '@lasabro/payroll-react', plugin: 'Lasabro.Payroll', frontend: 'react' },
+      { name: '@lasabro/payroll-react', plugin: 'Lasabro.Payroll', frontend: 'react', i18n: ['./i18n/payroll'] },
     ]);
   });
 });
@@ -30,5 +30,18 @@ describe('generateRegistrySource', () => {
 
   it('writes an empty registry when there are no web plugins', () => {
     expect(generateRegistrySource([])).toContain('export const plugins: PluginDefinition<any>[] = [];');
+  });
+});
+
+describe('generateRegistrySource texts', () => {
+  it('lists one lazy import per language for every translation file a plugin exports', () => {
+    const src = generateRegistrySource([{ name: '@lasabro/payroll-react', plugin: 'Lasabro.Payroll', frontend: 'react', i18n: ['./i18n/payroll'] }], ['en', 'fr']);
+    expect(src).toContain("en: [() => import('@lasabro/payroll-react/i18n/payroll?lang=en')],");
+    expect(src).toContain("fr: [() => import('@lasabro/payroll-react/i18n/payroll?lang=fr')],");
+    expect(src).not.toContain('rw:');
+  });
+
+  it('writes empty lists when no plugin has texts', () => {
+    expect(generateRegistrySource([{ name: '@lasabro/hr-react', plugin: 'Lasabro.Hr', frontend: 'react' }])).toContain('  en: [],');
   });
 });
