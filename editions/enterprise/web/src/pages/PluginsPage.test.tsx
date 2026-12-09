@@ -121,13 +121,18 @@ describe('PluginsPage', () => {
     expect(screen.queryByText('plugins.packages.install')).toBeNull();
   });
 
-  it('in web mode a package can be installed and the steps are shown', async () => {
-    api.get.mockResolvedValue(listing('web'));
-    api.post.mockResolvedValue({ data: { ok: true, steps: [{ label: 'composer require lasabro/hr', ok: true, output: '' }] } });
+  it('in web mode installing a package is queued and its log is followed in a drawer', async () => {
+    const operation = { id: 'op1', kind: 'install', subject: 'lasabro/hr', status: 'succeeded', finished: true, line_count: 3,
+      lines: ['▶ composer require lasabro/hr', '✔ composer require lasabro/hr', 'Finished: ok'] };
+    api.get.mockImplementation(async (url: string) => (url.startsWith('/plugins/operations/') ? { data: { data: operation } } : listing('web')));
+    api.post.mockResolvedValue({ data: { data: { ...operation, status: 'queued', finished: false, line_count: 0, lines: [] } } });
     renderPage();
     fireEvent.change(await screen.findByLabelText('plugins.packages.name'), { target: { value: 'lasabro/hr' } });
     fireEvent.click(screen.getByText('plugins.packages.install'));
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/plugins/packages/install', { package: 'lasabro/hr', activate: true, web: false }));
-    expect(await screen.findByText('composer require lasabro/hr')).toBeTruthy();
+    expect(await screen.findByText('plugins.operation.title')).toBeTruthy();
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/plugins/operations/op1', { params: { after: 0 } }));
+    expect(await screen.findByText(/Finished: ok/)).toBeTruthy();
+    expect(screen.getByText('plugins.operation.status.succeeded')).toBeTruthy();
   });
 });

@@ -6,22 +6,22 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Lasabro\Core\Http\Controllers\Controller;
 use Lasabro\Core\Services\AuditLogger;
-use Lasabro\Framework\Packages\InstallReport;
-use Lasabro\Framework\Packages\PackageException;
 use Lasabro\Framework\Packages\PackageManager;
-use Lasabro\Framework\Packages\PluginInstaller;
-use Lasabro\Framework\Plugin\PluginException;
-use Lasabro\Framework\Plugin\PluginManager;
+use Lasabro\PluginManager\Jobs\RunPluginOperation;
+use Lasabro\PluginManager\Models\PluginOperation;
+use Lasabro\PluginManager\Support\OperationPresenter;
 use Lasabro\PluginManager\Support\PluginPresenter;
 
 /**
  * Package operations (composer and npm) from the screen. perm: plugins.install.
+ * Installing and removing take minutes, so they are queued: the request answers 202 with the operation, a queue worker runs it, and the
+ * screen follows its log through OperationController. One operation at a time; at most 6 requests a minute per user.
  * They only run when LASABRO_PACKAGE_MANAGER=web: running composer from a web request is an attack surface, so by default the
  * screen shows the command to run on the server instead. Only allow-listed vendors are accepted (see config/lasabro.php).
  */
 class PackageController extends Controller
 {
-    public function __construct(private PackageManager $packages, private PluginInstaller $installer, private PluginManager $plugins)
+    public function __construct(private PackageManager $packages)
     {
     }
 
@@ -30,13 +30,9 @@ class PackageController extends Controller
         $data = $request->validate(['package' => ['required', 'string', 'max:200'], 'activate' => ['sometimes', 'boolean'], 'adopt' => ['sometimes', 'boolean'], 'web' => ['sometimes', 'boolean']]);
         $this->requireWebMode("php artisan lasabro:plugin:require {$data['package']}" . (($data['activate'] ?? false) ? ' --activate' : ''));
 
-        return $this->report(function () use ($data) {
-            @set_time_limit(0);
-            $report = $this->installer->install($data['package'], (bool) ($data['activate'] ?? false), (bool) ($data['adopt'] ?? false), (bool) ($data['web'] ?? false));
-            AuditLogger::log('plugin.package_required', null, [], ['package' => $data['package'], 'ok' => $report->ok()]);
-
-            return $report;
-        });
+        return $this->start($request, 'install', $data['package'], [
+            'activate' => (bool) ($data['activate'] ?? false), 'adopt' => (bool) ($data['adopt'] ?? false), 'web' => (bool) ($data['web'] ?? false),
+        ], 'plugin.package_requested');
     }
 
     public function remove(Request $request, string $id): JsonResponse
@@ -51,27 +47,16 @@ class PackageController extends Controller
         }
         $this->requireWebMode("php artisan lasabro:plugin:remove {$id}" . ($purge ? ' --purge' : ''));
 
-        return $this->report(function () use ($id, $purge, $data) {
-            @set_time_limit(0);
-            $report = $this->installer->remove($this->plugins, $id, $purge, (bool) ($data['web'] ?? false));
-            AuditLogger::log('plugin.package_removed', null, [], ['plugin' => $id, 'purged' => $purge, 'ok' => $report->ok()]);
-
-            return $report;
-        });
+        return $this->start($request, 'remove', $id, ['purge' => $purge, 'web' => (bool) ($data['web'] ?? false)], 'plugin.package_removal_requested');
     }
 
+    /** The dependency audit (`composer audit` / `npm audit`) is queued like an install: its output arrives in the operation's log. */
     public function audit(Request $request): JsonResponse
     {
         $data = $request->validate(['manager' => ['required', 'in:composer,npm']]);
         $this->requireWebMode("php artisan lasabro:package:audit {$data['manager']}");
-        try {
-            @set_time_limit(0);
-            $result = $this->packages->audit($data['manager']);
-        } catch (PackageException $e) {
-            abort(422, $e->getMessage());
-        }
 
-        return response()->json(['ok' => $result->ok(), 'output' => $result->output]);
+        return $this->start($request, 'audit', $data['manager'], ['manager' => $data['manager']], 'plugin.package_audit_requested');
     }
 
     /** Package operations only run from the screen when the server allows it; otherwise the message names the command to run on the server instead. */
@@ -85,15 +70,25 @@ class PackageController extends Controller
         }
     }
 
-    /** @param callable():InstallReport $work */
-    private function report(callable $work): JsonResponse
+    /**
+     * Records the operation and hands it to the queue. The audit entry is written now, with the person who asked; how it ended is in the
+     * operation's log. Answers 202: the work has not run yet.
+     *
+     * @param array<string, mixed> $options
+     */
+    private function start(Request $request, string $kind, string $subject, array $options, string $auditAction): JsonResponse
     {
-        try {
-            $report = $work();
-        } catch (PackageException|PluginException $e) {
-            abort(422, $e->getMessage());
+        PluginOperation::unfinished()->where('created_at', '<', now()->subMinutes(PluginOperation::STALE_AFTER_MINUTES))->get()->each(function (PluginOperation $o) {
+            $o->append('✘ abandoned: no worker finished this operation');
+            $o->update(['status' => PluginOperation::FAILED, 'finished_at' => now()]);
+        });
+        if (PluginOperation::unfinished()->exists()) {
+            abort(409, __('plugins.operation_running'));
         }
+        $op = PluginOperation::create(['user_id' => $request->user()->id, 'kind' => $kind, 'subject' => $subject, 'options' => $options, 'status' => PluginOperation::QUEUED]);
+        AuditLogger::log($auditAction, null, [], ['operation' => $op->id, 'subject' => $subject] + $options);
+        RunPluginOperation::dispatch($op->id);
 
-        return response()->json(['ok' => $report->ok(), 'steps' => $report->steps()]);   // the operation ran: `ok` and the steps say how it went
+        return response()->json(['data' => OperationPresenter::row($op->fresh())], 202);
     }
 }

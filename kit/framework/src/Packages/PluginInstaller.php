@@ -20,9 +20,10 @@ final class PluginInstaller
     {
     }
 
-    public function install(string $package, bool $activate = false, bool $adopt = false, bool $web = false): InstallReport
+    /** @param ?\Closure $listener called as each step begins and ends (see InstallReport) */
+    public function install(string $package, bool $activate = false, bool $adopt = false, bool $web = false, ?\Closure $listener = null): InstallReport
     {
-        $report = new InstallReport();
+        $report = new InstallReport($listener);
         [$name] = $this->packages->parse(PackageManager::COMPOSER, $package);
         if (! $this->step($report, "composer require {$package}", fn () => $this->packages->add(PackageManager::COMPOSER, $package))) {
             return $report;
@@ -58,9 +59,9 @@ final class PluginInstaller
     }
 
     /** Deactivates (refused while another active plugin requires it), uninstalls, then removes the package. Data are deleted only with $purge. */
-    public function remove(PluginManager $plugins, string $id, bool $purge = false, bool $web = false): InstallReport
+    public function remove(PluginManager $plugins, string $id, bool $purge = false, bool $web = false, ?\Closure $listener = null): InstallReport
     {
-        $report = new InstallReport();
+        $report = new InstallReport($listener);
         $manifest = $plugins->manifest($id);
         try {
             $plugins->deactivate($id);
@@ -89,6 +90,7 @@ final class PluginInstaller
     /** @param callable():ProcessResult $work */
     private function step(InstallReport $report, string $label, callable $work): bool
     {
+        $report->begin($label);
         try {
             $r = $work();
         } catch (PackageException $e) {

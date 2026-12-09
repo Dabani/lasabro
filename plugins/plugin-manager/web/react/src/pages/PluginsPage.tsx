@@ -7,6 +7,7 @@ import { api } from '@lasabro/ui/api/client';
 import { useAuth } from '@lasabro/ui/auth/AuthContext';
 import { PageHeader } from '@lasabro/ui/components/PageHeader';
 import { toastError, toastOk } from '@lasabro/ui/lib/ui';
+import { OperationDrawer } from '../components/OperationDrawer';
 
 type State = 'active' | 'inactive' | 'not_installed' | 'provided';
 type ReqStatus = 'ok' | 'inactive' | 'missing' | 'version';
@@ -23,7 +24,6 @@ interface PluginRow {
   installed_at?: string | null; activated_at?: string | null;
 }
 interface Listing { data: PluginRow[]; meta: { packages: { mode: 'disabled' | 'cli' | 'web'; managers: string[] }; provided: Record<string, string> } }
-interface Step { label: string; ok: boolean; output: string }
 
 const STATE_COLOR: Record<State, string> = { active: 'green', inactive: 'gray', not_installed: 'orange', provided: 'blue' };
 const REQ_COLOR: Record<ReqStatus, string> = { ok: 'green', inactive: 'orange', missing: 'red', version: 'red' };
@@ -48,6 +48,7 @@ export function PluginsPage() {
   const [purge, setPurge] = useState(false);
   const [typed, setTyped] = useState('');
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [operationId, setOperationId] = useState<string | null>(null);   // the package operation whose log is shown
 
   const list = useQuery({ queryKey: ['plugins'], queryFn: async () => (await api.get<Listing>('/plugins')).data });
   const detail = useQuery({ queryKey: ['plugins', detailId], enabled: detailId !== null, queryFn: async () => (await api.get<{ data: PluginRow }>(`/plugins/${detailId}`)).data.data });
@@ -75,6 +76,11 @@ export function PluginsPage() {
       }
     },
     onSuccess: (data, p) => {
+      if (p.kind === 'remove') {   // removing the package runs in the background: follow its log
+        setOperationId((data as { data: { id: string } }).data.id);
+        close();
+        return;
+      }
       const key = { activate: 'plugins.done.activated', deactivate: 'plugins.done.deactivated', uninstall: 'plugins.done.uninstalled', remove: 'plugins.done.uninstalled' }[p.kind];
       done(key, p.row, (data as { warnings?: string[] } | undefined)?.warnings);
       close();
@@ -177,7 +183,7 @@ export function PluginsPage() {
         </Paper>
       )}
 
-      {packages && <PackagePanel mode={packages.mode} managers={packages.managers} canInstall={canInstall} onDone={() => void qc.invalidateQueries({ queryKey: ['plugins'] })} />}
+      {packages && <PackagePanel mode={packages.mode} managers={packages.managers} canInstall={canInstall} onStarted={setOperationId} />}
 
       <Drawer opened={detailId !== null} onClose={() => setDetailId(null)} position="right" size="lg" title={detail.data?.title ?? ''}>
         {detail.isLoading || !detail.data ? <Loader /> : (
@@ -213,6 +219,8 @@ export function PluginsPage() {
         )}
       </Drawer>
 
+      {operationId && <OperationDrawer id={operationId} onClose={() => setOperationId(null)} onFinished={() => { void qc.invalidateQueries({ queryKey: ['plugins'] }); }} />}
+
       {pending && (() => {
         const c = confirmText(pending);
         const needsPurge = pending.kind === 'uninstall' || pending.kind === 'remove';
@@ -236,22 +244,19 @@ export function PluginsPage() {
   );
 }
 
-function PackagePanel({ mode, managers, canInstall, onDone }: { mode: 'disabled' | 'cli' | 'web'; managers: string[]; canInstall: boolean; onDone: () => void }) {
+function PackagePanel({ mode, managers, canInstall, onStarted }: { mode: 'disabled' | 'cli' | 'web'; managers: string[]; canInstall: boolean; onStarted: (operationId: string) => void }) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [activate, setActivate] = useState(true);
   const [web, setWeb] = useState(false);
-  const [steps, setSteps] = useState<{ ok: boolean; steps: Step[] } | null>(null);
-  const [audit, setAudit] = useState<string | null>(null);
-
   const install = useMutation({
-    mutationFn: async () => (await api.post<{ ok: boolean; steps: Step[] }>('/plugins/packages/install', { package: name.trim(), activate, web })).data,
-    onSuccess: (d) => { setSteps(d); onDone(); },
+    mutationFn: async () => (await api.post<{ data: { id: string } }>('/plugins/packages/install', { package: name.trim(), activate, web })).data,
+    onSuccess: (d) => onStarted(d.data.id),
     onError: toastError,
   });
   const runAudit = useMutation({
-    mutationFn: async (manager: string) => (await api.post<{ ok: boolean; output: string }>('/plugins/packages/audit', { manager })).data,
-    onSuccess: (d) => setAudit(d.output),
+    mutationFn: async (manager: string) => (await api.post<{ data: { id: string } }>('/plugins/packages/audit', { manager })).data,
+    onSuccess: (d) => onStarted(d.data.id),
     onError: toastError,
   });
 
@@ -272,12 +277,6 @@ function PackagePanel({ mode, managers, canInstall, onDone }: { mode: 'disabled'
             <Button loading={install.isPending} disabled={name.trim() === ''} onClick={() => install.mutate()}>{t('plugins.packages.install')}</Button>
             {managers.map((m) => <Button key={m} variant="default" loading={runAudit.isPending && runAudit.variables === m} onClick={() => runAudit.mutate(m)}>{t('plugins.packages.audit', { manager: m })}</Button>)}
           </Group>
-          {steps && (
-            <Alert color={steps.ok ? 'green' : 'red'} title={steps.ok ? t('plugins.packages.result_ok') : t('plugins.packages.result_failed')}>
-              <List size="sm" spacing={2}>{steps.steps.map((s, i) => <List.Item key={i}><Code>{s.label}</Code> {s.ok ? 'OK' : 'FAILED'}{!s.ok && s.output ? <Code block mt={4}>{s.output}</Code> : null}</List.Item>)}</List>
-            </Alert>
-          )}
-          {audit !== null && <Code block>{audit || 'OK'}</Code>}
         </Stack>
       )}
     </Paper>

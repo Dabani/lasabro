@@ -2,6 +2,17 @@
 type D = Record<string, string>;
 
 const en: D = {
+  'plugins.operation.kind.audit': 'Audit',
+  'plugins.operation.title': 'Package operation',
+  'plugins.operation.status.queued': 'Waiting for a worker',
+  'plugins.operation.status.running': 'Running',
+  'plugins.operation.status.succeeded': 'Finished',
+  'plugins.operation.status.failed': 'Failed',
+  'plugins.operation.kind.install': 'Install',
+  'plugins.operation.kind.remove': 'Remove',
+  'plugins.operation.no_worker': 'Nothing has started. A queue worker must be running on the server:',
+  'plugins.operation.log': 'Log',
+  'plugins.operation.close': 'Close',
   'menu.admin.plugins': 'Plugins',
   'plugins.title': 'Plugins',
   'plugins.subtitle': 'The modules of this installation. Switching a plugin off hides its menu and unloads its routes; its data are kept.',
@@ -67,11 +78,20 @@ const en: D = {
   'plugins.packages.web': 'Also add the web package',
   'plugins.packages.install': 'Install package',
   'plugins.packages.audit': 'Audit {{manager}}',
-  'plugins.packages.result_ok': 'Done',
-  'plugins.packages.result_failed': 'Stopped at the first failing step',
 };
 
 const fr: D = {
+  'plugins.operation.kind.audit': 'Audit',
+  'plugins.operation.title': 'Opération sur un paquet',
+  'plugins.operation.status.queued': 'En attente d’un worker',
+  'plugins.operation.status.running': 'En cours',
+  'plugins.operation.status.succeeded': 'Terminée',
+  'plugins.operation.status.failed': 'Échec',
+  'plugins.operation.kind.install': 'Installation',
+  'plugins.operation.kind.remove': 'Retrait',
+  'plugins.operation.no_worker': 'Rien n’a démarré. Un worker de file d’attente doit tourner sur le serveur :',
+  'plugins.operation.log': 'Journal',
+  'plugins.operation.close': 'Fermer',
   'menu.admin.plugins': 'Extensions',
   'plugins.title': 'Extensions',
   'plugins.subtitle': 'Les modules de cette installation. Désactiver une extension masque son menu et décharge ses routes ; ses données sont conservées.',
@@ -137,11 +157,20 @@ const fr: D = {
   'plugins.packages.web': 'Ajouter aussi le paquet web',
   'plugins.packages.install': 'Installer le paquet',
   'plugins.packages.audit': 'Auditer {{manager}}',
-  'plugins.packages.result_ok': 'Terminé',
-  'plugins.packages.result_failed': 'Arrêté à la première étape en échec',
 };
 
 const rw: D = {
+  'plugins.operation.kind.audit': 'Igenzura',
+  'plugins.operation.title': 'Igikorwa kuri paki',
+  'plugins.operation.status.queued': 'Gitegereje worker',
+  'plugins.operation.status.running': 'Kirimo gukora',
+  'plugins.operation.status.succeeded': 'Cyarangiye',
+  'plugins.operation.status.failed': 'Cyanze',
+  'plugins.operation.kind.install': 'Gushyiraho',
+  'plugins.operation.kind.remove': 'Gukuraho',
+  'plugins.operation.no_worker': 'Nta kintu cyatangiye. Worker y’umurongo igomba kuba ikora kuri seriveri:',
+  'plugins.operation.log': 'Inyandiko',
+  'plugins.operation.close': 'Funga',
   'menu.admin.plugins': 'Ibyongerwaho',
   'plugins.title': 'Ibyongerwaho',
   'plugins.subtitle': 'Ibice bigize iyi sisitemu. Guhagarika igice bihisha menu yacyo; amakuru yacyo arabikwa.',
@@ -207,11 +236,20 @@ const rw: D = {
   'plugins.packages.web': 'Shyiraho kandi paki ya web',
   'plugins.packages.install': 'Shyiraho paki',
   'plugins.packages.audit': 'Genzura {{manager}}',
-  'plugins.packages.result_ok': 'Byarangiye',
-  'plugins.packages.result_failed': 'Byahagaze ku ntambwe ya mbere yananiranye',
 };
 
 const sw: D = {
+  'plugins.operation.kind.audit': 'Ukaguzi',
+  'plugins.operation.title': 'Operesheni ya kifurushi',
+  'plugins.operation.status.queued': 'Inasubiri worker',
+  'plugins.operation.status.running': 'Inaendelea',
+  'plugins.operation.status.succeeded': 'Imekamilika',
+  'plugins.operation.status.failed': 'Imeshindwa',
+  'plugins.operation.kind.install': 'Sakinisha',
+  'plugins.operation.kind.remove': 'Ondoa',
+  'plugins.operation.no_worker': 'Hakuna kilichoanza. Worker wa foleni lazima awe anafanya kazi kwenye seva:',
+  'plugins.operation.log': 'Kumbukumbu',
+  'plugins.operation.close': 'Funga',
   'menu.admin.plugins': 'Programu-jalizi',
   'plugins.title': 'Programu-jalizi',
   'plugins.subtitle': 'Moduli za usakinishaji huu. Kuzima programu-jalizi huficha menyu yake; data yake huhifadhiwa.',
@@ -277,8 +315,6 @@ const sw: D = {
   'plugins.packages.web': 'Ongeza pia kifurushi cha wavuti',
   'plugins.packages.install': 'Sakinisha kifurushi',
   'plugins.packages.audit': 'Kagua {{manager}}',
-  'plugins.packages.result_ok': 'Imekamilika',
-  'plugins.packages.result_failed': 'Imesimama kwenye hatua ya kwanza iliyoshindwa',
 };
 
 export default { en, fr, rw, sw };

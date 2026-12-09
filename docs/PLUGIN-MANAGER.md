@@ -27,13 +27,22 @@ Activation offers "with dependencies", deactivation offers "with dependents"; de
 | Setting | Meaning |
 |---|---|
 | `LASABRO_PACKAGE_MANAGER` = `cli` (default) | package operations only on the command line; the screen shows the command to run on the server |
-| `web` | the screen may run composer/npm too (argument arrays, no shell, allow-listed vendors, time limit, audit-logged). Use only with a deployment pipeline that justifies it |
+| `web` | the screen may run composer/npm too (argument arrays, no shell, allow-listed vendors, time limit, audit-logged), **as a queued job** (see below). Use only with a deployment pipeline that justifies it |
 | `disabled` | nothing runs, the command line included |
 | `LASABRO_WEB_PATH` | folder of the web application for npm operations (`../web` in the monorepo) |
 | `LASABRO_PACKAGE_THIRD_PARTY` | `true` accepts packages outside `lasabro/*` and `@lasabro/*` (off by default) |
 | `LASABRO_COMPOSER_BIN`, `LASABRO_NPM_BIN` | paths of the binaries when they are not on the PATH of the web server user |
 
-Running composer from a web request needs a writable `vendor/` and `composer.json`, a long PHP time limit and a user with network access: usually a sign it should be a deployment step instead.
+Running composer from the screen needs a writable `vendor/` and `composer.json`, a user with network access and a long time limit: usually a sign it should be a deployment step instead.
+
+### Package operations from the screen (web mode)
+Installing or removing a package takes minutes, so it never runs inside the web request:
+1. `POST /plugins/packages/install` and `POST /plugins/{id}/remove` check the permission `plugins.install`, the vendor allow-list and the confirmation, record an **operation** (`lasabro_plugin_operations`), write the audit entry (`plugin.package_requested`, `plugin.package_removal_requested`, with the person and the operation) and answer **202** with the operation.
+2. A **queue worker** runs it (`php artisan queue:work`; the default `QUEUE_CONNECTION=database` needs one). Each step is written to the operation's log as it begins and ends (`▶ composer require ...`, `✔ ...`, `✘ ...` with the output of a failed step). With `QUEUE_CONNECTION=sync` it runs at once inside the request: fine for a test, not for production.
+3. The screen opens a drawer that polls `GET /plugins/operations/{id}?after=N` once a second and shows only the new lines; `GET /plugins/operations` lists the last 20.
+4. **One operation at a time**: starting a second one answers 409. An operation that has not finished after two hours is closed as failed (the worker died) and no longer blocks. Starting operations is limited to **6 requests a minute per person**.
+5. If nothing starts within a few seconds the drawer tells you that a queue worker must be running.
+The command line (`lasabro:plugin:require` / `remove`) is unchanged and runs in the foreground.
 
 ## Existing installation
 After `composer update` and `php artisan migrate`:

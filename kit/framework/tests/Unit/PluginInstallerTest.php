@@ -139,4 +139,32 @@ class PluginInstallerTest extends TestCase
         $this->assertSame([], $runner->calls);
         $this->assertTrue($states->states['Lasabro.Hr']->active);
     }
+
+    public function test_a_listener_hears_every_step_begin_and_end_in_order(): void
+    {
+        $events = [];
+        $report = $this->installer(new ScriptedRunner(), self::HR)->install('lasabro/hr', activate: true, listener: function (array $e) use (&$events) { $events[] = $e['event'] . ' ' . $e['label']; });
+        $this->assertTrue($report->ok());
+        $this->assertSame('begin composer require lasabro/hr', $events[0]);
+        $this->assertSame('end composer require lasabro/hr', $events[1]);
+        $this->assertSame('begin php artisan migrate --force', $events[2]);
+        $this->assertSame('end Lasabro.Hr installed and activated', end($events));
+    }
+
+    public function test_a_failing_step_is_heard_as_failed_and_nothing_follows(): void
+    {
+        $events = [];
+        $this->installer(new ScriptedRunner(['migrate' => 1]), self::HR)->install('lasabro/hr', listener: function (array $e) use (&$events) { $events[] = $e; });
+        $last = end($events);
+        $this->assertSame('end', $last['event']);
+        $this->assertFalse($last['ok']);
+        $this->assertSame('boom: migrate', $last['output']);
+    }
+
+    public function test_a_listener_that_throws_never_stops_the_operation(): void
+    {
+        $report = $this->installer(new ScriptedRunner(), self::HR)->install('lasabro/hr', activate: true, listener: function () { throw new \RuntimeException('log store is down'); });
+        $this->assertTrue($report->ok());
+        $this->assertCount(5, $report->steps());
+    }
 }
