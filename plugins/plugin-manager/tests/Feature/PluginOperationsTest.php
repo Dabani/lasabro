@@ -44,7 +44,7 @@ class PluginOperationsTest extends TestCase
                 return new ProcessResult(0, 'ok');
             }
         };
-        config(['lasabro.packages' => ['mode' => 'web', 'allowed_vendors' => ['lasabro', '@lasabro'], 'allow_third_party' => false, 'timeout' => 30]]);
+        config(['lasabro.packages' => ['mode' => 'web', 'allowed_vendors' => ['lasabro', '@lasabro'], 'allow_third_party' => false, 'timeout' => 30, 'web_path' => '../web']]);
         $this->app->instance(ProcessRunner::class, $this->runner);
         $this->app->forgetInstance(PackageManager::class);
         $this->app->forgetInstance(PluginInstaller::class);
@@ -130,7 +130,7 @@ class PluginOperationsTest extends TestCase
     {
         Sanctum::actingAs($this->makeUser('admin'));
         for ($i = 0; $i < 6; $i++) {
-            $this->install('lasabro/p'.$i)->assertStatus(202);
+            $this->install('lasabro/p' . $i)->assertStatus(202);
         }
         $this->install('lasabro/p7')->assertStatus(429);
     }

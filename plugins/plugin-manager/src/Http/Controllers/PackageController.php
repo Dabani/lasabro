@@ -79,7 +79,7 @@ class PackageController extends Controller
     private function start(Request $request, string $kind, string $subject, array $options, string $auditAction): JsonResponse
     {
         PluginOperation::unfinished()->where('created_at', '<', now()->subMinutes(PluginOperation::STALE_AFTER_MINUTES))->get()->each(function (PluginOperation $o) {
-            $o->append('✘ abandoned: no worker finished this operation');
+            $o->appendLog('✘ abandoned: no worker finished this operation');
             $o->update(['status' => PluginOperation::FAILED, 'finished_at' => now()]);
         });
         if (PluginOperation::unfinished()->exists()) {

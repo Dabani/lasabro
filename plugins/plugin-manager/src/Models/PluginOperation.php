@@ -48,15 +48,15 @@ class PluginOperation extends Model
     }
 
     /** Adds lines to the log, never growing it beyond ~200 KB. */
-    public function append(string ...$lines): void
+    public function appendLog(string ...$lines): void
     {
         $log = (string) $this->log;
         foreach ($lines as $line) {
             if (strlen($log) > 200_000) {
-                $log .= ($log === '' ? '' : "\n").'… the rest of the log was cut';
+                $log .= ($log === '' ? '' : "\n") . '… the rest of the log was cut';
                 break;
             }
-            $log .= ($log === '' ? '' : "\n").$line;
+            $log .= ($log === '' ? '' : "\n") . $line;
         }
         $this->log = $log;
         $this->save();

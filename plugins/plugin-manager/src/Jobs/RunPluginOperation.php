@@ -42,7 +42,7 @@ class RunPluginOperation implements ShouldQueue
         $o = $op->options ?? [];
         $listener = function (array $e) use ($op): void {
             if ($e['event'] === 'begin') {
-                $op->append('▶ '.$e['label']);
+                $op->appendLog('▶ '.$e['label']);
 
                 return;
             }
@@ -53,7 +53,7 @@ class RunPluginOperation implements ShouldQueue
                     $lines[] = '    '.rtrim($l);
                 }
             }
-            $op->append(...$lines);
+            $op->appendLog(...$lines);
         };
         try {
             @set_time_limit(0);
@@ -68,7 +68,7 @@ class RunPluginOperation implements ShouldQueue
                 : $installer->install($op->subject, (bool) ($o['activate'] ?? false), (bool) ($o['adopt'] ?? false), (bool) ($o['web'] ?? false), $listener);
             $this->finish($op, $report->ok());
         } catch (PackageException|PluginException $e) {
-            $op->append('✘ '.$e->getMessage());
+            $op->appendLog('✘ '.$e->getMessage());
             $this->finish($op, false);
         }
     }
@@ -76,11 +76,11 @@ class RunPluginOperation implements ShouldQueue
     /** `composer audit` / `npm audit`: the whole output goes to the log; a non-zero exit means vulnerabilities were reported. */
     private function audit(PluginOperation $op, PackageManager $packages): void
     {
-        $op->append('▶ '.$op->subject.' audit');
+        $op->appendLog('▶ '.$op->subject.' audit');
         $result = $packages->audit($op->subject);
         $output = trim($result->output);
-        $op->append(...array_map(fn (string $l) => '    '.rtrim($l), $output === '' ? ['(no output)'] : explode("\n", substr($output, -8000))));
-        $op->append($result->ok() ? '✔ no known vulnerability' : '✘ the audit reported problems');
+        $op->appendLog(...array_map(fn (string $l) => '    '.rtrim($l), $output === '' ? ['(no output)'] : explode("\n", substr($output, -8000))));
+        $op->appendLog($result->ok() ? '✔ no known vulnerability' : '✘ the audit reported problems');
         $this->finish($op, $result->ok());
     }
 
@@ -88,14 +88,14 @@ class RunPluginOperation implements ShouldQueue
     {
         $op = PluginOperation::find($this->operationId);
         if ($op !== null && ! $op->isFinished()) {
-            $op->append('✘ '.$e->getMessage());
+            $op->appendLog('✘ '.$e->getMessage());
             $this->finish($op, false);
         }
     }
 
     private function finish(PluginOperation $op, bool $ok): void
     {
-        $op->append($ok ? 'Finished: ok' : 'Finished with errors');
+        $op->appendLog($ok ? 'Finished: ok' : 'Finished with errors');
         $op->update(['status' => $ok ? PluginOperation::SUCCEEDED : PluginOperation::FAILED, 'finished_at' => now()]);
     }
 }
