@@ -33,7 +33,7 @@ class LeaveController extends Controller
     private function org(): string { return $this->ctx()->organizationId(); }
     private function me(Request $r): ?Employee { return Employee::where('user_id', $r->user()->id)->first(); }
     private function visibleIds(Request $r) { return Employee::query()->visibleTo($r->user())->select('hr_employees.id'); }
-    private function today(): string { return (new \DateTimeImmutable('now', new \DateTimeZone(AttendanceService::tz($this->org()))))->format('Y-m-d'); }
+    private function today(): string { return \Illuminate\Support\Carbon::now(AttendanceService::tz($this->org()))->format('Y-m-d'); }
     private function sees(): bool { return $this->ctx()->can('hr.leave.view') || $this->ctx()->can('hr.leave.manage'); }
 
     private function typeRule(): array

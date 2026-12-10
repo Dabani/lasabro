@@ -18,7 +18,8 @@
         "psr-4": { "Lasabro\\Framework\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "Lasabro\\Framework\\Tests\\": "tests/" }
+        "psr-4": { "Lasabro\\Framework\\Tests\\": "tests/" },
+        "files": [ "tests/Support/Fakes.php" ]
     },
     "extra": {
         "branch-alias": { "dev-main": "1.x-dev" },

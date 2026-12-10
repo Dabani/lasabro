@@ -30,7 +30,7 @@ class LeaveRequestService
     ) {}
 
     private function status(string $code): string { return Lookup::id('leave_request_status', $code); }
-    private function today(string $org): string { return (new \DateTimeImmutable('now', new \DateTimeZone(AttendanceService::tz($org))))->format('Y-m-d'); }
+    private function today(string $org): string { return \Illuminate\Support\Carbon::now(AttendanceService::tz($org))->format('Y-m-d'); }
 
     public function settingFor(string $org, string $typeId): LeaveTypeSetting
     {
