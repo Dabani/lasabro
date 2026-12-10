@@ -1,0 +1,2 @@
+# API the dev server proxies /api, /sanctum and /broadcasting to
+VITE_API_URL=https://api.{{edition_domain}}

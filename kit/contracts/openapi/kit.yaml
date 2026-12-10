@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: LASABRO kit manifest
+  version: 1.0.0
+  description: The boot contract between a LASABRO API and any frontend. Everything else is described by each plugin's own API reference.
+paths:
+  /api/v1/kit/manifest:
+    get:
+      summary: Edition, theme and active plugins
+      description: Public (throttled to 60 requests a minute). Menu and permissions of the signed-in person come from the authenticated endpoints.
+      responses:
+        '200':
+          description: The manifest
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Manifest' }
+components:
+  schemas:
+    Manifest:
+      type: object
+      required: [edition, theme, plugins]
+      properties:
+        edition:
+          type: object
+          required: [id, name]
+          properties: { id: { type: string }, name: { type: string } }
+        theme:
+          type: object
+          required: [preset, overrides]
+          properties:
+            preset: { type: string }
+            overrides: { $ref: 'https://lasabro.org/schemas/theme-tokens-1.json' }
+        plugins:
+          type: array
+          items:
+            type: object
+            required: [id, version]
+            properties:
+              id: { type: string, examples: ['Lasabro.Hr'] }
+              version: { type: string }
+              title: { type: string }
+              frontends: { type: object, additionalProperties: { type: string } }

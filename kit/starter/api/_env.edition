@@ -1,0 +1,13 @@
+
+# LASABRO edition
+LASABRO_EDITION={{edition_id}}
+LASABRO_EDITION_NAME="{{edition_name}}"
+LASABRO_THEME_PRESET=lasabro
+# Package operations from the Plugin Manager screen: disabled | cli | web (web needs `php artisan queue:work` running)
+LASABRO_PACKAGE_MANAGER=cli
+LASABRO_WEB_PATH=../web
+QUEUE_CONNECTION=database
+# First administrator, created by `php artisan db:seed`
+LASABRO_ORG_NAME="{{edition_name}}"
+LASABRO_ADMIN_EMAIL=admin@{{edition_domain}}
+LASABRO_ADMIN_PASSWORD=

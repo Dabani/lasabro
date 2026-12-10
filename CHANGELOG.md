@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - Unreleased
+
+First stable release: the startup kit, 22 plugins and the Enterprise edition.
+
+### Added
+- **Startup kit**: `lasabro/framework` (plugin discovery, dependency resolution, activation, migrations, seeders, resource declarations, package manager) and the web kit (`@lasabro/kit`, `@lasabro/kit-react`, `@lasabro/ui`).
+- **22 plugins**, each a Composer package with an optional React screen package: core, plugin-manager, approvals, rules, files, hr, attendance, leave, payroll, recruitment, projects, time-tracking, trips, procurement, billing, clients, meetings, portal, reports, service-desk, archive, compliance.
+- **Plugin Manager**: install, remove and audit packages from the screen. In `web` mode these run as queued jobs with a streamed log, one at a time, rate-limited.
+- **Four languages** (English, French, Kinyarwanda, Swahili) loaded per plugin and per language.
+- **Starter kit**: `php artisan lasabro:edition:new` and `npm create lasabro` create a new edition (API + web) with the plugins you choose and their requirements.
+- **Contracts** (`kit/contracts`): JSON Schemas for the plugin manifest and the theme tokens, and the OpenAPI description of `GET /api/v1/kit/manifest`; checked in CI.
+- **Release pipeline**: split every Composer package into a read-only repository, publish the npm packages in dependency order, GitHub release from this file.
+
+### Fixed
+- Dashboard "Latest activity" no longer shows raw audit codes such as `profile.updated`: they are described in the language of the person (`activityLabel`, `activity.*` texts). `node kit/tools/audit-actions.mjs` lists any code that still lacks words.
+
+### Changed
+- Repository clean-up: patch notes of earlier bundles removed from the root, the Enterprise API README rewritten, history comments scheduled for removal with `kit/tools/clean_history_comments.py`.

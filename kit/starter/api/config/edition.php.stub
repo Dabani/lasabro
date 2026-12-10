@@ -1,0 +1,8 @@
+<?php
+
+return [
+    // Read by database/seeders/EditionSeeder.php (config, not env(), so the seeder also works with a cached configuration).
+    'organization_name' => env('LASABRO_ORG_NAME', '{{edition_name}}'),
+    'admin_email' => env('LASABRO_ADMIN_EMAIL', 'admin@{{edition_domain}}'),
+    'admin_password' => env('LASABRO_ADMIN_PASSWORD'),
+];

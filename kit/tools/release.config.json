@@ -1,0 +1,7 @@
+{
+  "github": { "owner": "Dabani", "repoPrefix": "lasabro-" },
+  "composer": { "kit/framework": "framework" },
+  "composerPlugins": "plugins/*",
+  "npm": ["kit/web-core", "kit/web-react", "kit/ui", "plugins/*/web/react", "kit/create-lasabro"],
+  "branch": "main"
+}

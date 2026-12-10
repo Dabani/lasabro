@@ -35,3 +35,44 @@ jobs:
         with: { php-version: '8.4', coverage: none }
       - run: composer install --no-interaction --prefer-dist
       - run: vendor/bin/phpunit
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node kit/tools/check-contracts.mjs
+      - run: node kit/tools/audit-actions.mjs --check
+      - run: node kit/tools/build-starter.mjs --check
+      - run: node kit/tools/release.mjs plan
+      - run: node --test kit/tools/tests/*.test.mjs
+      - run: node --test kit/create-lasabro/tests/*.test.mjs
+  composer-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none }
+      - run: composer validate --strict --no-check-publish
+      - run: php kit/tools/validate-composer.php
+  starter-smoke:
+    runs-on: ubuntu-latest
+    needs: [contracts]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', extensions: mbstring, xml, curl, zip, gd, intl, bcmath, pdo_sqlite, coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Create an edition from this checkout (Laravel skeleton + monorepo packages)
+        run: node kit/create-lasabro/bin/create-lasabro.mjs editions/ci-edition --name "CI Edition" --plugins hr --monorepo .
+      - name: It boots, activates its plugins and seeds an administrator
+        working-directory: editions/ci-edition/api
+        run: |
+          composer update --no-interaction --prefer-dist
+          cp .env.example .env && php artisan key:generate
+          sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env && touch database/database.sqlite
+          php artisan migrate --force
+          php artisan lasabro:plugin:activate --all
+          LASABRO_ADMIN_PASSWORD=Smoke-test-123 php artisan db:seed --class=EditionSeeder --force
+          php artisan lasabro:plugin:list

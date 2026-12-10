@@ -1,0 +1,34 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { composerPackages, npmPackages, problems, publishOrder, setVersion } from '../release.mjs';
+
+test('the real repository has an acyclic publish order, dependencies first', () => {
+  const order = publishOrder(npmPackages()).map((p) => p.name);
+  assert.ok(order.indexOf('@lasabro/kit') < order.indexOf('@lasabro/kit-react'));
+  assert.ok(order.indexOf('@lasabro/ui') < order.indexOf('@lasabro/hr-react'));
+  assert.equal(order.at(-1), 'create-lasabro');
+});
+test('every plugin and the framework are split', () => {
+  const names = composerPackages().map((c) => c.name);
+  assert.ok(names.includes('lasabro/framework') && names.includes('lasabro/core') && names.includes('lasabro/payroll'));
+});
+test('a cycle is reported', () => {
+  assert.throws(() => publishOrder([{ name: 'a', deps: { b: '*' } }, { name: 'b', deps: { a: '*' } }]), /cycle/);
+});
+test('set-version rewrites versions and internal ranges only', () => {
+  const root = mkdtempSync(join(tmpdir(), 'rel-'));
+  mkdirSync(join(root, 'kit/tools'), { recursive: true });
+  cpSync(new URL('../release.config.json', import.meta.url), join(root, 'kit/tools/release.config.json'));
+  for (const [dir, name, deps] of [['kit/web-core', '@lasabro/kit', {}], ['kit/ui', '@lasabro/ui', { '@lasabro/kit': '*', react: '^19.0.0' }]]) {
+    mkdirSync(join(root, dir), { recursive: true });
+    writeFileSync(join(root, dir, 'package.json'), JSON.stringify({ name, version: '0.1.0', dependencies: deps }));
+  }
+  assert.equal(setVersion(root, '1.0.0'), 2);
+  const ui = JSON.parse(readFileSync(join(root, 'kit/ui/package.json'), 'utf8'));
+  assert.equal(ui.version, '1.0.0'); assert.equal(ui.dependencies['@lasabro/kit'], '^1.0.0'); assert.equal(ui.dependencies.react, '^19.0.0');
+  assert.deepEqual(problems(root), []);
+  assert.throws(() => setVersion(root, 'one'), /version must/);
+});

@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "description": "Template of a LASABRO edition. starter.json is generated from this file and the plugin manifests by kit/tools/build-starter.mjs.",
+  "tokens": [
+    "edition_name",
+    "edition_id",
+    "edition_domain",
+    "package_name",
+    "primary",
+    "secondary",
+    "year"
+  ],
+  "defaults": {
+    "primary": "#177306",
+    "secondary": "#731706"
+  },
+  "plugins": {
+    "default": [
+      "core",
+      "plugin-manager"
+    ],
+    "catalogue": {
+      "approvals": {
+        "id": "Lasabro.Approvals",
+        "title": "Approvals",
+        "tier": "platform",
+        "composer": "lasabro/approvals",
+        "npm": "@lasabro/approvals-react",
+        "requires": [
+          "core"
+        ]
+      },
+      "archive": {
+        "id": "Lasabro.Archive",
+        "title": "Archive and records",
+        "tier": "domain",
+        "composer": "lasabro/archive",
+        "npm": "@lasabro/archive-react",
+        "requires": [
+          "core",
+          "files",
+          "compliance"
+        ]
+      },
+      "attendance": {
+        "id": "Lasabro.Attendance",
+        "title": "Attendance",
+        "tier": "domain",
+        "composer": "lasabro/attendance",
+        "npm": "@lasabro/attendance-react",
+        "requires": [
+          "core",
+          "approvals",
+          "hr"
+        ]
+      },
+      "billing": {
+        "id": "Lasabro.Billing",
+        "title": "Billing",
+        "tier": "domain",
+        "composer": "lasabro/billing",
+        "npm": "@lasabro/billing-react",
+        "requires": [
+          "core",
+          "approvals",
+          "clients",
+          "rules",
+          "projects",
+          "time-tracking",
+          "hr"
+        ]
+      },
+      "clients": {
+        "id": "Lasabro.Clients",
+        "title": "Clients",
+        "tier": "platform",
+        "composer": "lasabro/clients",
+        "npm": "@lasabro/clients-react",
+        "requires": [
+          "core"
+        ]
+      },
+      "compliance": {
+        "id": "Lasabro.Compliance",
+        "title": "Compliance",
+        "tier": "domain",
+        "composer": "lasabro/compliance",
+        "npm": "@lasabro/compliance-react",
+        "requires": [
+          "core",
+          "files"
+        ]
+      },
+      "core": {
+        "id": "Lasabro.Core",
+        "title": "Core",
+        "tier": "platform",
+        "composer": "lasabro/core",
+        "npm": "@lasabro/core-react",
+        "requires": []
+      },
+      "files": {
+        "id": "Lasabro.Files",
+        "title": "Controlled files",
+        "tier": "platform",
+        "composer": "lasabro/files",
+        "npm": "@lasabro/files-react",
+        "requires": [
+          "core"
+        ]
+      },
+      "hr": {
+        "id": "Lasabro.Hr",
+        "title": "Human resources",
+        "tier": "domain",
+        "composer": "lasabro/hr",
+        "npm": "@lasabro/hr-react",
+        "requires": [
+          "core",
+          "approvals"
+        ]
+      },
+      "leave": {
+        "id": "Lasabro.Leave",
+        "title": "Leave",
+        "tier": "domain",
+        "composer": "lasabro/leave",
+        "npm": "@lasabro/leave-react",
+        "requires": [
+          "core",
+          "approvals",
+          "rules",
+          "files",
+          "hr",
+          "attendance"
+        ]
+      },
+      "meetings": {
+        "id": "Lasabro.Meetings",
+        "title": "Meetings and events",
+        "tier": "domain",
+        "composer": "lasabro/meetings",
+        "npm": "@lasabro/meetings-react",
+        "requires": [
+          "core",
+          "approvals",
+          "files",
+          "hr",
+          "projects",
+          "compliance",
+          "attendance"
+        ]
+      },
+      "payroll": {
+        "id": "Lasabro.Payroll",
+        "title": "Payroll",
+        "tier": "domain",
+        "composer": "lasabro/payroll",
+        "npm": "@lasabro/payroll-react",
+        "requires": [
+          "core",
+          "attendance",
+          "hr"
+        ]
+      },
+      "plugin-manager": {
+        "id": "Lasabro.PluginManager",
+        "title": "Plugin Manager",
+        "tier": "platform",
+        "composer": "lasabro/plugin-manager",
+        "npm": "@lasabro/plugin-manager-react",
+        "requires": [
+          "core"
+        ]
+      },
+      "portal": {
+        "id": "Lasabro.Portal",
+        "title": "Client portal",
+        "tier": "domain",
+        "composer": "lasabro/portal",
+        "npm": "@lasabro/portal-react",
+        "requires": [
+          "core",
+          "clients",
+          "files",
+          "billing",
+          "projects",
+          "hr"
+        ]
+      },
+      "procurement": {
+        "id": "Lasabro.Procurement",
+        "title": "Procurement",
+        "tier": "domain",
+        "composer": "lasabro/procurement",
+        "npm": "@lasabro/procurement-react",
+        "requires": [
+          "core",
+          "approvals",
+          "rules",
+          "files",
+          "projects",
+          "attendance"
+        ]
+      },
+      "projects": {
+        "id": "Lasabro.Projects",
+        "title": "Projects",
+        "tier": "domain",
+        "composer": "lasabro/projects",
+        "npm": "@lasabro/projects-react",
+        "requires": [
+          "core",
+          "approvals",
+          "clients",
+          "files"
+        ]
+      },
+      "recruitment": {
+        "id": "Lasabro.Recruitment",
+        "title": "Recruitment",
+        "tier": "domain",
+        "composer": "lasabro/recruitment",
+        "npm": "@lasabro/recruitment-react",
+        "requires": [
+          "core",
+          "approvals",
+          "hr"
+        ]
+      },
+      "reports": {
+        "id": "Lasabro.Reports",
+        "title": "Reports",
+        "tier": "platform",
+        "composer": "lasabro/reports",
+        "npm": "@lasabro/reports-react",
+        "requires": [
+          "core"
+        ]
+      },
+      "rules": {
+        "id": "Lasabro.Rules",
+        "title": "Rules and legal parameters",
+        "tier": "platform",
+        "composer": "lasabro/rules",
+        "npm": "@lasabro/rules-react",
+        "requires": [
+          "core",
+          "approvals"
+        ]
+      },
+      "service-desk": {
+        "id": "Lasabro.ServiceDesk",
+        "title": "Service desk and IT operations",
+        "tier": "domain",
+        "composer": "lasabro/service-desk",
+        "npm": "@lasabro/service-desk-react",
+        "requires": [
+          "core",
+          "files"
+        ]
+      },
+      "time-tracking": {
+        "id": "Lasabro.TimeTracking",
+        "title": "Time tracking",
+        "tier": "domain",
+        "composer": "lasabro/time-tracking",
+        "npm": "@lasabro/time-tracking-react",
+        "requires": [
+          "core",
+          "approvals",
+          "hr",
+          "projects"
+        ]
+      },
+      "trips": {
+        "id": "Lasabro.Trips",
+        "title": "Business trips",
+        "tier": "domain",
+        "composer": "lasabro/trips",
+        "npm": "@lasabro/trips-react",
+        "requires": [
+          "core",
+          "approvals",
+          "rules",
+          "files",
+          "hr",
+          "attendance",
+          "projects"
+        ]
+      }
+    }
+  },
+  "skeleton": {
+    "composer": "laravel/laravel",
+    "constraint": "^13.0"
+  }
+}

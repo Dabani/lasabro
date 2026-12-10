@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lasabro.org/schemas/theme-tokens-1.json",
+  "title": "LASABRO theme tokens",
+  "description": "Served by GET /api/v1/kit/manifest under theme.overrides (any subset) and defined in full by each preset. Mirrors ThemeTokens in @lasabro/kit.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "secondary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "fontFamily": { "type": "string", "minLength": 1 },
+    "radius": { "enum": ["xs", "sm", "md", "lg", "xl"] },
+    "layout": { "type": "string", "minLength": 1 },
+    "navbarWidth": { "type": "integer", "minimum": 200, "maximum": 400 },
+    "headerHeight": { "type": "integer", "minimum": 40, "maximum": 100 }
+  }
+}

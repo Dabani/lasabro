@@ -1,0 +1,51 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+use Lasabro\Core\Models\Language;
+use Lasabro\Core\Models\Membership;
+use Lasabro\Core\Models\Organization;
+use Lasabro\Core\Models\Permission;
+use Lasabro\Core\Models\Role;
+use Lasabro\Core\Models\User;
+use Lasabro\Core\Support\Lookup;
+
+/**
+ * First organization and administrator of {{edition_name}}. Run it AFTER `php artisan lasabro:plugin:activate --all`, which seeds the
+ * lookups, permissions and menus each plugin needs; the administrator role then receives every permission that exists.
+ * Safe to run again: it only creates what is missing and re-syncs the administrator's permissions.
+ */
+class EditionSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $org = Organization::firstOrCreate(['slug' => '{{edition_id}}'], [
+            'name' => config('edition.organization_name'),
+            'status_id' => Lookup::id('organization_status', 'active'),
+            'default_language_id' => Language::where('code', 'en')->value('id'),
+        ]);
+
+        $admin = Role::withoutGlobalScopes()->firstOrCreate(
+            ['organization_id' => $org->id, 'code' => 'admin'],
+            ['name' => 'Administrator', 'level' => 100, 'color' => 'blue', 'is_system' => true, 'is_active' => true]
+        );
+        $admin->permissions()->sync(Permission::pluck('id')->all());
+
+        $password = config('edition.admin_password') ?: Str::random(16);
+        $user = User::firstOrCreate(['email' => config('edition.admin_email')], [
+            'name' => 'System Administrator', 'password' => $password, 'email_verified_at' => now(),
+            'status_id' => Lookup::id('user_status', 'active'),
+            'language_id' => Language::where('code', 'en')->value('id'),
+        ]);
+        $membership = Membership::firstOrCreate(['organization_id' => $org->id, 'user_id' => $user->id], [
+            'status_id' => Lookup::id('membership_status', 'active'), 'is_default' => true,
+        ]);
+        $membership->roles()->syncWithoutDetaching([$admin->id]);
+
+        if ($user->wasRecentlyCreated && ! config('edition.admin_password')) {
+            $this->command?->warn("Generated administrator password (shown once): {$password}");
+        }
+    }
+}

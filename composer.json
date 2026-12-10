@@ -1,0 +1,43 @@
+{
+    "name": "lasabro/lasabro",
+    "description": "LASABRO monorepo: startup kit, plugins and editions. Not installed by applications: they require the split packages (lasabro/framework, lasabro/hr ...).",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://github.com/Dabani/lasabro",
+    "authors": [
+        { "name": "Robert MAKUTA", "email": "dabani.rm@gmail.com", "homepage": "https://dabani.github.io" }
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "repositories": [
+        { "type": "path", "url": "kit/framework", "options": { "symlink": true } },
+        { "type": "path", "url": "plugins/*", "options": { "symlink": true } }
+    ],
+    "scripts": {
+        "kit:test": "composer --working-dir=kit/framework install --no-interaction --prefer-dist && composer --working-dir=kit/framework exec phpunit",
+        "api:test": "composer --working-dir=editions/enterprise/api install --no-interaction --prefer-dist && php editions/enterprise/api/artisan test",
+        "validate:all": [
+            "composer validate --strict --no-check-publish",
+            "composer --working-dir=kit/framework validate --strict --no-check-publish",
+            "@php kit/tools/validate-composer.php"
+        ],
+        "contracts": "node kit/tools/check-contracts.mjs",
+        "release:plan": "node kit/tools/release.mjs plan"
+    },
+    "scripts-descriptions": {
+        "kit:test": "PHPUnit tests of lasabro/framework",
+        "api:test": "Feature and unit tests of the Enterprise API (every plugin's tests run there)",
+        "validate:all": "composer validate for the root, the framework and every plugin",
+        "contracts": "Check each plugin manifest and the theme presets against kit/contracts",
+        "release:plan": "List what a release would split and publish, and check versions agree"
+    },
+    "extra": {
+        "branch-alias": { "dev-main": "1.x-dev" }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

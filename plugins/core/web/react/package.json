@@ -30,7 +30,8 @@
     "plugin": "Lasabro.Core",
     "frontend": "react",
     "i18n": [
-      "./i18n/core"
+      "./i18n/core",
+      "./i18n/activity"
     ]
   },
   "scripts": {

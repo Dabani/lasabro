@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "description": "Template of a LASABRO edition. starter.json is generated from this file and the plugin manifests by kit/tools/build-starter.mjs.",
+  "tokens": ["edition_name", "edition_id", "edition_domain", "package_name", "primary", "secondary", "year"],
+  "defaults": { "primary": "#177306", "secondary": "#731706" },
+  "plugins": { "default": ["core", "plugin-manager"], "catalogue": {} },
+  "skeleton": { "composer": "laravel/laravel", "constraint": "^13.0" }
+}

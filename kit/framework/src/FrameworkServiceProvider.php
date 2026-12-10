@@ -11,6 +11,7 @@ use Lasabro\Framework\Console\PluginDocsCommand;
 use Lasabro\Framework\Console\PluginInfoCommand;
 use Lasabro\Framework\Console\PluginInstallCommand;
 use Lasabro\Framework\Console\PluginListCommand;
+use Lasabro\Framework\Console\EditionNewCommand;
 use Lasabro\Framework\Console\PackageAddCommand;
 use Lasabro\Framework\Console\PackageAuditCommand;
 use Lasabro\Framework\Console\PackageListCommand;
@@ -102,7 +103,7 @@ class FrameworkServiceProvider extends ServiceProvider
             $this->commands([
                 PluginListCommand::class, PluginInfoCommand::class, PluginInstallCommand::class, PluginActivateCommand::class,
                 PluginDeactivateCommand::class, PluginUninstallCommand::class, PluginDiscoverCommand::class, PluginDocsCommand::class,
-                PackageAddCommand::class, PackageRemoveCommand::class, PackageListCommand::class, PackageAuditCommand::class, PluginRequireCommand::class, PluginRemoveCommand::class,
+                PackageAddCommand::class, PackageRemoveCommand::class, PackageListCommand::class, PackageAuditCommand::class, PluginRequireCommand::class, PluginRemoveCommand::class, EditionNewCommand::class,
             ]);
         }
     }

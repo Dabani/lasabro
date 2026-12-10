@@ -31,6 +31,15 @@ cd editions/enterprise/web && npm ci && npm run dev
 ```
 Requirements: PHP 8.4, Composer 2, MySQL 8.4, Node 24. Detailed notes: `editions/enterprise/api/README.md` and `editions/enterprise/web/README.md`.
 
+## Start a new edition
+
+```bash
+npm create lasabro@latest my-edition -- --plugins hr,leave     # anywhere
+php artisan lasabro:edition:new "LASABRO Sports" --plugins=hr   # inside this checkout
+```
+
+See [docs/STARTER-KIT.md](docs/STARTER-KIT.md). Releases: [docs/RELEASING.md](docs/RELEASING.md).
+
 ## Contributing
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 

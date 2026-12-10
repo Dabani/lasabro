@@ -8,6 +8,7 @@ import { useAuth } from '@lasabro/ui/auth/AuthContext';
 import { PageHeader } from '@lasabro/ui/components/PageHeader';
 import { useWidgetComponent } from '@lasabro/kit-react';
 import { iconFor } from '@lasabro/ui/lib/icons';
+import { activityLabel } from '@lasabro/ui/lib/activity';
 import { fmtDateTime } from '@lasabro/ui/lib/format';
 import type { Widget } from '@lasabro/ui/types';
 
@@ -55,7 +56,7 @@ function WidgetBody({ w }: { w: Widget }) {
         <Stack gap="xs">
           {(w.data as { action: string; user: string | null; at: string }[]).map((r, i) => (
             <Group key={i} justify="space-between" wrap="nowrap" gap="xs">
-              <Group gap="xs" wrap="nowrap"><IconClockHour4 size={16} color="gray" /><Text size="sm" truncate>{r.action}</Text></Group>
+              <Group gap="xs" wrap="nowrap"><IconClockHour4 size={16} color="gray" /><Text size="sm" truncate title={r.action}>{activityLabel(t, r.action)}</Text></Group>
               <Text size="xs" c="dimmed" ta="right">{r.user ?? '—'} · {fmtDateTime(r.at, i18n.language)}</Text>
             </Group>
           ))}
