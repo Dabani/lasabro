@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4b: recruitment messages. rw / sw are first-pass: have native speakers review them.
+// Recruitment messages. rw / sw are first-pass: have native speakers review them.
 return [
     'cannot_cancel' => 'Iri sabwa ntirigishobora guhagarikwa.',
     'requisition_not_approved' => 'Iri sabwa rigomba kwemezwa mbere yo gufungura umwanya.',

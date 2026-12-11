@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 7a: meetings messages.
+// Meetings messages.
 return [
     'room_unavailable' => 'Cette salle n\'est pas disponible.',
     'room_conflict' => 'La salle :room est déjà réservée de :from à :to.',

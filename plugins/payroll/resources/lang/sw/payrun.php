@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6b: payroll run and payslip texts (sw). First-pass, native review needed.
+// Payroll run and payslip texts (sw). First-pass, native review needed.
 return [
     'err' => [
         'cannot_transition' => 'Malipo yenye hali ":status" hayawezi kufanya ":action".',

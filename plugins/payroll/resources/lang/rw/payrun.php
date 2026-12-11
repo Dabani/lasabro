@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6b: payroll run and payslip texts (rw). First-pass, native review needed.
+// Payroll run and payslip texts (rw). First-pass, native review needed.
 return [
     'err' => [
         'cannot_transition' => 'Ishyirwa riri ku rwego ":status" ntirishobora gukora ":action".',

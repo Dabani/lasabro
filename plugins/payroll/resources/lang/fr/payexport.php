@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6c: payroll export messages (fr).
+// Payroll export messages (fr).
 return [
     'err' => [
         'verify_not_author' => 'Un format doit être vérifié par une autre personne que celle qui l\'a préparé.',

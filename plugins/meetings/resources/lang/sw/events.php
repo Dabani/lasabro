@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 7e: events. rw / sw are first-pass translations pending native review.
+// Events. rw / sw are first-pass translations pending native review.
 return [
     'event_not_editable' => 'Tukio hili haliwezi kuhaririwa tena.',
     'event_capacity_below_registered' => 'Uwezo hauwezi kuwa chini ya watu :n waliokwisha kusajiliwa.',

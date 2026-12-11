@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5a: leave messages.
+// Leave messages.
 return [
     'approval_title' => 'Leave: :name, :type, :from to :to',
     'adjust_zero' => 'The adjustment cannot be zero.',

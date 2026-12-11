@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4c: attendance messages. rw / sw are first-pass: have native speakers review them.
+// Attendance messages. rw / sw are first-pass: have native speakers review them.
 return [
     'already_in' => 'Tayari umeshaingia.',
     'not_clocked_in' => 'Hujaingia.',

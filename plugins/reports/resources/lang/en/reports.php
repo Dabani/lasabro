@@ -1,6 +1,6 @@
 <?php
 
-// Bundle 7 - report text (server-localised so exports carry translated headings).
+// Report text (server-localised so exports carry translated headings).
 return [
     'yes' => 'Yes', 'no' => 'No',
     'module' => [

@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 3 portal messages. rw/sw are first-pass translations pending native review.
+// Portal messages. rw/sw are first-pass translations pending native review.
 return [
     'mfa_required' => 'Andika kode iva muri porogaramu yawe y\'ikemurwa kugira ngo ukomeze.',
     'mfa_setup_required' => 'Shyiraho ikemurwa mu byiciro bibiri kugira ngo ukomeze.',

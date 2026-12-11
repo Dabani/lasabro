@@ -5,7 +5,7 @@ return [
     'open' => 'Ouvrir dans la plateforme',
     'footer' => 'Ce message a été envoyé automatiquement. Merci de ne pas y répondre.',
     'chat_escalated' => 'Je vous mets en relation avec un agent. Veuillez patienter un instant.',
-    // COPS Phase 0 approvals
+    // Approvals
     'approval_requested' => [
         'title' => 'Approbation requise : :title',
         'body' => '« :requester » a soumis « :title » et votre décision est attendue.',
@@ -27,8 +27,8 @@ return [
         'body' => '« :title » de :requester attend une décision depuis plus de :hours heures.',
     ],
     // COPS Phase 1
-    // COPS Phase 2a
-    // COPS Phase 2b
+    // A
+    // B
     // COPS Phase 3
-    // COPS Phase 5b trips
+    // Trips
 ];

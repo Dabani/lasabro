@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5b: ubutumwa bw'ingendo z'akazi (rw: first-pass, native review needed).
+// Ubutumwa bw'ingendo z'akazi (rw: first-pass, native review needed).
 return [
     'approval_title' => 'Urugendo: :destination, kuva :from kugeza :to',
     'per_diem_line' => 'Amafaranga ya buri munsi: iminsi :days kuri :rate',

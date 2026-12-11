@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4b: recruitment messages.
+// Recruitment messages.
 return [
     'cannot_cancel' => 'Cette demande ne peut plus être annulée.',
     'requisition_not_approved' => 'La demande doit être approuvée avant d\'ouvrir une vacance.',

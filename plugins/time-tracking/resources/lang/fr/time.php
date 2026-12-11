@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 2a messages. rw/sw are first-pass translations pending native review.
+// Messages. rw/sw are first-pass translations pending native review.
 return [
     'entry' => [
         'locked' => 'Le temps approuvé ou facturé ne peut pas être modifié. Demandez un ajustement à un responsable.',

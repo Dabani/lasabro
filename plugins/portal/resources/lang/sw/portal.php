@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 3 portal messages. rw/sw are first-pass translations pending native review.
+// Portal messages. rw/sw are first-pass translations pending native review.
 return [
     'mfa_required' => 'Weka msimbo kutoka kwenye programu yako ya uthibitishaji ili uendelee.',
     'mfa_setup_required' => 'Weka uthibitishaji wa hatua mbili ili uendelee.',

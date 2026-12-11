@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5a : messages des congés.
+// Messages des congés.
 return [
     'approval_title' => 'Congé : :name, :type, du :from au :to',
     'adjust_zero' => 'L\'ajustement ne peut pas être nul.',

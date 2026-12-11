@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4a: HR messages. rw / sw are first-pass: have native speakers review them.
+// HR messages. rw / sw are first-pass: have native speakers review them.
 return [
     'employment' => [
         'pending_exists' => 'Uyu mukozi afite impinduka itegereje kwemezwa.',

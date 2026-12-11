@@ -5,7 +5,7 @@ return [
     'open' => 'Fungura ku rubuga',
     'footer' => 'Iyi mesaje yoherejwe mu buryo bwikora. Ntukayisubize.',
     'chat_escalated' => 'Ngiye kukugeza ku mukozi w\'ubufasha. Tegereza gato.',
-    // COPS Phase 0 approvals
+    // Approvals
     'approval_requested' => [
         'title' => 'Kwemeza birakenewe: :title',
         'body' => '\':requester\' yatanze ":title" kandi icyemezo cyawe kirakenewe.',
@@ -27,8 +27,8 @@ return [
         'body' => '":title" cya :requester kimaze amasaha arenga :hours gitegereje icyemezo.',
     ],
     // COPS Phase 1
-    // COPS Phase 2a
-    // COPS Phase 2b
+    // A
+    // B
     // COPS Phase 3
-    // COPS Phase 5b trips
+    // Trips
 ];

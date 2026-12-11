@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4a: HR messages.
+// HR messages.
 return [
     'employment' => [
         'pending_exists' => 'Cet employé a déjà un changement en attente d\'approbation.',

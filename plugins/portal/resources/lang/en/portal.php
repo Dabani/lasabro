@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 3 portal messages. rw/sw are first-pass translations pending native review.
+// Portal messages. rw/sw are first-pass translations pending native review.
 return [
     'mfa_required' => 'Enter the code from your authenticator app to continue.',
     'mfa_setup_required' => 'Set up two-factor authentication to continue.',

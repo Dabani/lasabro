@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 7a: meetings messages. rw / sw are first-pass: have native speakers review them.
+// Meetings messages. rw / sw are first-pass: have native speakers review them.
 return [
     'room_unavailable' => 'Chumba hiki hakipatikani.',
     'room_conflict' => 'Chumba :room tayari kimehifadhiwa kuanzia :from hadi :to.',

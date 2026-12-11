@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5b : messages des missions.
+// Messages des missions.
 return [
     'approval_title' => 'Mission : :destination, du :from au :to',
     'per_diem_line' => 'Indemnité journalière : :days jour(s) à :rate',

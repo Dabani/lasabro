@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 1 messages. rw/sw are first-pass translations pending native review.
+// Messages. rw/sw are first-pass translations pending native review.
 return [
     'task' => [
         'transition_not_allowed' => 'Hatua hii hairuhusiwi kutoka hali ya sasa ya kazi.',

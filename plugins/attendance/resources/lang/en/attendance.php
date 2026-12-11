@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4c: attendance messages.
+// Attendance messages.
 return [
     'already_in' => 'You are already clocked in.',
     'not_clocked_in' => 'You are not clocked in.',

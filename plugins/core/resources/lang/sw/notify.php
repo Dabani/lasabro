@@ -5,7 +5,7 @@ return [
     'open' => 'Fungua kwenye jukwaa',
     'footer' => 'Ujumbe huu umetumwa kiotomatiki. Tafadhali usijibu.',
     'chat_escalated' => 'Ninakuunganisha na wakala wa msaada. Tafadhali subiri kidogo.',
-    // COPS Phase 0 approvals
+    // Approvals
     'approval_requested' => [
         'title' => 'Idhini inahitajika: :title',
         'body' => '\':requester\' amewasilisha ":title" na uamuzi wako unahitajika.',
@@ -27,8 +27,8 @@ return [
         'body' => '":title" ya :requester imesubiri zaidi ya saa :hours kwa uamuzi.',
     ],
     // COPS Phase 1
-    // COPS Phase 2a
-    // COPS Phase 2b
+    // A
+    // B
     // COPS Phase 3
-    // COPS Phase 5b trips
+    // Trips
 ];

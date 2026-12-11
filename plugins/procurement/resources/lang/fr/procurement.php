@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 8a: procurement (suppliers and purchase requisitions). rw / sw are first-pass translations pending native review.
+// Procurement (suppliers and purchase requisitions). rw / sw are first-pass translations pending native review.
 return [
     'supplier_not_editable' => 'Ce fournisseur ne peut plus être modifié.',
     'supplier_bad_move' => 'Ce changement de statut du fournisseur n\'est pas autorisé.',

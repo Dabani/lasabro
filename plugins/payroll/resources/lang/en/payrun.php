@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6b: payroll run and payslip texts (en).
+// Payroll run and payslip texts (en).
 return [
     'err' => [
         'cannot_transition' => 'A run in status ":status" cannot do ":action".',

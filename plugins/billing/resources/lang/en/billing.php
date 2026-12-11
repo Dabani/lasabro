@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 2b messages and PDF strings. rw/sw are first-pass translations pending native review.
+// Messages and PDF strings. rw/sw are first-pass translations pending native review.
 return [
     'invoice' => [
         'locked' => 'Issued invoices cannot be changed. Use a credit note.',

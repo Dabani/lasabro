@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5a: ubutumwa bw'ikiruhuko (rw: first-pass, native review needed).
+// Ubutumwa bw'ikiruhuko (rw: first-pass, native review needed).
 return [
     'approval_title' => 'Ikiruhuko: :name, :type, kuva :from kugeza :to',
     'adjust_zero' => 'Ihindurwa ntirishobora kuba zeru.',

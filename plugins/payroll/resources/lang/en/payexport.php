@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6c: payroll export messages (en).
+// Payroll export messages (en).
 return [
     'err' => [
         'verify_not_author' => 'A layout must be verified by someone other than the person who prepared it.',

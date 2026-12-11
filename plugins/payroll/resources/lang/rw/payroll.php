@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6a: payroll configuration messages (rw). First-pass, native review needed.
+// Payroll configuration messages (rw). First-pass, native review needed.
 return [
     'err' => [
         'verify_not_author' => 'Agaciro kagomba kwemezwa n\'undi muntu utari uwakateguye.',

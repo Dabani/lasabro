@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 2b messages and PDF strings. rw/sw are first-pass translations pending native review.
+// Messages and PDF strings. rw/sw are first-pass translations pending native review.
 return [
     'invoice' => [
         'locked' => 'Inyemezabwishyu yatanzwe ntishobora guhindurwa. Koresha inyemezabwishyu yo kugabanya.',

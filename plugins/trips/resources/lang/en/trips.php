@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5b: trip messages.
+// Trip messages.
 return [
     'approval_title' => 'Trip: :destination, :from to :to',
     'per_diem_line' => 'Per diem: :days day(s) at :rate',

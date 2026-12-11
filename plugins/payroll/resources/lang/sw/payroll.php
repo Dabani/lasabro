@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6a: payroll configuration messages (sw). First-pass, native review needed.
+// Payroll configuration messages (sw). First-pass, native review needed.
 return [
     'err' => [
         'verify_not_author' => 'Thamani lazima ithibitishwe na mtu mwingine asiyeitayarisha.',

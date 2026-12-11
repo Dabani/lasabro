@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5a: ujumbe wa likizo (sw: first-pass, native review needed).
+// Ujumbe wa likizo (sw: first-pass, native review needed).
 return [
     'approval_title' => 'Likizo: :name, :type, kuanzia :from hadi :to',
     'adjust_zero' => 'Marekebisho hayawezi kuwa sifuri.',

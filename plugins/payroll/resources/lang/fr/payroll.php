@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6a: payroll configuration messages (fr).
+// Payroll configuration messages (fr).
 return [
     'err' => [
         'verify_not_author' => 'Une valeur doit être vérifiée par une autre personne que celle qui l\'a préparée.',

@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 5b: ujumbe wa safari za kikazi (sw: first-pass, native review needed).
+// Ujumbe wa safari za kikazi (sw: first-pass, native review needed).
 return [
     'approval_title' => 'Safari: :destination, kuanzia :from hadi :to',
     'per_diem_line' => 'Posho ya kila siku: siku :days kwa :rate',

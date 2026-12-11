@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 6c: payroll export messages (rw). First-pass, native review needed.
+// Payroll export messages (rw). First-pass, native review needed.
 return [
     'err' => [
         'verify_not_author' => 'Imiterere igomba kwemezwa n\'undi muntu utari uwayiteguye.',

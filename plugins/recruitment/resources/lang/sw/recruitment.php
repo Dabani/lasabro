@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 4b: recruitment messages. rw / sw are first-pass: have native speakers review them.
+// Recruitment messages. rw / sw are first-pass: have native speakers review them.
 return [
     'cannot_cancel' => 'Ombi hili haliwezi tena kughairiwa.',
     'requisition_not_approved' => 'Ombi lazima liidhinishwe kabla ya kufungua nafasi.',

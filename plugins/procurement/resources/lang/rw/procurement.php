@@ -1,6 +1,6 @@
 <?php
 
-// COPS Phase 8a: procurement (suppliers and purchase requisitions). rw / sw are first-pass translations pending native review.
+// Procurement (suppliers and purchase requisitions). rw / sw are first-pass translations pending native review.
 return [
     'supplier_not_editable' => 'Uyu mutanga serivisi ntagishobora guhindurwa.',
     'supplier_bad_move' => 'Iri hindura ry\'imimerere y\'utanga serivisi ntiryemewe.',
