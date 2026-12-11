@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates plugins/core/web/react/src/i18n/activity.ts: python kit/tools/activity-labels.py [output-path]. Run from the repository root. Labels of audit actions for the dashboard.
+"""Generates plugins/core/web/react/src/i18n/activity.ts: python kit/tools/activity-labels.py [output-path]. Run from the repository root. Labels of audit actions for the dashboard."""
 import json, sys
 E = {  # entity: en | fr | rw | sw
 'access':'Access|Accès|Uburenganzira|Ufikiaji','applicant':'Applicant|Candidat|Usaba akazi|Mwombaji','approval':'Approval|Validation|Kwemeza|Idhini',
@@ -51,6 +51,10 @@ V = {  # verb (full code after the first dot, or its last word): en | fr | rw | 
 'task':'converted to task|converti en tâche|byahinduwe igikorwa|kubadilishwa kuwa kazi','approval':'approval|validation|kwemeza|idhini','owner':'by owner|par le propriétaire|na nyirubwite|na mmiliki',
 # whole codes with their own meaning
 'checked_in':'checked in|arrivée enregistrée|kwinjira byanditswe|kuingia kumerekodiwa','checked_out':'checked out|départ enregistré|gusohoka byanditswe|kutoka kumerekodiwa','attendance_walk_in':'walk-in attendance|présence sans inscription|kwitaba nta kwiyandikisha|mahudhurio bila usajili','dry_run':'dry run|simulation|igerageza|jaribio la majaribio',
+'bulk_suspend':'users suspended (bulk)|suspension groupée|guhagarika benshi icyarimwe|kusimamishwa kwa wengi','bulk_activate':'users activated (bulk)|activation groupée|gukora benshi icyarimwe|kuamilishwa kwa wengi',
+'bulk_resend_invite':'invitations resent (bulk)|renvoi groupé des invitations|kongera kohereza ubutumire ku benshi|kutuma tena mialiko kwa wengi','bulk_cancel_invite':'invitations cancelled (bulk)|annulation groupée des invitations|guhagarika ubutumire bwa benshi|kughairi mialiko kwa wengi',
+'run_approved_md':'approved by the managing director|approuvé par la direction générale|byemejwe n\'Umuyobozi Mukuru|imeidhinishwa na Mkurugenzi Mkuu','run_approved_finance':'approved by finance|approuvé par la finance|byemejwe n\'ishami ry\'imari|imeidhinishwa na idara ya fedha',
+'accepted':'accepted|acceptation|kwemera|kukubaliwa',
 'password_changed':'password changed|changement de mot de passe|guhindura ijambobanga|nenosiri kubadilishwa','avatar_changed':'photo changed|changement de photo|guhindura ifoto|picha kubadilishwa','logo_changed':'logo changed|changement de logo|guhindura ikirango|nembo kubadilishwa',
 'mfa_enabled':'two-factor enabled|double authentification activée|kwemeza kabiri byafunguwe|uthibitishaji wa hatua mbili umewashwa','mfa_failed':'two-factor failed|échec de la double authentification|kwemeza kabiri byanze|uthibitishaji wa hatua mbili umeshindwa','mfa_reset':'two-factor reset|double authentification réinitialisée|kwemeza kabiri byasubiyemo|uthibitishaji wa hatua mbili umewekwa upya',
 'recovery_code_used':'recovery code used|code de récupération utilisé|kode yo kugarura yakoreshejwe|msimbo wa kurejesha umetumika','login_failed':'sign-in failed|échec de connexion|kwinjira byanze|kuingia kumeshindwa','signed_off':'signed off|validation finale|byemejwe burundu|kusainiwa',

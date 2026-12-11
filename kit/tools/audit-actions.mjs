@@ -34,15 +34,16 @@ const src = readFileSync(join(root, 'plugins/core/web/react/src/i18n/activity.ts
 const en = src.slice(src.indexOf('const en: D = {'), src.indexOf('const fr: D = {'));
 const have = new Set([...en.matchAll(/'(activity\.[aev]\.[^']+)'/g)].map((m) => m[1]));
 
-const noEntity = new Set(); const noVerb = [];
+const noEntity = new Set(); const noVerb = []; let dynamic = 0;
 for (const c of [...codes].sort()) {
   const [e, v = ''] = [c.slice(0, c.indexOf('.')), c.slice(c.indexOf('.') + 1)];
+  if (c.endsWith('_')) { dynamic++; continue; }   // a prefix of a code built at run time (event.expense_<outcome>)
   if (have.has(`activity.a.${c}`)) continue;
   if (!have.has(`activity.e.${e}`)) noEntity.add(e);
   const last = v.split('_').filter(Boolean).pop() ?? v;
   if (v !== '' && !have.has(`activity.v.${v}`) && !have.has(`activity.v.${last}`)) noVerb.push(c);
 }
-console.log(`${codes.size} action codes found in PHP`);
+console.log(`${codes.size} action codes found in PHP (${dynamic} are only prefixes of codes built at run time and are not checked)`);
 console.log(`entities without a label: ${noEntity.size ? [...noEntity].join(', ') : 'none'}`);
 console.log(`codes whose verb has no label (shown with the verb as plain words): ${noVerb.length}`);
 for (const c of noVerb) console.log(`  ${c}`);
