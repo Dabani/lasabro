@@ -1,6 +1,6 @@
 {
   "name": "@lasabro/ui",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "LASABRO shared UI for React + Mantine editions: API client, signed-in user context, lookups, formatting and the components every plugin screen uses.",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",

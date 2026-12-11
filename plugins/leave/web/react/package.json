@@ -1,6 +1,6 @@
 {
   "name": "@lasabro/leave-react",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Web screens of Lasabro.Leave (React + Mantine).",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
@@ -31,9 +31,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@lasabro/kit": "*",
-    "@lasabro/kit-react": "*",
-    "@lasabro/ui": "*"
+    "@lasabro/kit": "^1.0.0",
+    "@lasabro/kit-react": "^1.0.0",
+    "@lasabro/ui": "^1.0.0"
   },
   "peerDependencies": {
     "@mantine/core": "^9.0.0",

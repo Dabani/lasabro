@@ -2,7 +2,7 @@
 
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-11
 
 First stable release: the startup kit, 22 plugins and the Enterprise edition.
 

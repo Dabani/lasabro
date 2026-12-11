@@ -1,16 +1,30 @@
 {
   "name": "create-lasabro",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Create a new LASABRO edition: npm create lasabro",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
   "homepage": "https://github.com/Dabani/lasabro",
-  "repository": { "type": "git", "url": "git+https://github.com/Dabani/lasabro.git", "directory": "kit/create-lasabro" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dabani/lasabro.git",
+    "directory": "kit/create-lasabro"
+  },
   "type": "module",
-  "bin": { "create-lasabro": "./bin/create-lasabro.mjs" },
-  "files": ["bin", "src", "starter"],
-  "engines": { "node": ">=20" },
-  "publishConfig": { "access": "public" },
+  "bin": {
+    "create-lasabro": "./bin/create-lasabro.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "starter"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "prepack": "node scripts/bundle-starter.mjs",
     "test": "node --test tests/*.test.mjs"
