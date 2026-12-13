@@ -18,7 +18,7 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           node -e "const p=require('./kit/web-core/package.json');if(p.version!=='$v'){console.error('package version '+p.version+' != tag $v: run node kit/tools/release.mjs set-version $v');process.exit(1)}"
           grep -q "^## \[$v\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $v"; exit 1; }
-          node kit/tools/release.mjs plan
+          node kit/tools/release.mjs plan --strict
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -34,6 +34,12 @@ jobs:
       - name: Split every Composer package into its read-only repository and tag it
         env: { SPLIT_TOKEN: '${{ secrets.SPLIT_TOKEN }}' }
         run: node kit/tools/release.mjs split "$GITHUB_REF_NAME" --push
+      - name: Tell Packagist to read the new tags (skipped until PACKAGIST_USERNAME and PACKAGIST_TOKEN exist)
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+        run: |
+          if [ -n "$PACKAGIST_TOKEN" ]; then node kit/tools/setup-release.mjs packagist --update --yes; else echo "Packagist secrets not set: nothing to do"; fi
   npm:
     needs: verify
     runs-on: ubuntu-latest

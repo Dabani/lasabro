@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { composerPackages, npmPackages, problems, publishOrder, setVersion } from '../release.mjs';
+import { applyMetadata, composerPackages, metadataProblems, npmPackages, problems, publishOrder, setVersion } from '../release.mjs';
 
 test('the real repository has an acyclic publish order, dependencies first', () => {
   const order = publishOrder(npmPackages()).map((p) => p.name);
@@ -31,4 +31,18 @@ test('set-version rewrites versions and internal ranges only', () => {
   assert.equal(ui.version, '1.0.0'); assert.equal(ui.dependencies['@lasabro/kit'], '^1.0.0'); assert.equal(ui.dependencies.react, '^19.0.0');
   assert.deepEqual(problems(root), []);
   assert.throws(() => setVersion(root, 'one'), /version must/);
+});
+
+test('metadata makes every package publishable with provenance, and the check notices when it is missing', () => {
+  const root = mkdtempSync(join(tmpdir(), 'rel-'));
+  mkdirSync(join(root, 'kit/tools'), { recursive: true });
+  cpSync(new URL('../release.config.json', import.meta.url), join(root, 'kit/tools/release.config.json'));
+  mkdirSync(join(root, 'kit/ui'), { recursive: true });
+  writeFileSync(join(root, 'kit/ui/package.json'), JSON.stringify({ name: '@lasabro/ui', version: '1.0.0' }));
+  assert.equal(metadataProblems(root).length, 2);
+  assert.equal(applyMetadata(root), 1);
+  assert.deepEqual(metadataProblems(root), []);
+  const p = JSON.parse(readFileSync(join(root, 'kit/ui/package.json'), 'utf8'));
+  assert.equal(p.repository.url, 'git+https://github.com/Dabani/lasabro.git'); assert.equal(p.repository.directory, 'kit/ui'); assert.equal(p.license, 'MIT');
+  assert.equal(applyMetadata(root), 0);
 });
