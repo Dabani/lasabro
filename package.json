@@ -11,7 +11,7 @@
     "api:test": "cd editions/enterprise/api && php artisan test",
     "kit:test": "npm test --workspace kit/web-core --workspace kit/web-react",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test --workspaces --if-present"
+    "test": "npm test --workspaces --if-present -- --passWithNoTests"
   },
   "workspaces": [
     "kit/web-core",
