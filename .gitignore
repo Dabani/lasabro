@@ -26,3 +26,7 @@ bootstrap/cache/*.php
 # https certificate
 .certs/
 __pycache__/
+
+# backups
+.bundle19-backup/
+.release-setup-backup/
