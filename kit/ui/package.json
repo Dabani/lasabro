@@ -36,5 +36,17 @@
     "react-dom": "^19.0.0",
     "react-i18next": "*",
     "react-router-dom": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dabani/lasabro.git",
+    "directory": "kit/ui"
+  },
+  "homepage": "https://github.com/Dabani/lasabro#readme",
+  "bugs": {
+    "url": "https://github.com/Dabani/lasabro/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

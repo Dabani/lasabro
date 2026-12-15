@@ -50,5 +50,17 @@
     "@mantine/core": "^9.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dabani/lasabro.git",
+    "directory": "plugins/meetings/web/react"
+  },
+  "homepage": "https://github.com/Dabani/lasabro#readme",
+  "bugs": {
+    "url": "https://github.com/Dabani/lasabro/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

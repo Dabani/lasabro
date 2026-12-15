@@ -34,5 +34,17 @@
     "jsdom": "^30.1.3",
     "typescript": "7.0.2",
     "vitest": "^3.2.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dabani/lasabro.git",
+    "directory": "kit/web-react"
+  },
+  "homepage": "https://github.com/Dabani/lasabro#readme",
+  "bugs": {
+    "url": "https://github.com/Dabani/lasabro/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

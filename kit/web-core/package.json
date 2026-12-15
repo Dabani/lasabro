@@ -25,5 +25,17 @@
   "devDependencies": {
     "typescript": "7.0.2",
     "vitest": "^3.2.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dabani/lasabro.git",
+    "directory": "kit/web-core"
+  },
+  "homepage": "https://github.com/Dabani/lasabro#readme",
+  "bugs": {
+    "url": "https://github.com/Dabani/lasabro/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
