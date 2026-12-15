@@ -50,7 +50,7 @@ class EditionNewCommand extends Command
             $r = $scaffolder->scaffold([
                 'name' => (string) $this->argument('name'), 'id' => $this->option('id') ?: null, 'target' => $target, 'plugins' => $plugins,
                 'mode' => $standalone ? 'standalone' : 'monorepo', 'repoRoot' => $root ?: $target,
-                'primary' => $this->option('primary') ?: null, 'secondary' => $this->option('secondary') ?: null, 'force' => (bool) $this->option('force') || ! $this->option('no-skeleton'),
+                'primary' => $this->option('primary') ?: null, 'secondary' => $this->option('secondary') ?: null, 'force' => (bool) $this->option('force') || is_file($target . '/api/artisan'),
             ]);
         } catch (InvalidArgumentException|RuntimeException $e) {
             $this->error($e->getMessage());

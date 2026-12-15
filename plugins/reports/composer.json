@@ -12,6 +12,7 @@
     ],
     "require": {
         "php": "^8.3",
+        "maatwebsite/excel": "^4.0",
         "lasabro/framework": "^1.0"
     },
     "autoload": {

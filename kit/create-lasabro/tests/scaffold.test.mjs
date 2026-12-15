@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { scaffold, slugify, describe, resolvePlugins, starterDir } from '../src/scaffold.mjs';
@@ -60,4 +60,21 @@ test('it refuses to overwrite', () => {
   const t = tmp();
   scaffold({ name: 'Sports', target: t });
   assert.throws(() => scaffold({ name: 'Sports', target: t }), /already exists/);
+});
+
+test('an edition boots on a Laravel skeleton: its users migration is removed, the packages the plugins use are required, the auth config is LASABRO\'s', () => {
+  const t = tmp();
+  mkdirSync(join(t, 'api/database/migrations'), { recursive: true }); mkdirSync(join(t, 'api/config'), { recursive: true });
+  const users = join(t, 'api/database/migrations/0001_01_01_000000_create_users_table.php');
+  const cache = join(t, 'api/database/migrations/0001_01_01_000001_create_cache_table.php');
+  writeFileSync(users, '<?php'); writeFileSync(cache, '<?php'); writeFileSync(join(t, 'api/config/auth.php'), '<?php // skeleton');
+  writeFileSync(join(t, 'api/composer.json'), JSON.stringify({ require: { php: '^8.3', 'laravel/framework': '^13.17' } }));
+  scaffold({ name: 'Sports', target: t, force: true });
+  assert.ok(!existsSync(users) && existsSync(cache));
+  const composer = JSON.parse(readFileSync(join(t, 'api/composer.json'), 'utf8'));
+  for (const need of ['laravel/sanctum', 'stevebauman/purify', 'maatwebsite/excel', 'dompdf/dompdf', 'laravel/reverb']) assert.ok(composer.require[need], need);
+  assert.equal(composer.require['laravel/framework'], '^13.17');
+  const auth = readFileSync(join(t, 'api/config/auth.php'), 'utf8');
+  assert.match(auth, /Lasabro\\Core\\Models\\User/); assert.ok(!/Clients/.test(auth));
+  for (const f of ['bootstrap/app.php', 'routes/api.php', 'routes/channels.php', 'config/sanctum.php', 'database/seeders/DatabaseSeeder.php']) assert.ok(existsSync(join(t, 'api', f)), f);
 });

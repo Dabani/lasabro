@@ -293,6 +293,20 @@
   },
   "skeleton": {
     "composer": "laravel/laravel",
-    "constraint": "^13.0"
+    "constraint": "^13.0",
+    "remove": [
+      "database/migrations/0001_01_01_000000_create_users_table.php"
+    ]
+  },
+  "api": {
+    "require": {
+      "ext-bcmath": "*",
+      "dompdf/dompdf": "^3.1",
+      "laravel/reverb": "^1.0",
+      "laravel/sanctum": "^4.0",
+      "maatwebsite/excel": "^4.0",
+      "pusher/pusher-php-server": "^7.3",
+      "stevebauman/purify": "^6.3"
+    }
   }
 }

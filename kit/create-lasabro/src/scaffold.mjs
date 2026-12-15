@@ -2,7 +2,7 @@
  * Creates a LASABRO edition from the starter template. Dependency-free (Node 20+).
  * The PHP twin is Lasabro\Framework\Support\EditionScaffolder: both follow docs/STARTER-KIT.md and must stay in step.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,6 +65,9 @@ export function scaffold(o) {
   const lasabroVersion = mode === 'monorepo' ? '*' : (o.version ?? '^1.0.0');
   const written = [];
 
+  // Files of the Laravel skeleton that LASABRO replaces (its users table is created by Lasabro.Core)
+  for (const rel of starter.skeleton?.remove ?? []) rmSync(join(o.target, 'api', rel), { force: true });
+
   for (const src of files(dir)) {
     const rel = relative(dir, src).split('\\').join('/');
     if (['starter.json', 'starter.base.json', 'README.md', 'web/package.base.json'].includes(rel)) continue;
@@ -101,6 +104,7 @@ export function scaffold(o) {
   const want = mode === 'monorepo' ? '@dev' : '^1.0';
   composer.require['lasabro/framework'] = want;
   for (const n of plugins) composer.require[starter.plugins.catalogue[n].composer] = want;
+  Object.assign(composer.require, Object.fromEntries(Object.entries(starter.api?.require ?? {}).filter(([k]) => !(k in composer.require))));
   composer.require = Object.fromEntries(Object.entries(composer.require).sort(([a], [b]) => (a === 'php' ? -1 : b === 'php' ? 1 : a.localeCompare(b))));
   if (mode === 'monorepo') {
     const up = relative(join(o.target, 'api'), o.repoRoot ?? '').split('\\').join('/');

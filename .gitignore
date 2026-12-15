@@ -30,3 +30,5 @@ __pycache__/
 # backups
 .bundle19-backup/
 .release-setup-backup/
+# backups left by apply scripts
+.*-backup/

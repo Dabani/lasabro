@@ -112,7 +112,7 @@ class SpreadsheetReader
         fwrite($h, $text);
         rewind($h);
         $rows = [];
-        while (($r = fgetcsv($h, 0, $best)) !== false) {
+        while (($r = fgetcsv($h, 0, $best, '"', '')) !== false) {
             $rows[] = $r === [null] ? [] : $r;
             if (count($rows) > self::MAX_ROWS + 60) {
                 break;

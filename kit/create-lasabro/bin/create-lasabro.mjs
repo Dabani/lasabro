@@ -53,7 +53,7 @@ try {
   if (!o['no-skeleton'] && !existsSync(join(target, 'api/artisan'))) {
     run('composer', ['create-project', starter.skeleton.composer, 'api', starter.skeleton.constraint, '--no-interaction', '--prefer-dist', '--no-scripts'], (await import('node:fs')).mkdirSync(target, { recursive: true }) ?? target);
   }
-  const r = scaffold({ name, target, mode: o.monorepo ? 'monorepo' : 'standalone', repoRoot: o.monorepo ? resolve(o.monorepo) : undefined, plugins: o.plugins ? o.plugins.split(',').map((s) => s.trim()).filter(Boolean) : [], primary: o.primary, secondary: o.secondary, force: true });
+  const r = scaffold({ name, target, mode: o.monorepo ? 'monorepo' : 'standalone', repoRoot: o.monorepo ? resolve(o.monorepo) : undefined, plugins: o.plugins ? o.plugins.split(',').map((s) => s.trim()).filter(Boolean) : [], primary: o.primary, secondary: o.secondary, force: o.force || existsSync(join(target, 'api/artisan')) });
   console.log(`Plugins: ${r.plugins.join(', ')}`);
   if (o.install) {
     run('composer', ['update', '--no-interaction'], join(target, 'api'));

@@ -29,6 +29,11 @@ const SHELL = [
   'src/i18n/en.ts', 'src/i18n/fr.ts', 'src/i18n/rw.ts', 'src/i18n/sw.ts', 'src/i18n/features/app.ts',
 ];
 const PUBLIC_DIR = 'public';
+const entApi = join(root, 'editions/enterprise/api');
+/** API files a plain Laravel skeleton lacks or has different, copied verbatim from the Enterprise API. (routes/channels.php is the starter's own: the Enterprise one needs the service-desk plugin.) */
+const API_SHELL = ['bootstrap/app.php', 'routes/api.php', 'config/sanctum.php', 'config/broadcasting.php', 'config/reverb.php'];
+/** What the Enterprise API requires beyond a skeleton and the lasabro/* packages: the plugins use these but do not declare them yet. */
+const SKELETON_REQUIRE = new Set(['php', 'laravel/framework', 'laravel/tinker']);
 
 /** Branding of the Enterprise edition becomes tokens. Each replacement must match, or the shell changed and this list needs a look. */
 const TOKENS = {
@@ -50,6 +55,17 @@ for (const rel of SHELL) {
   files.set(`web/${rel}${TOKENS[rel] ? '.stub' : ''}`, text);   // only files that carry {{tokens}} of ours are stubs: JSX and i18n use {{ }} too
 }
 
+// API shell
+for (const rel of API_SHELL) files.set(`api/${rel}`, readFileSync(join(entApi, rel), 'utf8'));
+{ // config/auth.php: the Enterprise one adds a client guard that needs the clients plugin
+  let auth = readFileSync(join(entApi, 'config/auth.php'), 'utf8');
+  for (const line of ["use Lasabro\\Clients\\Models\\ClientIdentity;\n", "        'client' => ['driver' => 'session', 'provider' => 'client_identities'],\n", "        'client_identities' => ['driver' => 'eloquent', 'model' => ClientIdentity::class],\n"]) {
+    if (!auth.includes(line)) { console.error(`✘ api/config/auth.php: expected line not found: ${line.trim()}`); process.exit(2); }
+    auth = auth.replace(line, '');
+  }
+  files.set('api/config/auth.php', auth);
+}
+
 // plugin catalogue
 const catalogue = {};
 for (const name of readdirSync(join(root, 'plugins')).sort()) {
@@ -64,6 +80,8 @@ for (const p of Object.values(catalogue)) p.requires = p.requires.map((id) => id
 
 const starter = JSON.parse(readFileSync(join(out, 'starter.base.json'), 'utf8'));
 starter.plugins.catalogue = catalogue;
+const entComposer = JSON.parse(readFileSync(join(entApi, 'composer.json'), 'utf8'));
+starter.api = { require: Object.fromEntries(Object.entries(entComposer.require).filter(([k]) => !SKELETON_REQUIRE.has(k) && !k.startsWith('lasabro/'))) };
 files.set('starter.json', JSON.stringify(starter, null, 2) + '\n');
 
 // web package

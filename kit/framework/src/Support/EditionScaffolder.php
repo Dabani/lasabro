@@ -104,6 +104,14 @@ class EditionScaffolder
         $target = rtrim($o['target'], '/\\');
         $written = [];
 
+        // Files of the Laravel skeleton that LASABRO replaces (its users table is created by Lasabro.Core)
+        foreach ($this->starter['skeleton']['remove'] ?? [] as $rel) {
+            $f = $target . '/api/' . $rel;
+            if (is_file($f)) {
+                unlink($f);
+            }
+        }
+
         foreach ($this->files($this->starterDir) as $src) {
             $rel = str_replace('\\', '/', substr($src, strlen($this->starterDir) + 1));
             if (in_array($rel, self::SKIP, true)) {
@@ -163,6 +171,9 @@ class EditionScaffolder
         $composer['require']['lasabro/framework'] = $want;
         foreach ($plugins as $n) {
             $composer['require'][$this->starter['plugins']['catalogue'][$n]['composer']] = $want;
+        }
+        foreach ($this->starter['api']['require'] ?? [] as $pkg => $constraint) {
+            $composer['require'][$pkg] ??= $constraint;
         }
         uksort($composer['require'], fn ($a, $b) => $a === 'php' ? -1 : ($b === 'php' ? 1 : strcmp($a, $b)));
         if ($mode === 'monorepo') {

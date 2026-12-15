@@ -19,6 +19,8 @@ class EditionScaffolderTest extends TestCase
         mkdir($s . '/api/config', 0775, true);
         file_put_contents($s . '/starter.json', json_encode([
             'version' => 1, 'defaults' => ['primary' => '#177306', 'secondary' => '#731706'],
+            'skeleton' => ['remove' => ['database/migrations/0001_01_01_000000_create_users_table.php']],
+            'api' => ['require' => ['laravel/sanctum' => '^4.0', 'laravel/framework' => '^99']],
             'plugins' => ['default' => ['core'], 'catalogue' => [
                 'core' => ['id' => 'Lasabro.Core', 'composer' => 'lasabro/core', 'npm' => '@lasabro/core-react', 'requires' => []],
                 'approvals' => ['id' => 'Lasabro.Approvals', 'composer' => 'lasabro/approvals', 'npm' => null, 'requires' => ['core']],
@@ -100,5 +102,21 @@ class EditionScaffolderTest extends TestCase
         $this->make()->scaffold(['name' => 'Sports', 'target' => $t]);
         $this->expectException(RuntimeException::class);
         $this->make()->scaffold(['name' => 'Sports', 'target' => $t]);
+    }
+
+    public function test_an_edition_boots_on_a_laravel_skeleton(): void
+    {
+        $t = $this->dir . '/skel';
+        mkdir($t . '/api/database/migrations', 0775, true);
+        file_put_contents($t . '/api/database/migrations/0001_01_01_000000_create_users_table.php', '<?php');
+        file_put_contents($t . '/api/database/migrations/0001_01_01_000001_create_cache_table.php', '<?php');
+        file_put_contents($t . '/api/composer.json', json_encode(['require' => ['php' => '^8.3', 'laravel/framework' => '^13.17']]));
+        $this->make()->scaffold(['name' => 'Sports', 'target' => $t, 'force' => true]);
+
+        $this->assertFileDoesNotExist($t . '/api/database/migrations/0001_01_01_000000_create_users_table.php');
+        $this->assertFileExists($t . '/api/database/migrations/0001_01_01_000001_create_cache_table.php');
+        $composer = json_decode((string) file_get_contents($t . '/api/composer.json'), true);
+        $this->assertSame('^4.0', $composer['require']['laravel/sanctum']);
+        $this->assertSame('^13.17', $composer['require']['laravel/framework']);
     }
 }

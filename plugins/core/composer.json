@@ -12,6 +12,9 @@
     ],
     "require": {
         "php": "^8.3",
+        "laravel/sanctum": "^4.0",
+        "maatwebsite/excel": "^4.0",
+        "stevebauman/purify": "^6.3",
         "lasabro/framework": "^1.0"
     },
     "autoload": {
