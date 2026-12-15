@@ -52,8 +52,14 @@ jobs:
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
         run: |
           for d in $(node kit/tools/release.mjs order); do
-            echo "::group::$d"
-            (cd "$d" && npm publish --access public --provenance)
+            name=$(node -p "require('./$d/package.json').name")
+            ver=$(node -p "require('./$d/package.json').version")
+            echo "::group::$name@$ver"
+            if npm view "$name@$ver" version >/dev/null 2>&1; then
+              echo "already published, skipping"
+            else
+              (cd "$d" && npm publish --access public --provenance)
+            fi
             echo "::endgroup::"
           done
   github-release:
