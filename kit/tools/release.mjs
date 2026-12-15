@@ -144,12 +144,12 @@ function main() {
       const show = (s) => s.replace(url, `https://github.com/${cfg.github.owner}/${c.repo}.git`);
       if (!push) { console.log(`[dry run] git subtree split --prefix=${c.dir}  ->  ${show(url)}  ${cfg.branch} + ${arg}`); continue; }
       const sha = execFileSync('git', ['subtree', 'split', `--prefix=${c.dir}`], { cwd: root, encoding: 'utf8' }).trim();
-      const push = (ref) => {
+      const pushRef = (ref) => {
         try { execFileSync('git', ['push', '--force', url, ref], { cwd: root, stdio: 'pipe' }); }
         catch (e) { throw new Error(`push to ${cfg.github.owner}/${c.repo} failed: ${String(e.stderr || e.message).split(token).join('***').trim()}`); }
       };
-      push(`${sha}:refs/heads/${cfg.branch}`);
-      push(`${sha}:refs/tags/${arg}`);
+      pushRef(`${sha}:refs/heads/${cfg.branch}`);
+      pushRef(`${sha}:refs/tags/${arg}`);
       console.log(`✔ ${c.dir} -> ${cfg.github.owner}/${c.repo} ${arg} (${sha.slice(0, 7)})`);
     }
   } else { console.log('usage: release.mjs plan [--strict] | metadata | order | set-version <x.y.z> | split <vX.Y.Z> [--push]'); process.exit(1); }

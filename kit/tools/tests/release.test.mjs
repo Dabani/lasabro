@@ -46,3 +46,10 @@ test('metadata makes every package publishable with provenance, and the check no
   assert.equal(p.repository.url, 'git+https://github.com/Dabani/lasabro.git'); assert.equal(p.repository.directory, 'kit/ui'); assert.equal(p.license, 'MIT');
   assert.equal(applyMetadata(root), 0);
 });
+
+test('the split command runs in dry-run mode and lists every Composer package', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync('node', [new URL('../release.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), 'split', 'v1.0.0'], { encoding: 'utf8' });
+  assert.equal(out.trim().split('\n').filter((l) => l.startsWith('[dry run]')).length, 23);
+  assert.ok(!/x-access-token/.test(out));
+});
