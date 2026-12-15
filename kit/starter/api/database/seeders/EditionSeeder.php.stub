@@ -24,7 +24,10 @@ class EditionSeeder extends Seeder
         $org = Organization::firstOrCreate(['slug' => '{{edition_id}}'], [
             'name' => config('edition.organization_name'),
             'status_id' => Lookup::id('organization_status', 'active'),
-            'default_language_id' => Language::where('code', 'en')->value('id'),
+            'default_language_id' => Language::where('code', 'en')->valueOrFail('id'),
+            'timezone_id' => Lookup::id('timezone', 'Africa/Kigali'),
+            'currency_id' => Lookup::id('currency', 'RWF'),
+            'date_format_id' => Lookup::id('date_format', 'd/m/Y'),
         ]);
 
         $admin = Role::withoutGlobalScopes()->firstOrCreate(
