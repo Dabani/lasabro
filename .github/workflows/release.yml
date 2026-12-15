@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, persist-credentials: false }   # else git pushes as github-actions[bot] and ignores SPLIT_TOKEN
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: Split every Composer package into its read-only repository and tag it
