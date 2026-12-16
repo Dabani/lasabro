@@ -76,3 +76,21 @@ jobs:
           php artisan lasabro:plugin:activate --all
           LASABRO_ADMIN_PASSWORD=Smoke-test-123 php artisan db:seed --class=EditionSeeder --force
           php artisan lasabro:plugin:list
+  create-lasabro-windows:
+    # The command people type on Windows: cmd.exe quoting and Composer's working folder behave differently from Linux.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: create-lasabro with the Laravel skeleton
+        shell: cmd
+        run: node kit\create-lasabro\bin\create-lasabro.mjs editions\ci-win --name "CI Win" --plugins hr --monorepo .
+      - name: The skeleton is Laravel 13 and the edition files are in place
+        shell: pwsh
+        run: |
+          if (-not (Test-Path editions/ci-win/api/artisan)) { throw 'no artisan: the skeleton was not created' }
+          $v = (Get-Content editions/ci-win/api/composer.json | ConvertFrom-Json).require.'laravel/framework'
+          Write-Host "laravel/framework $v"
+          if ($v -notmatch '13') { throw "expected Laravel 13, got $v" }
+          foreach ($f in 'api/config/edition.php','web/package.json') { if (-not (Test-Path "editions/ci-win/$f")) { throw "missing $f" } }

@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { scaffold, slugify, starterDir } from '../src/scaffold.mjs';
+import { quoteArg } from '../src/shell.mjs';
+import { mkdirSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
 
 const HELP = `create-lasabro: new LASABRO edition
@@ -32,7 +34,7 @@ function parse(argv) {
   }
   return o;
 }
-const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' }); if (r.status !== 0) { console.error(`✘ ${cmd} ${args.join(' ')} failed`); process.exit(r.status ?? 1); } };
+const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args.map((a) => quoteArg(a)), { cwd, stdio: 'inherit', shell: process.platform === 'win32' }); if (r.status !== 0) { console.error(`✘ ${cmd} ${args.join(' ')} failed`); process.exit(r.status ?? 1); } };
 
 const o = parse(process.argv.slice(2));
 if (o.help) { console.log(HELP); process.exit(0); }
@@ -51,7 +53,9 @@ const target = resolve(o._[0] ?? slugify(name));
 try {
   console.log(`Creating ${name} in ${target}`);
   if (!o['no-skeleton'] && !existsSync(join(target, 'api/artisan'))) {
-    run('composer', ['create-project', starter.skeleton.composer, 'api', starter.skeleton.constraint, '--no-interaction', '--prefer-dist', '--no-scripts'], (await import('node:fs')).mkdirSync(target, { recursive: true }) ?? target);
+    mkdirSync(target, { recursive: true });
+    // absolute directory and a working folder that certainly exists: the call does not depend on `target` being the current folder
+    run('composer', ['create-project', starter.skeleton.composer, join(target, 'api'), starter.skeleton.constraint, '--no-interaction', '--prefer-dist', '--no-scripts'], process.cwd());
   }
   const r = scaffold({ name, target, mode: o.monorepo ? 'monorepo' : 'standalone', repoRoot: o.monorepo ? resolve(o.monorepo) : undefined, plugins: o.plugins ? o.plugins.split(',').map((s) => s.trim()).filter(Boolean) : [], primary: o.primary, secondary: o.secondary, force: o.force || existsSync(join(target, 'api/artisan')) });
   console.log(`Plugins: ${r.plugins.join(', ')}`);
