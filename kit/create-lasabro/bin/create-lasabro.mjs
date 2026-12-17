@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { scaffold, slugify, starterDir } from '../src/scaffold.mjs';
+import { cleanName, scaffold, slugify, starterDir } from '../src/scaffold.mjs';
 import { quoteArg } from '../src/shell.mjs';
 import { mkdirSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
@@ -34,17 +34,23 @@ function parse(argv) {
   }
   return o;
 }
-const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args.map((a) => quoteArg(a)), { cwd, stdio: 'inherit', shell: process.platform === 'win32' }); if (r.status !== 0) { console.error(`✘ ${cmd} ${args.join(' ')} failed`); process.exit(r.status ?? 1); } };
+const run = (cmd, args, cwd) => {
+  // Windows needs a shell for composer.bat / npm.cmd; one command string (quoted arguments) avoids Node's "shell option with args" warning
+  const r = process.platform === 'win32'
+    ? spawnSync([cmd, ...args.map((a) => quoteArg(a))].join(' '), { cwd, stdio: 'inherit', shell: true })
+    : spawnSync(cmd, args, { cwd, stdio: 'inherit' });
+  if (r.status !== 0) { console.error(`✘ ${cmd} ${args.join(' ')} failed`); process.exit(r.status ?? 1); }
+};
 
 const o = parse(process.argv.slice(2));
 if (o.help) { console.log(HELP); process.exit(0); }
 const starter = JSON.parse(readFileSync(join(starterDir(), 'starter.json'), 'utf8'));
 if (o.list) { for (const [n, p] of Object.entries(starter.plugins.catalogue)) console.log(`${n.padEnd(16)} ${p.id.padEnd(24)} ${p.tier.padEnd(8)} requires: ${p.requires.join(', ') || '-'}`); process.exit(0); }
 
-let name = o.name;
+let name = cleanName(o.name);
 if (!name) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  name = (await rl.question('Name of the edition (for example "LASABRO Sports"): ')).trim();
+  name = cleanName(await rl.question('Name of the edition (for example LASABRO Sports): '));
   rl.close();
 }
 if (!name) { console.error('A name is required.'); process.exit(1); }
@@ -66,7 +72,7 @@ try {
   }
   console.log(`
 Next steps
-  cd ${target}/api
+  cd ${join(target, 'api')}
 ${o.install ? '' : '  composer update && php artisan key:generate\n'}  php artisan migrate
   php artisan lasabro:plugin:activate --all
   php artisan db:seed --class=EditionSeeder        # first organization and administrator

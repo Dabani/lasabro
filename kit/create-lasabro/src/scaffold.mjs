@@ -19,7 +19,20 @@ export function slugify(s) {
 }
 
 /** Name given by the person ("Sports", "LASABRO Sports", "Kiyovu Sports Club") => the values the templates need. */
-export function describe(name, opts = {}) {
+/** What a person types as the name, without the spaces and the one pair of quotes people add at a prompt ("LASABRO Church"). */
+export function cleanName(raw) {
+  let s = String(raw ?? '').trim();
+  const m = s.match(/^["'\u201c\u201d\u2018\u2019](.*)["'\u201c\u201d\u2018\u2019]$/s);
+  if (m) s = m[1].trim();
+  return s;
+}
+
+/** The name ends up in .env, PHP, TypeScript and HTML files, where quotes and symbols mean different things: only plain characters are accepted. */
+const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} .\-]*$/u;
+
+export function describe(rawName, opts = {}) {
+  const name = cleanName(rawName);
+  if (!NAME_OK.test(name)) throw new Error(`"${name}" is not a valid edition name: use letters, digits, spaces, dots and dashes (no quotes, apostrophes or other symbols).`);
   const id = opts.id ?? slugify(name);
   if (!/^[a-z][a-z0-9-]{1,40}$/.test(id)) throw new Error(`"${name}" gives the identifier "${id}": use 2 to 41 letters, digits or dashes, starting with a letter.`);
   const hex = /^#[0-9a-fA-F]{6}$/;

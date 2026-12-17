@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { scaffold, slugify, describe, resolvePlugins, starterDir } from '../src/scaffold.mjs';
+import { scaffold, slugify, describe, cleanName, resolvePlugins, starterDir } from '../src/scaffold.mjs';
 
 const starter = JSON.parse(readFileSync(join(starterDir(), 'starter.json'), 'utf8'));
 const tmp = () => mkdtempSync(join(tmpdir(), 'lasabro-'));
@@ -78,4 +78,27 @@ test('an edition boots on a Laravel skeleton: its users migration is removed, th
   const auth = readFileSync(join(t, 'api/config/auth.php'), 'utf8');
   assert.match(auth, /Lasabro\\Core\\Models\\User/); assert.ok(!/Clients/.test(auth));
   for (const f of ['bootstrap/app.php', 'routes/api.php', 'routes/channels.php', 'config/sanctum.php', 'database/seeders/DatabaseSeeder.php']) assert.ok(existsSync(join(t, 'api', f)), f);
+});
+
+test('a name typed with its quotes is the same name, and the edition gets the right identifier', () => {
+  assert.equal(cleanName('  "LASABRO Church"  '), 'LASABRO Church');
+  assert.equal(cleanName("'Church'"), 'Church');
+  assert.equal(cleanName('\u201cLASABRO Church\u201d'), 'LASABRO Church');
+  const d = describe('"LASABRO Church"');
+  assert.equal(d.edition_name, 'LASABRO Church'); assert.equal(d.edition_id, 'church'); assert.equal(d.edition_domain, 'church.lasabro.test');
+  assert.equal(describe('Eglise Saint-Jean 2').edition_name, 'LASABRO Eglise Saint-Jean 2');
+  assert.equal(describe('Église').edition_name, 'LASABRO Église');
+});
+
+test('a name that would break the generated files is refused with a clear message', () => {
+  for (const bad of ['Church\'s', 'A"B', 'Sports & Co', 'Back\\slash', '$HOME', 'a<b>', '', '   ', '"']) assert.throws(() => describe(bad), /not a valid edition name|identifier/, JSON.stringify(bad));
+});
+
+test('the generated env file parses: no quote ends up inside a quoted value', () => {
+  const t = tmp();
+  scaffold({ name: '"LASABRO Church"', target: t });
+  const env = readFileSync(join(t, 'api/.env'), 'utf8');
+  assert.match(env, /^LASABRO_EDITION=church$/m);
+  assert.match(env, /^LASABRO_EDITION_NAME="LASABRO Church"$/m);
+  for (const line of env.split('\n').filter((l) => /="/.test(l))) assert.equal((line.match(/"/g) ?? []).length, 2, line);
 });

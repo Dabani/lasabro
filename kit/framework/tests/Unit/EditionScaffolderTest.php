@@ -120,4 +120,24 @@ class EditionScaffolderTest extends TestCase
         $this->assertSame('^4.0', $composer['require']['laravel/sanctum']);
         $this->assertSame('^13.17', $composer['require']['laravel/framework']);
     }
+
+    public function test_a_name_typed_with_its_quotes_is_the_same_name(): void
+    {
+        $this->assertSame('LASABRO Church', EditionScaffolder::cleanName('  "LASABRO Church"  '));
+        $tokens = $this->make()->tokens('"LASABRO Church"');
+        $this->assertSame('LASABRO Church', $tokens['edition_name']);
+        $this->assertSame('church', $tokens['edition_id']);
+    }
+
+    public function test_a_name_that_would_break_the_generated_files_is_refused(): void
+    {
+        foreach (["Church's", 'A"B', 'Sports & Co', '$HOME', 'a<b>', ''] as $bad) {
+            try {
+                $this->make()->tokens($bad);
+                $this->fail('accepted: ' . $bad);
+            } catch (InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
 }

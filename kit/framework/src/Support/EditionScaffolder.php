@@ -39,8 +39,24 @@ class EditionScaffolder
     }
 
     /** @return array<string, string> */
+    /** What a person types as the name, without the spaces and the one pair of quotes people add at a prompt ("LASABRO Church"). */
+    public static function cleanName(string $raw): string
+    {
+        $s = trim($raw);
+        if (preg_match('/^["\'\x{201C}\x{201D}\x{2018}\x{2019}](.*)["\'\x{201C}\x{201D}\x{2018}\x{2019}]$/su', $s, $m)) {
+            $s = trim($m[1]);
+        }
+
+        return $s;
+    }
+
     public function tokens(string $name, ?string $id = null, ?string $primary = null, ?string $secondary = null): array
     {
+        $name = self::cleanName($name);
+        // The name ends up in .env, PHP, TypeScript and HTML files, where quotes and symbols mean different things: only plain characters are accepted.
+        if (! preg_match('/^[\p{L}\p{N}][\p{L}\p{N} .\-]*$/u', $name)) {
+            throw new InvalidArgumentException("\"{$name}\" is not a valid edition name: use letters, digits, spaces, dots and dashes (no quotes, apostrophes or other symbols).");
+        }
         $id ??= self::slugify($name);
         if (! preg_match('/^[a-z][a-z0-9-]{1,40}$/', $id)) {
             throw new InvalidArgumentException("\"{$name}\" gives the identifier \"{$id}\": use 2 to 41 letters, digits or dashes, starting with a letter.");

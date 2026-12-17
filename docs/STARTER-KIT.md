@@ -7,6 +7,8 @@ An **edition** is an application (API + web) that activates a chosen set of plug
 | inside a LASABRO checkout | `php artisan lasabro:edition:new "LASABRO Sports" --plugins=hr,leave` (run in `editions/enterprise/api`) | the checkout (Composer path repositories, npm workspaces `*`) |
 | anywhere else | `npm create lasabro@latest my-sports -- --plugins hr,leave` | the published packages (`^1.0`) |
 
+The edition name accepts letters, digits, spaces, dots and dashes (quotes typed around it are ignored); it is written into `.env`, PHP, TypeScript and HTML files, so quotes, apostrophes and other symbols inside it are refused with a message.
+
 Options common to both: `--id`, `--plugins`, `--primary`, `--secondary`, `--no-skeleton`, `--force`, `--list` (the plugins and what each requires). `core` and `plugin-manager` are always included, and every plugin's requirements are added (`hr` brings `approvals`, `payroll` brings `attendance` and `hr`).
 
 ## What is created
