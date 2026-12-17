@@ -556,6 +556,7 @@ const fr: D = {
   'chat.removed': 'Message supprimé par un animateur.',
   'chat.send': 'Envoyer',
   'chat.read_only': 'La discussion est ouverte pendant la réunion.',
+  'meet.download': 'Télécharger',
 };
 
 const rw: D = {
@@ -834,6 +835,7 @@ const rw: D = {
   'chat.removed': 'Ubutumwa bwasibwe n’uyobora.',
   'chat.send': 'Ohereza',
   'chat.read_only': 'Ibiganiro bikora mu gihe inama iri kuba.',
+  'meet.download': 'Kuramo',
 };
 
 const sw: D = {
@@ -1112,6 +1114,7 @@ const sw: D = {
   'chat.removed': 'Ujumbe umefutwa na mwenyeji.',
   'chat.send': 'Tuma',
   'chat.read_only': 'Mazungumzo yako wazi wakati wa mkutano.',
+  'meet.download': 'Pakua',
 };
 
 export default { en, fr, rw, sw };

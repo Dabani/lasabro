@@ -155,11 +155,14 @@ class EditionScaffolder
         // api: env lines, composer.json
         $this->mkdir($target . '/api');
         $env = $this->fill((string) file_get_contents($this->starterDir . '/api/_env.edition'), $tokens);
-        foreach (['.env.example', '.env'] as $f) {
-            $p = $target . '/api/' . $f;
-            if ($f === '.env.example' || is_file($p)) {
-                file_put_contents($p, (is_file($p) ? (string) file_get_contents($p) : '') . $env);
-            }
+        // `composer create-project --no-scripts` does not create .env: make it from .env.example (with our lines) when it is missing
+        $example = $target . '/api/.env.example';
+        file_put_contents($example, (is_file($example) ? (string) file_get_contents($example) : '') . $env);
+        $envFile = $target . '/api/.env';
+        if (is_file($envFile)) {
+            file_put_contents($envFile, (string) file_get_contents($envFile) . $env);
+        } else {
+            copy($example, $envFile);
         }
         $composerFile = $target . '/api/composer.json';
         $composer = is_file($composerFile)

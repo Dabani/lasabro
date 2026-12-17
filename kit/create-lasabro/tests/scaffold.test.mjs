@@ -42,6 +42,7 @@ test('a standalone edition has no leftover token and the right dependencies', ()
   assert.match(readFileSync(join(t, 'web/index.html'), 'utf8'), /<title>LASABRO Sports<\/title>/);
   assert.match(readFileSync(join(t, 'web/vite.config.ts'), 'utf8'), /sports\.lasabro\.test/);
   assert.match(readFileSync(join(t, 'api/.env.example'), 'utf8'), /LASABRO_EDITION=sports/);
+  assert.match(readFileSync(join(t, 'api/.env'), 'utf8'), /LASABRO_EDITION=sports/);   // key:generate needs a .env
   assert.ok(existsSync(join(t, 'web/.gitignore')) && !existsSync(join(t, 'web/_gitignore')));
   assert.ok(existsSync(join(t, 'web/src/App.tsx')) && existsSync(join(t, 'web/public/favicon.svg')));
   assert.ok(r.plugins.includes('plugin-manager'));

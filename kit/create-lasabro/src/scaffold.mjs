@@ -94,10 +94,13 @@ export function scaffold(o) {
   // api: env lines and the composer.json that lists the plugins
   const envLines = fill(readFileSync(join(dir, 'api/_env.edition'), 'utf8'), tokens);
   mkdirSync(join(o.target, 'api'), { recursive: true });
-  for (const f of ['.env.example', '.env']) {
-    const p = join(o.target, 'api', f);
-    if (f === '.env.example' || existsSync(p)) writeFileSync(p, (existsSync(p) ? readFileSync(p, 'utf8') : '') + envLines);
-  }
+  // `composer create-project --no-scripts` does not create .env: make it from .env.example (with our lines) when it is missing
+  const envExample = join(o.target, 'api', '.env.example');
+  const hadEnvExample = existsSync(envExample);
+  writeFileSync(envExample, (hadEnvExample ? readFileSync(envExample, 'utf8') : '') + envLines);
+  const envFile = join(o.target, 'api', '.env');
+  if (existsSync(envFile)) writeFileSync(envFile, readFileSync(envFile, 'utf8') + envLines);
+  else cpSync(envExample, envFile);
   const composerFile = join(o.target, 'api/composer.json');
   const composer = existsSync(composerFile) ? JSON.parse(readFileSync(composerFile, 'utf8')) : { name: `lasabro/${tokens.edition_id}`, type: 'project', require: { php: '^8.3' }, autoload: { 'psr-4': { 'App\\': 'app/', 'Database\\Seeders\\': 'database/seeders/' } }, 'minimum-stability': 'stable', 'prefer-stable': true };
   composer.require ??= {};

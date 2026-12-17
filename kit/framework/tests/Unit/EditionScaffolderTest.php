@@ -74,6 +74,7 @@ class EditionScaffolderTest extends TestCase
         $this->assertSame('style={{ a: 1 }}', file_get_contents($t . '/web/src/x.tsx'));
         $this->assertStringContainsString("'sports.lasabro.test'", (string) file_get_contents($t . '/api/config/edition.php'));
         $this->assertStringContainsString('LASABRO_EDITION=sports', (string) file_get_contents($t . '/api/.env.example'));
+        $this->assertStringContainsString('LASABRO_EDITION=sports', (string) file_get_contents($t . '/api/.env'));
 
         $composer = json_decode((string) file_get_contents($t . '/api/composer.json'), true);
         $this->assertSame('^1.0', $composer['require']['lasabro/framework']);
