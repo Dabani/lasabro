@@ -2,6 +2,14 @@
 
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Fixed
+- create-lasabro: Windows quoting and composer folder; Windows CI job.
+- CI: Windows job installs PHP with fileinfo
+- API: update Symfony and Guzzle for new security advisories
+- Framework: Patch dot env
+
 ## [1.0.0] - 2026-12-15
 First stable release: the startup kit, 22 plugins and the Enterprise edition.
 

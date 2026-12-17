@@ -1,6 +1,6 @@
 {
   "name": "@lasabro/payroll-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Web screens of Lasabro.Payroll (React + Mantine).",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
@@ -34,9 +34,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@lasabro/kit": "^1.0.0",
-    "@lasabro/kit-react": "^1.0.0",
-    "@lasabro/ui": "^1.0.0"
+    "@lasabro/kit": "^1.0.1",
+    "@lasabro/kit-react": "^1.0.1",
+    "@lasabro/ui": "^1.0.1"
   },
   "peerDependencies": {
     "@mantine/core": "^9.0.0",

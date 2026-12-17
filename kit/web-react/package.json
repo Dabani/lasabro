@@ -1,6 +1,6 @@
 {
   "name": "@lasabro/kit-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LASABRO startup kit, React + Mantine adapter: provider, slots, theme builder.",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
@@ -19,7 +19,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@lasabro/kit": "^1.0.0"
+    "@lasabro/kit": "^1.0.1"
   },
   "peerDependencies": {
     "@mantine/core": "^9.0.0",

@@ -1,6 +1,6 @@
 {
   "name": "@lasabro/kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LASABRO startup kit, web core: plugin registry, manifest, theme tokens. No UI framework inside, so React, Vue, Angular or Flutter-web shells can all use it.",
   "license": "MIT",
   "author": "Robert MAKUTA <dabani.rm@gmail.com> (https://dabani.github.io)",
