@@ -2,6 +2,11 @@
 
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-17
+
+### Fixed
+- LASABRO Edition name Fix.
+
 ## [1.0.1] - 2026-12-17
 
 ### Fixed
