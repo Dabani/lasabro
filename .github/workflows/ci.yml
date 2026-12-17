@@ -81,6 +81,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', extensions: 'fileinfo, mbstring, openssl, curl, zip, intl, pdo_sqlite', coverage: none }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: create-lasabro with the Laravel skeleton
