@@ -2,39 +2,34 @@
 
 namespace Lasabro\Core\Http\Controllers;
 
-use Lasabro\Core\Http\Controllers\Controller;
-use Lasabro\Core\Models\MenuItem;
+use Lasabro\Core\Services\Navigation\NavigationCache;
+use Lasabro\Core\Services\Navigation\NavigationProfileSelector;
 use Lasabro\Core\Services\OrganizationContext;
 
 class MenuController extends Controller
 {
-    /** Permission-filtered accordion tree (max 3 levels). Parents with no visible children and no route are pruned. */
-    public function index(OrganizationContext $ctx)
+    /** The 1.0.0 menu shape, built by the navigation resolver for the person's profile. */
+    public function index(OrganizationContext $ctx, NavigationProfileSelector $selector, NavigationCache $cache)
     {
-        $items = MenuItem::with('permission')->where('is_active', true)
-            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $ctx->organizationId()))
-            ->orderBy('sort_order')->get();
+        return response()->json(['data' => $this->legacy($cache->tree($ctx, $selector->forUser($ctx)))]);
+    }
 
-        $build = function (?string $parent, int $depth) use (&$build, $items, $ctx) {
-            if ($depth > 3) {
-                return [];
+    /** External links are left out (old clients cannot open them), and so is a group they leave empty. */
+    private function legacy(array $nodes): array
+    {
+        $out = [];
+        foreach ($nodes as $n) {
+            if ($n['external_url'] !== null) {
+                continue;
             }
-            $out = [];
-            foreach ($items->where('parent_id', $parent) as $i) {
-                if ($i->permission && ! $ctx->can($i->permission->code)) {
-                    continue;
-                }
-                $children = $build($i->id, $depth + 1);
-                if (! $i->route && ! $children) {
-                    continue;
-                }
-                $out[] = ['id' => $i->id, 'code' => $i->code, 'label_key' => $i->label_key, 'label' => $i->label,
-                    'icon' => $i->icon, 'route' => $i->route, 'children' => $children];
+            $children = $this->legacy($n['children']);
+            if ($n['route'] === null && $children === []) {
+                continue;
             }
+            $out[] = ['id' => $n['id'], 'code' => $n['code'], 'label_key' => $n['label_key'], 'label' => $n['label'],
+                'icon' => $n['icon'], 'route' => $n['route'], 'children' => $children];
+        }
 
-            return $out;
-        };
-
-        return response()->json(['data' => $build(null, 1)]);
+        return $out;
     }
 }

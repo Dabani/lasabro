@@ -39,6 +39,7 @@ class SettingsService
         'procurement.tax_rate_percent' => ['decimal', 0],    // expected tax rate on invoices, in percent; 0 = tax is not checked
         'meeting.followup_due_soon_days' => ['integer', 2],      // resolutions and actions due within this many days are announced to their owner
         'meeting.followup_overdue_repeat_days' => ['integer', 3], // an overdue item is announced again every this many days
+        'navigation.default_profile_id' => ['string', ''],   // navigation profile for people whose roles have none; empty = system navigation
         'appearance.preset' => ['string', 'lasabro'],   // theme preset: lasabro (default) or cops-classic
         'appearance.primary' => ['string', ''],   // primary colour #rrggbb; empty = the preset colour
         'appearance.secondary' => ['string', ''],   // secondary colour #rrggbb; empty = the preset colour

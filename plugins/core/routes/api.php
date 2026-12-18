@@ -18,6 +18,7 @@ Route::post('me/organization', [V1\MeController::class, 'switchOrganization']);
 Route::get('users/{user}/avatar', [V1\MeController::class, 'avatarFile']);
 
 Route::get('menu', [V1\MenuController::class, 'index']);
+Route::get('navigation', [V1\NavigationController::class, 'show']);
 Route::get('dashboard', [V1\DashboardController::class, 'index'])->middleware('perm:dashboard.view');
 
 Route::get('languages', [V1\LookupController::class, 'languages']);

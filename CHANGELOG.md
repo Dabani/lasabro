@@ -2,6 +2,13 @@
 
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- `GET /api/v1/navigation`: the signed-in person's navigation tree, profile, favorites, recent pages and preferences.
+
+### Changed
+- `GET /api/v1/menu` keeps its shape and is now built by the navigation resolver: equal sort orders follow creation order, a navigation profile is honoured where one applies, and external links are left out.
+
 ## [1.0.2] - 2026-12-17
 
 ### Fixed
