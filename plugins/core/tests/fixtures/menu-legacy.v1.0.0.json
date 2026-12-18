@@ -1,0 +1,223 @@
+{
+    "parents": {
+        "": {
+            "children": [
+                "admin",
+                "approvals",
+                "archive",
+                "clients",
+                "compliance",
+                "dashboard",
+                "desk",
+                "files",
+                "invoices",
+                "it",
+                "meetings",
+                "people",
+                "procurement",
+                "projects",
+                "reports",
+                "time"
+            ],
+            "order": null
+        },
+        "admin": {
+            "children": [
+                "admin.access",
+                "admin.organization",
+                "admin.system"
+            ],
+            "order": [
+                "admin.access",
+                "admin.organization",
+                "admin.system"
+            ]
+        },
+        "admin.access": {
+            "children": [
+                "admin.dept_access",
+                "admin.roles",
+                "admin.users"
+            ],
+            "order": [
+                "admin.users",
+                "admin.roles",
+                "admin.dept_access"
+            ]
+        },
+        "admin.organization": {
+            "children": [
+                "admin.departments",
+                "admin.locations",
+                "admin.org_profile"
+            ],
+            "order": [
+                "admin.org_profile",
+                "admin.departments",
+                "admin.locations"
+            ]
+        },
+        "admin.system": {
+            "children": [
+                "admin.approval_flows",
+                "admin.audit",
+                "admin.client_portal",
+                "admin.lookups",
+                "admin.plugins",
+                "admin.rate_cards",
+                "admin.rules",
+                "admin.tax_rates"
+            ],
+            "order": [
+                "admin.lookups",
+                "admin.audit",
+                "admin.rules",
+                "admin.approval_flows",
+                "admin.rate_cards",
+                "admin.tax_rates",
+                "admin.client_portal",
+                "admin.plugins"
+            ]
+        },
+        "archive": {
+            "children": [
+                "archive.access",
+                "archive.disposal",
+                "archive.inventory",
+                "archive.records",
+                "archive.retention"
+            ],
+            "order": [
+                "archive.records",
+                "archive.access",
+                "archive.inventory",
+                "archive.disposal",
+                "archive.retention"
+            ]
+        },
+        "compliance": {
+            "children": [
+                "compliance.audits",
+                "compliance.backups",
+                "compliance.calendar",
+                "compliance.legal",
+                "compliance.reports",
+                "compliance.training"
+            ],
+            "order": [
+                "compliance.calendar",
+                "compliance.legal",
+                "compliance.backups",
+                "compliance.training",
+                "compliance.audits",
+                "compliance.reports"
+            ]
+        },
+        "desk": {
+            "children": [
+                "desk.cases",
+                "desk.chats"
+            ],
+            "order": [
+                "desk.cases",
+                "desk.chats"
+            ]
+        },
+        "it": {
+            "children": [
+                "it.access",
+                "it.assets",
+                "it.incidents"
+            ],
+            "order": [
+                "it.assets",
+                "it.access",
+                "it.incidents"
+            ]
+        },
+        "it.assets": {
+            "children": [
+                "it.assets.movements",
+                "it.assets.register"
+            ],
+            "order": [
+                "it.assets.register",
+                "it.assets.movements"
+            ]
+        },
+        "meetings": {
+            "children": [
+                "meetings.events",
+                "meetings.followups",
+                "meetings.list",
+                "meetings.minutes",
+                "meetings.rooms"
+            ],
+            "order": [
+                "meetings.list",
+                "meetings.rooms",
+                "meetings.minutes",
+                "meetings.followups",
+                "meetings.events"
+            ]
+        },
+        "people": {
+            "children": [
+                "people.attendance_clock",
+                "people.attendance_import",
+                "people.attendance_setup",
+                "people.attendance_team",
+                "people.employees",
+                "people.employment_changes",
+                "people.interviews",
+                "people.leave_me",
+                "people.leave_setup",
+                "people.leave_team",
+                "people.my_employment",
+                "people.my_payslips",
+                "people.payroll_runs",
+                "people.payroll_setup",
+                "people.positions",
+                "people.recruitment",
+                "people.requisitions",
+                "people.reviews",
+                "people.trip_rates",
+                "people.trips",
+                "people.trips_finance"
+            ],
+            "order": [
+                "people.employees",
+                "people.positions",
+                "people.employment_changes",
+                "people.reviews",
+                "people.my_employment",
+                "people.requisitions",
+                "people.recruitment",
+                "people.interviews",
+                "people.attendance_clock",
+                "people.attendance_team",
+                "people.attendance_setup",
+                "people.attendance_import",
+                "people.leave_me",
+                "people.leave_team",
+                "people.leave_setup",
+                "people.trips",
+                "people.trips_finance",
+                "people.trip_rates",
+                "people.payroll_setup",
+                "people.payroll_runs",
+                "people.my_payslips"
+            ]
+        },
+        "procurement": {
+            "children": [
+                "procurement.invoices",
+                "procurement.orders",
+                "procurement.requisitions",
+                "procurement.rfqs",
+                "procurement.suppliers"
+            ],
+            "order": null
+        }
+    }
+}

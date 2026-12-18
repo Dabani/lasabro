@@ -109,4 +109,8 @@ Object.assign(MAP, { IconCoins });
 import { IconPuzzle } from '@tabler/icons-react';
 Object.assign(MAP, { IconPuzzle });
 
+// Shipped 1.0.0 menu icon that was missing from the registry (rendered as the fallback circle).
+import { IconFileText } from '@tabler/icons-react';
+Object.assign(MAP, { IconFileText });
+
 export const iconFor = (name?: string | null): Icon => (name && MAP[name]) || IconCircle;
