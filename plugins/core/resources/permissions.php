@@ -25,4 +25,6 @@ return [
     ['data.import', 'audit', 'Import list data'],
     ['scope.manage', 'access', 'Assign department scope and department heads'],
     ['scope.organization', 'access', 'Organization-wide data scope'],
+    ['navigation.view', 'organization', 'View navigation profiles and preview them'],
+    ['navigation.manage', 'organization', 'Create and edit navigation profiles, custom links and role assignments'],
 ];

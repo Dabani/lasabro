@@ -11,7 +11,13 @@ class MenuItem extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'is_custom' => 'boolean', 'open_in_new_tab' => 'boolean'];
+
+    /** Translations of a custom item's label; the default text is the `label` column. */
+    public function labels()
+    {
+        return $this->hasMany(MenuItemLabel::class);
+    }
 
     public function permission()
     {
