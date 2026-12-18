@@ -154,6 +154,9 @@ Each plugin declares its own in `resources/*.php`; activation upserts them by co
 the central seeders. Permission codes stay character-for-character identical (`hr.leave.request`…), so roles keep working.
 Role matrix management stays in Core; plugins only contribute permissions and default role grants.
 
+`navigation` (`resources/navigation.php`) is the newer declaration for menu items: it creates and owns the rows, where
+`menu` only shows and hides rows written by seeders. Both work side by side. See [PLUGIN-DEVELOPMENT.md](PLUGIN-DEVELOPMENT.md).
+
 ### 3.6 Frontend: dynamic and framework-agnostic (requirement 11)
 Contract between any client and the API: **OpenAPI + `GET /api/v1/kit/manifest`** (edition, enabled plugins and versions, menu
 tree for the user, permissions, widgets, theme tokens, locales). Nothing in it is React-specific.

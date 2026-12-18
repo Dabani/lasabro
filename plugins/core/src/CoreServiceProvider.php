@@ -24,11 +24,12 @@ use Lasabro\Core\Services\Sms\LogSmsGateway;
 use Lasabro\Core\Services\Sms\SmsGateway;
 use Lasabro\Core\Support\Database\ShortNameMySqlConnection;
 use Lasabro\Core\Support\Extensions;
-use Lasabro\Core\Support\PermissionGate;
 use Lasabro\Core\Support\Lasabro\LookupDeclarationHandler;
 use Lasabro\Core\Support\Lasabro\MenuVisibilityHandler;
+use Lasabro\Core\Support\Lasabro\NavigationDeclarationHandler;
 use Lasabro\Core\Support\Lasabro\PermissionDeclarationHandler;
 use Lasabro\Core\Support\Lasabro\WidgetVisibilityHandler;
+use Lasabro\Core\Support\PermissionGate;
 use Lasabro\Framework\Plugin\DeclarationRegistry;
 use Lasabro\Framework\PluginServiceProvider;
 
@@ -68,6 +69,7 @@ class CoreServiceProvider extends PluginServiceProvider
             $registry->register(new LookupDeclarationHandler);
             $registry->register(new PermissionDeclarationHandler);
             $registry->register(new MenuVisibilityHandler);
+            $registry->register(new NavigationDeclarationHandler);
             $registry->register(new WidgetVisibilityHandler);
         });
     }

@@ -12,7 +12,7 @@ plugins/hr/
 ├─ routes/public.php         open; declare throttling inside
 ├─ database/migrations/
 ├─ resources/lang/<locale>/  merged into the application's translation groups (keys do not change)
-├─ resources/permissions.php menu.php widgets.php lookups.php     declarations, one file per declared type
+├─ resources/permissions.php navigation.php menu.php widgets.php lookups.php     declarations, one file per declared type
 ├─ tests/
 └─ docs/
 ```
@@ -66,3 +66,27 @@ Migrations, routes, translations and policies that exist are loaded automaticall
 3. Tables keep `organization_id` and the tenant scope; no ENUM or JSON columns; lookups instead.
 4. Permission codes are stable forever: renaming one breaks every role that has it.
 5. Deactivation hides, it never deletes. Only `lasabro:plugin:uninstall --purge` removes data.
+
+## Navigation items (`resources/navigation.php`)
+A plugin declares its menu items as positional lists and adds `"navigation"` to `extra.lasabro.declares`:
+
+```php
+<?php
+
+// [code, parent code|null, icon, route|null, permission|null, sort order, description key (optional)]
+return [
+    ['people',               null,     'IconUsersGroup', null,             null,            40],
+    ['people.employees',     'people', 'IconUsers',      '/hr/employees',  'employee.view', 1],
+    ['people.my_employment', 'people', 'IconUser',       '/me/employment', 'hr.self.view',  5],
+];
+```
+
+* A row with a route is a link; a row without one is a group. The label is the web translation key `menu.<code>`.
+* The menu has at most three levels, and a link has no children.
+* A parent is a code from the same file, or one that already exists.
+* Activation stops with a message naming the entry when the file is wrong. An unknown permission is an error.
+* Order matters in `declares`: put `navigation` after `permissions`, and after whatever creates a parent it refers to.
+* Activating again updates the rows. A row made by a seeder is taken over; a row of another plugin is refused.
+* Do not list the same code in `menu.php` and `navigation.php`. When a plugin moves to `navigation.php`, remove its
+  `menu.php` and the menu part of its seeders in the same change, then run `php artisan lasabro:plugin:activate <Plugin.Id>`
+  on existing installations.

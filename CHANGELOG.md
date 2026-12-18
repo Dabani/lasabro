@@ -4,6 +4,9 @@ All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 ### Added
+- Plugin declaration `resources/navigation.php`: a plugin creates and owns its menu items.
+
+### Added
 - `GET /api/v1/navigation`: the signed-in person's navigation tree, profile, favorites, recent pages and preferences.
 
 ### Changed
