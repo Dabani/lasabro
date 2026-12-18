@@ -21,10 +21,7 @@ class NavigationResolver
      */
     public function resolve(string $organizationId, ?string $profileId, array $permissionCodes, ?callable $canCheck = null): array
     {
-        $items = $this->catalog->items($organizationId);
-        if ($profileId !== null) {
-            $items = $this->applyLayers($items, $organizationId, $profileId);
-        }
+        $items = $this->effectiveItems($organizationId, $profileId);
 
         $can = $canCheck ?? fn (string $code): bool => in_array($code, $permissionCodes, true);
         $children = [];
@@ -37,6 +34,25 @@ class NavigationResolver
         unset($siblings);
 
         return $this->build($children, '', $can, 1);
+    }
+
+    /**
+     * Every active item with the values it has under the profile, before permissions and pruning.
+     * With $discard false the profile's moves are applied as saved, so a caller can find the unsafe ones.
+     *
+     * @return array<string, array<string, mixed>> keyed by item id
+     */
+    public function effectiveItems(string $organizationId, ?string $profileId, bool $discard = true): array
+    {
+        $items = $this->catalog->items($organizationId);
+
+        return $profileId === null ? $items : $this->applyLayers($items, $organizationId, $profileId, $discard);
+    }
+
+    /** @return list<string> ids of the given items whose parent, as set in $items, breaks the structure rules */
+    public function unsafeMoves(array $items, array $ids): array
+    {
+        return array_values(array_filter($ids, fn (string $id) => ! $this->moveIsSafe($items, $id)));
     }
 
     private function build(array $children, string $parent, callable $can, int $depth): array
@@ -73,7 +89,7 @@ class NavigationResolver
     }
 
     /** Applies the base profile (if any) and then the profile. A profile of another organization is never loaded. */
-    private function applyLayers(array $items, string $organizationId, string $profileId): array
+    private function applyLayers(array $items, string $organizationId, string $profileId, bool $discard = true): array
     {
         $profiles = DB::table('navigation_profiles')->where('organization_id', $organizationId)
             ->where(fn ($q) => $q->where('id', $profileId)->orWhereIn('id', fn ($s) => $s->select('base_profile_id')
@@ -117,7 +133,7 @@ class NavigationResolver
             }
         }
 
-        return $this->discardUnsafeMoves($items, $rowParent, $profileId);
+        return $discard ? $this->discardUnsafeMoves($items, $rowParent, $profileId) : $items;
     }
 
     /** Puts an item back under its own parent when the override would break the structure. */
@@ -175,16 +191,17 @@ class NavigationResolver
         if ($depth > Limits::MAX_DEPTH) {
             return false;
         }
-        $hasChildren = false;
+        if ($depth === Limits::MAX_DEPTH && $this->isGroup($items[$id])) {
+            return false;   // level 3 holds links only
+        }
         foreach ($items as $childId => $child) {
             if ($child['parent'] === $id) {
-                $hasChildren = true;
                 if (! $this->subtreeFits($items, $childId, $depth + 1)) {
                     return false;
                 }
             }
         }
 
-        return ! ($hasChildren && $depth === Limits::MAX_DEPTH);
+        return true;
     }
 }

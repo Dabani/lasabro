@@ -4,6 +4,9 @@ All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 ### Added
+- Navigation administration API under `/api/v1/navigation`: profiles, the editable tree, bulk save of overrides, role assignment, the organization default, preview, and custom items. Needs `navigation.view` or `navigation.manage`. Changes are audited.
+
+### Added
 - Plugin declaration `resources/navigation.php`: a plugin creates and owns its menu items.
 
 ### Added

@@ -28,7 +28,7 @@ class NavigationCatalog
         $out = [];
         foreach ($rows as $r) {
             $out[$r->id] = [
-                'id' => $r->id, 'code' => $r->code, 'label_key' => $r->label_key,
+                'id' => $r->id, 'plugin_id' => $r->plugin_id, 'code' => $r->code, 'label_key' => $r->label_key,
                 'label' => $r->is_custom ? $r->label : null, 'labels' => $labels[$r->id] ?? [],
                 'icon' => $r->icon, 'route' => $r->route ?: null, 'external_url' => $r->external_url ?: null,
                 'open_in_new_tab' => (bool) $r->open_in_new_tab, 'description_key' => $r->description_key,

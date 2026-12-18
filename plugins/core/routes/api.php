@@ -19,6 +19,20 @@ Route::get('users/{user}/avatar', [V1\MeController::class, 'avatarFile']);
 
 Route::get('menu', [V1\MenuController::class, 'index']);
 Route::get('navigation', [V1\NavigationController::class, 'show']);
+Route::get('navigation/profiles', [V1\NavigationProfileController::class, 'index'])->middleware('perm:navigation.view');
+Route::get('navigation/profiles/{profile}/tree', [V1\NavigationProfileController::class, 'tree'])->middleware('perm:navigation.view');
+Route::get('navigation/profiles/{profile}/preview', [V1\NavigationProfileController::class, 'preview'])->middleware('perm:navigation.view');
+Route::middleware(['perm:navigation.manage', 'throttle:60,1'])->group(function () {
+    Route::post('navigation/profiles', [V1\NavigationProfileController::class, 'store']);
+    Route::patch('navigation/profiles/{profile}', [V1\NavigationProfileController::class, 'update']);
+    Route::delete('navigation/profiles/{profile}', [V1\NavigationProfileController::class, 'destroy']);
+    Route::put('navigation/profiles/{profile}/items', [V1\NavigationProfileController::class, 'saveItems']);
+    Route::put('navigation/profiles/{profile}/roles', [V1\NavigationProfileController::class, 'assignRoles']);
+    Route::put('navigation/default-profile', [V1\NavigationProfileController::class, 'setDefault']);
+    Route::post('navigation/custom-items', [V1\CustomNavigationItemController::class, 'store']);
+    Route::patch('navigation/custom-items/{item}', [V1\CustomNavigationItemController::class, 'update']);
+    Route::delete('navigation/custom-items/{item}', [V1\CustomNavigationItemController::class, 'destroy']);
+});
 Route::get('dashboard', [V1\DashboardController::class, 'index'])->middleware('perm:dashboard.view');
 
 Route::get('languages', [V1\LookupController::class, 'languages']);

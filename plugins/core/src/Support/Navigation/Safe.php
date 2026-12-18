@@ -40,10 +40,16 @@ final class Safe
     /** Checked after trimming: callers must store the trimmed text. */
     public static function label(string $v): bool
     {
+        return self::text($v, Limits::LABEL_MAX);
+    }
+
+    /** One line of text of 1 to $max characters without control or invisible format characters. */
+    public static function text(string $v, int $max): bool
+    {
         $t = trim($v);
         $length = mb_strlen($t);
 
-        return $length >= 1 && $length <= Limits::LABEL_MAX && preg_match('/\p{C}/u', $t) === 0;
+        return $length >= 1 && $length <= $max && preg_match('/\p{C}/u', $t) === 0;
     }
 
     /** A menu code such as `people.employees`. */
