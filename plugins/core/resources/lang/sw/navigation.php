@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'not_visible' => 'Ukurasa huu haupatikani kwako.',
     'invalid' => 'Thamani hii hairuhusiwi.',
     'version_conflict' => 'Mtu mwingine amebadilisha hili. Pakia upya kisha ujaribu tena.',
     'profile_in_use' => 'Wasifu huu ni msingi wa wasifu mwingine au ni chaguo-msingi la shirika.',

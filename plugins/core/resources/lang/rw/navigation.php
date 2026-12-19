@@ -2,6 +2,7 @@
 
 // rw: first pass, needs review by a native speaker before release (gate G-5).
 return [
+    'not_visible' => 'Uru rupapuro ntirwemerewe wowe.',
     'invalid' => 'Aka gaciro ntikemewe.',
     'version_conflict' => 'Hari undi muntu wabihinduye. Ongera ufungure maze ugerageze.',
     'profile_in_use' => 'Uyu mwirondoro ni ishingiro ry’undi mwirondoro cyangwa ni uwa mbere w’umuryango.',

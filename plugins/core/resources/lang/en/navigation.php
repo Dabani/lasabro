@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'not_visible' => 'This page is not available to you.',
     'invalid' => 'This value is not allowed.',
     'version_conflict' => 'This was changed by someone else. Reload and try again.',
     'profile_in_use' => 'This profile is the base of another profile or the organization default.',

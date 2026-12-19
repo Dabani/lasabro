@@ -15,6 +15,12 @@ Route::patch('me', [V1\MeController::class, 'update']);
 Route::post('me/password', [V1\MeController::class, 'password']);
 Route::post('me/avatar', [V1\MeController::class, 'avatar']);
 Route::post('me/organization', [V1\MeController::class, 'switchOrganization']);
+Route::middleware('throttle:120,1')->group(function () {
+    Route::put('me/navigation/preferences', [V1\MeNavigationController::class, 'preferences']);
+    Route::put('me/navigation/favorites', [V1\MeNavigationController::class, 'favorites']);
+    Route::post('me/navigation/recents', [V1\MeNavigationController::class, 'recordRecent']);
+    Route::delete('me/navigation/recents', [V1\MeNavigationController::class, 'clearRecents']);
+});
 Route::get('users/{user}/avatar', [V1\MeController::class, 'avatarFile']);
 
 Route::get('menu', [V1\MenuController::class, 'index']);
