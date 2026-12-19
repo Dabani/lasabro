@@ -18,7 +18,8 @@
     "./lib/*": "./src/lib/*.ts",
     "./types": "./src/types.ts",
     "./languages": "./src/languages.ts",
-    "./i18n/*": "./src/i18n/*.ts"
+    "./i18n/*": "./src/i18n/*.ts",
+    "./navigation": "./src/navigation/index.ts"
   },
   "files": [
     "src"
@@ -35,7 +36,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "*",
-    "react-router-dom": "*"
+    "react-router-dom": "*",
+    "@mantine/hooks": "^9.0.0"
   },
   "repository": {
     "type": "git",
@@ -48,5 +50,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@lasabro/kit": "^1.0.2"
   }
 }

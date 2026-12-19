@@ -113,4 +113,21 @@ Object.assign(MAP, { IconPuzzle });
 import { IconFileText } from '@tabler/icons-react';
 Object.assign(MAP, { IconFileText });
 
+// Navigation shell and Studio icons (9.10).
+import {
+  IconStar, IconStarFilled, IconSearch, IconExternalLink, IconLayoutSidebar, IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand,
+  IconChevronLeft, IconChevronRight, IconBookmark, IconFolder, IconFile, IconLink, IconChartPie, IconCalendar, IconMail, IconPhone, IconMessage,
+  IconHelp, IconInfoCircle, IconTool, IconLock, IconCloud, IconDownload, IconUpload, IconPrinter, IconReport, IconClipboard, IconBriefcase,
+  IconHome, IconTruck, IconCreditCard, IconReceipt, IconTag, IconBell, IconBulb, IconFlag, IconHeart,
+} from '@tabler/icons-react';
+Object.assign(MAP, {
+  IconStar, IconStarFilled, IconSearch, IconExternalLink, IconLayoutSidebar, IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand,
+  IconChevronLeft, IconChevronRight, IconBookmark, IconFolder, IconFile, IconLink, IconChartPie, IconCalendar, IconMail, IconPhone, IconMessage,
+  IconHelp, IconInfoCircle, IconTool, IconLock, IconCloud, IconDownload, IconUpload, IconPrinter, IconReport, IconClipboard, IconBriefcase,
+  IconHome, IconTruck, IconCreditCard, IconReceipt, IconTag, IconBell, IconBulb, IconFlag, IconHeart,
+});
+
+/** Every name the registry knows, sorted: what an icon picker offers. */
+export const ICON_NAMES: string[] = Object.keys(MAP).sort();
+
 export const iconFor = (name?: string | null): Icon => (name && MAP[name]) || IconCircle;

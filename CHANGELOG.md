@@ -4,6 +4,9 @@ All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 ### Added
+- Web: pure navigation helpers in `@lasabro/kit` (active trail, labels, search, quick access) and a `NavigationProvider` with optimistic favorites in `@lasabro/ui/navigation`. Icon registry gains 40 icons and `ICON_NAMES`. Not used by any screen yet.
+
+### Added
 - Personal navigation API: `PUT /api/v1/me/navigation/preferences`, `PUT /api/v1/me/navigation/favorites`, `POST` and `DELETE /api/v1/me/navigation/recents`.
 
 ### Added
