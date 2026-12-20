@@ -36,8 +36,7 @@ const listing = (mode: 'disabled' | 'cli' | 'web' = 'cli') => ({
   },
 });
 
-function renderPage() {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+function renderPage(qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   return render(<QueryClientProvider client={qc}><MantineProvider><PluginsPage /></MantineProvider></QueryClientProvider>);
 }
 
@@ -76,6 +75,19 @@ describe('PluginsPage', () => {
     fireEvent.click(within(screen.getByRole('dialog')).getByText('plugins.action.activate'));
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/plugins/Lasabro.Payroll/activate', { with_dependencies: true, adopt: true }));
     await waitFor(() => expect(toasts.ok).toHaveBeenCalled());
+  });
+
+  it('refreshes the navigation and the legacy menu after a plugin is activated (T-38)', async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const spy = vi.spyOn(qc, 'invalidateQueries');
+    renderPage(qc);
+    const rowEl = (await screen.findByText('Payroll')).closest('tr') as HTMLElement;
+    fireEvent.click(within(rowEl).getByText('plugins.action.activate_deps'));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByText('plugins.action.activate'));
+    await waitFor(() => expect(toasts.ok).toHaveBeenCalled());
+    const keys = spy.mock.calls.map((c) => JSON.stringify((c[0] as { queryKey: unknown[] }).queryKey));
+    expect(keys).toContain('["navigation"]');
+    expect(keys).toContain('["menu"]');
   });
 
   it('a blocked action is disabled and its reason is available', async () => {

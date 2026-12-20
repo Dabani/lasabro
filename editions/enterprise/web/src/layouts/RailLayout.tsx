@@ -4,7 +4,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@lasabro/ui/auth/AuthContext';
-import { NavDrawer, NavPanel, NavRail, NavigationProvider, QUICK_CODE, RAIL_WIDTH, focusPanel, focusRailItem, useNavigation } from '@lasabro/ui/navigation';
+import { CommandPalette, NavBreadcrumbs, NavDrawer, NavPanel, NavRail, NavigationProvider, QUICK_CODE, RAIL_WIDTH, focusPanel, focusRailItem, useNavigation } from '@lasabro/ui/navigation';
 import { Slot, useKit } from '@lasabro/kit-react';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { RouteBoundary } from '@/components/RouteBoundary';
@@ -25,9 +25,10 @@ function RailShell() {
   const { t } = useTranslation();
   const { me, can } = useAuth();
   const { theme } = useKit();
-  const { trail, panelCollapsed } = useNavigation();
+  const { trail, panelCollapsed, recordVisit } = useNavigation();
   const { pathname } = useLocation();
   const [drawerOpened, drawer] = useDisclosure(false);
+  const [paletteOpened, palette] = useDisclosure(false);
   const [previewCode, setPreviewCode] = useState<string | null>(null);
   const [overlayOpen, setOverlayOpen] = useState(false);
 
@@ -38,6 +39,10 @@ function RailShell() {
 
   // A new page ends any preview and closes the floating panel.
   useEffect(() => { setPreviewCode(null); setOverlayOpen(false); }, [pathname]);
+
+  // Every page that is a link of the tree goes to the recent list (the provider skips external links, repeats and unknown pages).
+  const visitedCode = trail.length > 0 ? trail[trail.length - 1].code : null;
+  useEffect(() => { if (visitedCode !== null) recordVisit(visitedCode); }, [visitedCode]);   // only a different page counts: recordVisit changes identity with every state update
 
   // The floating panel gives way to Escape and hands focus back to the rail item that opened it (R-56).
   useEffect(() => {
@@ -73,7 +78,7 @@ function RailShell() {
         navbar={{ width: RAIL_WIDTH + (panelDocked ? panelWidth : 0), breakpoint: 'md', collapsed: { mobile: true } }}
         padding={{ base: 'sm', sm: 'md', lg: 'lg' }}
       >
-        <ShellHeader burger={<Burger opened={drawerOpened} onClick={drawer.toggle} hiddenFrom="md" size="sm" aria-label={t('nav.primary')} />} />
+        <ShellHeader onOpenSearch={palette.open} burger={<Burger opened={drawerOpened} onClick={drawer.toggle} hiddenFrom="md" size="sm" aria-label={t('nav.primary')} />} />
 
         <AppShell.Navbar>
           <Box visibleFrom="md" h="100%" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
@@ -92,6 +97,7 @@ function RailShell() {
 
         <AppShell.Main id="main" tabIndex={-1}>
           <OfflineBanner />
+          <NavBreadcrumbs />
           <Slot name="page.header" can={can} />
           <RouteBoundary><Outlet /></RouteBoundary>
           <Slot name="page.footer" can={can} />
@@ -113,6 +119,7 @@ function RailShell() {
       )}
 
       <NavDrawer opened={drawerOpened} onClose={drawer.close} />
+      <CommandPalette opened={paletteOpened} onOpen={palette.open} onClose={palette.close} />
     </>
   );
 }

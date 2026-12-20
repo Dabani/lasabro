@@ -52,7 +52,8 @@ Layouts are registered by id in `src/layouts/index.ts` (`sidebar` and `rail`); t
 * `sidebar` (default): the accordion sidebar fed by `GET /api/v1/menu`.
 * `rail`: a 72 px strip of module icons plus a panel listing the selected module's destinations, fed by `GET /api/v1/navigation`. Below the `md` breakpoint both give way to a drawer. The panel can be collapsed per user; when collapsed, choosing a module opens it as an overlay. Select it with the organization setting `appearance.layout = rail`; set it back to `sidebar` to roll back.
 * Both layouts share `ShellHeader` (`src/components/ShellHeader.tsx`). The `rail` layout renders the slot `sidebar.top` above the rail (it was declared but never rendered by `sidebar`) and `sidebar.bottom` at the bottom of the docked panel (not of the overlay).
-* The components live in `@lasabro/ui/navigation` (`NavigationProvider`, `NavRail`, `NavPanel`, `NavDrawer`, `QuickAccess`), the pure logic in `@lasabro/kit` (`navigation.ts`). Shell texts are the `nav.*` keys of `src/i18n/features/app.ts`.
+* The `rail` layout also mounts a command palette (`Ctrl`/`Cmd` + `K` from anywhere, or the header search button; it searches only the pages of the user's own resolved navigation), breadcrumbs above the page, and records each page visited in the user's recent list. After a plugin is activated or deactivated the Plugin Manager refreshes both `['navigation']` and `['menu']` (`invalidateNavigation` from `@lasabro/ui/navigation`).
+* The components live in `@lasabro/ui/navigation` (`NavigationProvider`, `NavRail`, `NavPanel`, `NavDrawer`, `QuickAccess`, `CommandPalette`, `NavBreadcrumbs`), the pure logic in `@lasabro/kit` (`navigation.ts`). Shell texts are the `nav.*` keys of `src/i18n/features/app.ts`.
 
 ## One web package per plugin, one shared UI package
 The screens of every plugin live in the plugin, next to its PHP:

@@ -45,9 +45,10 @@ export interface ApiMock { get: ReturnType<typeof vi.fn>; put: ReturnType<typeof
 /** The current path, readable in tests. */
 function Where() { return <output data-testid="where">{useLocation().pathname}</output>; }
 
-export function renderWithNavigation(ui: ReactNode, opts: { api: ApiMock; payload?: NavigationPayload; path?: string; client?: QueryClient }): RenderResult & { client: QueryClient } {
+export function renderWithNavigation(ui: ReactNode, opts: { api: ApiMock; payload?: NavigationPayload; path?: string; client?: QueryClient; get?: () => Promise<unknown> }): RenderResult & { client: QueryClient } {
   const client = opts.client ?? new QueryClient({ defaultOptions: { queries: { retry: false } } });
   opts.api.get.mockResolvedValue({ data: { data: opts.payload ?? makePayload() } });
+  if (opts.get) opts.api.get.mockImplementation(opts.get);
   opts.api.put.mockImplementation(async (url: string, body: Record<string, unknown>) => ({ data: { data: url.endsWith('favorites') ? { codes: body.codes } : body } }));
   opts.api.post.mockResolvedValue({});
   opts.api.delete.mockResolvedValue({});

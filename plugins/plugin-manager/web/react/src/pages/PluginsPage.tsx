@@ -4,6 +4,7 @@ import { notifications } from '@mantine/notifications';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { api } from '@lasabro/ui/api/client';
+import { invalidateNavigation } from '@lasabro/ui/navigation';
 import { useAuth } from '@lasabro/ui/auth/AuthContext';
 import { PageHeader } from '@lasabro/ui/components/PageHeader';
 import { toastError, toastOk } from '@lasabro/ui/lib/ui';
@@ -60,6 +61,7 @@ export function PluginsPage() {
 
   const done = (key: string, row: PluginRow, warnings?: string[]) => {
     void qc.invalidateQueries({ queryKey: ['plugins'] });
+    void invalidateNavigation(qc);   // a plugin switched on or off adds or removes menu items
     toastOk(t(key, { name: row.title }));
     (warnings ?? []).forEach((w) => notifications.show({ color: 'yellow', title: t('plugins.warnings'), message: w }));
   };
@@ -219,7 +221,7 @@ export function PluginsPage() {
         )}
       </Drawer>
 
-      {operationId && <OperationDrawer id={operationId} onClose={() => setOperationId(null)} onFinished={() => { void qc.invalidateQueries({ queryKey: ['plugins'] }); }} />}
+      {operationId && <OperationDrawer id={operationId} onClose={() => setOperationId(null)} onFinished={() => { void qc.invalidateQueries({ queryKey: ['plugins'] }); void invalidateNavigation(qc); }} />}
 
       {pending && (() => {
         const c = confirmText(pending);

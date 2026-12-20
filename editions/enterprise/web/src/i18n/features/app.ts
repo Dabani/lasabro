@@ -116,6 +116,11 @@ const en: D = {
   'nav.search': 'Search pages',
   'nav.search_hint': 'Press Ctrl K to search every page.',
   'nav.error.save': 'Could not save your navigation settings.',
+  'nav.breadcrumb': 'Breadcrumb',
+  'nav.search_placeholder': 'Search pages and settings…',
+  'nav.palette_count': '{{count}} results',
+  'nav.palette_none': 'No page matches “{{query}}”.',
+  'nav.palette_keys': 'Enter to open · Ctrl Enter for a new tab · Esc to close',
 };
 
 const fr: D = {
@@ -233,6 +238,11 @@ const fr: D = {
   'nav.search': 'Rechercher des pages',
   'nav.search_hint': 'Appuyez sur Ctrl K pour rechercher dans toutes les pages.',
   'nav.error.save': 'Impossible d’enregistrer vos réglages de navigation.',
+  'nav.breadcrumb': 'Fil d’Ariane',
+  'nav.search_placeholder': 'Rechercher des pages et des réglages…',
+  'nav.palette_count': '{{count}} résultats',
+  'nav.palette_none': 'Aucune page ne correspond à « {{query}} ».',
+  'nav.palette_keys': 'Entrée pour ouvrir · Ctrl Entrée pour un nouvel onglet · Échap pour fermer',
 };
 
 const rw: D = {
@@ -350,6 +360,11 @@ const rw: D = {
   'nav.search': 'Shakisha paji',
   'nav.search_hint': 'Kanda Ctrl K kugira ngo ushakishe paji zose.',
   'nav.error.save': 'Ntibyashobotse kubika amahitamo yawe ya menu.',
+  'nav.breadcrumb': 'Aho uri ku rubuga',
+  'nav.search_placeholder': 'Shakisha paji n’amahitamo…',
+  'nav.palette_count': 'Ibyabonetse: {{count}}',
+  'nav.palette_none': 'Nta paji ihuye na “{{query}}”.',
+  'nav.palette_keys': 'Kanda Enter ufungure · Ctrl Enter mu tabo nshya · Esc ufunge',
 };
 
 const sw: D = {
@@ -467,6 +482,11 @@ const sw: D = {
   'nav.search': 'Tafuta kurasa',
   'nav.search_hint': 'Bonyeza Ctrl K kutafuta kurasa zote.',
   'nav.error.save': 'Imeshindikana kuhifadhi mipangilio yako ya urambazaji.',
+  'nav.breadcrumb': 'Mahali ulipo',
+  'nav.search_placeholder': 'Tafuta kurasa na mipangilio…',
+  'nav.palette_count': 'Matokeo {{count}}',
+  'nav.palette_none': 'Hakuna ukurasa unaolingana na “{{query}}”.',
+  'nav.palette_keys': 'Enter kufungua · Ctrl Enter kwa kichupo kipya · Esc kufunga',
 };
 
 export default { en, fr, rw, sw };

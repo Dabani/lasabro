@@ -38,7 +38,7 @@ beforeAll(() => {
   window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as never;
   (globalThis as Record<string, unknown>).ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
 });
-beforeEach(() => { Object.values(api).forEach((m) => m.mockReset()); api.put.mockResolvedValue({ data: { data: {} } }); });
+beforeEach(() => { Object.values(api).forEach((m) => m.mockReset()); api.put.mockResolvedValue({ data: { data: {} } }); api.post.mockResolvedValue({}); api.delete.mockResolvedValue({}); });
 afterEach(cleanup);
 
 const mount = async (collapsed = false) => {
@@ -98,5 +98,30 @@ describe('RailLayout', () => {
     await screen.findByRole('navigation', { name: 'Administration' });
     fireEvent.click(screen.getByRole('button', { name: 'Administration' }));
     await waitFor(() => expect(screen.queryByRole('navigation', { name: 'Administration' })).toBeNull());
+  });
+
+  it('opens the command palette from the header button and from Ctrl+K', async () => {
+    await mount();
+    fireEvent.click(screen.getByRole('button', { name: 'nav.search' }));
+    expect(await screen.findByRole('combobox')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('combobox')).toBeNull());
+    fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true });
+    expect(await screen.findByRole('combobox')).toBeTruthy();
+  });
+
+  it('shows breadcrumbs at the top of main, above the page', async () => {
+    await mount();
+    const crumbs = await screen.findByRole('navigation', { name: 'nav.breadcrumb' });
+    const main = screen.getByRole('main');
+    expect(main.contains(crumbs)).toBe(true);
+    expect(crumbs.compareDocumentPosition(screen.getByText('page body')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(crumbs).getByText('Employees').getAttribute('aria-current')).toBe('page');
+  });
+
+  it('records the page being shown as a recent page, once, after a second', async () => {
+    await mount();
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/me/navigation/recents', { code: 'hr.employees' }), { timeout: 3000 });
+    expect(api.post).toHaveBeenCalledTimes(1);
   });
 });
