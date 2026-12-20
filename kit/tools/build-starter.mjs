@@ -17,14 +17,17 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ent = join(root, 'editions/enterprise/web');
 const out = join(root, 'kit/starter');
 const check = process.argv.includes('--check');
+/** Text is compared and generated with LF endings: on Windows git may check files out with CRLF. */
+const lf = (text) => text.replace(/\r\n/g, '\n');
+const isText = (buf) => !buf.includes(0);
 
 const SHELL = [
   'index.html', 'tsconfig.json', 'vite.config.ts', 'scripts/check-bundle-size.mjs',
   'src/main.tsx', 'src/styles.css', 'src/kit/KitRoot.tsx', 'src/kit/manifestClient.ts',
-  'src/layouts/AppLayout.tsx', 'src/layouts/index.ts', 'src/pages/LoginPage.tsx', 'src/pages/PasswordPages.tsx',
+  'src/layouts/AppLayout.tsx', 'src/layouts/RailLayout.tsx', 'src/layouts/index.ts', 'src/pages/LoginPage.tsx', 'src/pages/PasswordPages.tsx',
   'src/components/InstallPrompt.tsx', 'src/components/NoActivePlugins.tsx', 'src/components/NotificationBell.tsx',
   'src/components/OfflineBanner.tsx', 'src/components/PasswordChecklist.tsx', 'src/components/RequirePermission.tsx',
-  'src/components/RouteBoundary.tsx', 'src/components/SidebarMenu.tsx', 'src/components/UpdatePrompt.tsx',
+  'src/components/RouteBoundary.tsx', 'src/components/ShellHeader.tsx', 'src/components/SidebarMenu.tsx', 'src/components/UpdatePrompt.tsx',
   'src/lib/passwordRules.ts', 'src/i18n/index.ts', 'src/i18n/slice.ts', 'src/i18n/vite-slices.d.ts',
   'src/i18n/en.ts', 'src/i18n/fr.ts', 'src/i18n/rw.ts', 'src/i18n/sw.ts', 'src/i18n/features/app.ts',
 ];
@@ -47,7 +50,7 @@ const TOKENS = {
 
 const files = new Map();   // relative path under kit/starter -> content (string) | { copyFrom }
 for (const rel of SHELL) {
-  let text = readFileSync(join(ent, rel), 'utf8');
+  let text = lf(readFileSync(join(ent, rel), 'utf8'));
   for (const [from, to] of TOKENS[rel] ?? []) {
     if (!text.includes(from)) { console.error(`✘ ${rel}: expected text not found: ${from}`); process.exit(2); }
     text = text.split(from).join(to);
@@ -56,9 +59,9 @@ for (const rel of SHELL) {
 }
 
 // API shell
-for (const rel of API_SHELL) files.set(`api/${rel}`, readFileSync(join(entApi, rel), 'utf8'));
+for (const rel of API_SHELL) files.set(`api/${rel}`, lf(readFileSync(join(entApi, rel), 'utf8')));
 { // config/auth.php: the Enterprise one adds a client guard that needs the clients plugin
-  let auth = readFileSync(join(entApi, 'config/auth.php'), 'utf8');
+  let auth = lf(readFileSync(join(entApi, 'config/auth.php'), 'utf8'));
   for (const line of ["use Lasabro\\Clients\\Models\\ClientIdentity;\n", "        'client' => ['driver' => 'session', 'provider' => 'client_identities'],\n", "        'client_identities' => ['driver' => 'eloquent', 'model' => ClientIdentity::class],\n"]) {
     if (!auth.includes(line)) { console.error(`✘ api/config/auth.php: expected line not found: ${line.trim()}`); process.exit(2); }
     auth = auth.replace(line, '');
@@ -94,18 +97,19 @@ files.set('web/package.base.json', JSON.stringify(base, null, 2) + '\n');
 let drift = 0;
 const write = (rel, content) => {
   const p = join(out, rel);
-  if (check) { if (!existsSync(p) || readFileSync(p, 'utf8') !== content) { console.error(`✘ drift: kit/starter/${rel}`); drift++; } return; }
+  if (check) { if (!existsSync(p) || lf(readFileSync(p, 'utf8')) !== content) { console.error(`✘ drift: kit/starter/${rel}`); drift++; } return; }
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, content);
 };
 for (const [rel, content] of files) write(rel, content);
 
-// public assets (binary): copied as they are
+// public assets: copied as they are; compared exactly when binary, ignoring line endings when text (an SVG may be checked out with CRLF)
+const sameFile = (a, b) => (isText(a) && isText(b) ? lf(a.toString('utf8')) === lf(b.toString('utf8')) : a.equals(b));
 function* walk(d) { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) yield* walk(p); else yield p; } }
 if (existsSync(join(ent, PUBLIC_DIR))) {
   for (const p of walk(join(ent, PUBLIC_DIR))) {
     const rel = relative(ent, p).split('\\').join('/');
-    if (check) { const q = join(out, 'web', rel); if (!existsSync(q) || !readFileSync(q).equals(readFileSync(p))) { console.error(`✘ drift: kit/starter/web/${rel}`); drift++; } }
+    if (check) { const q = join(out, 'web', rel); if (!existsSync(q) || !sameFile(readFileSync(q), readFileSync(p))) { console.error(`✘ drift: kit/starter/web/${rel}`); drift++; } }
     else { mkdirSync(dirname(join(out, 'web', rel)), { recursive: true }); cpSync(p, join(out, 'web', rel)); }
   }
 }

@@ -20,3 +20,9 @@ body { font-family: Verdana, Geneva, Tahoma, sans-serif; -webkit-tap-highlight-c
 .rich-content h2 { font-size: 1.15em; margin: .8em 0 .4em; } .rich-content h3 { font-size: 1.05em; margin: .8em 0 .4em; }
 .rich-content blockquote { margin: 0 0 .6em; padding-left: .9em; border-left: 3px solid var(--mantine-color-brand-3); color: var(--mantine-color-dimmed); }
 .rich-content a { color: var(--mantine-color-brand-6); }
+
+/* navigation */
+/* Skip link of the `rail` layout: off screen until it takes focus (cannot be done with style props). */
+.lasabro-skip { position: absolute; left: -9999px; top: 8px; z-index: var(--mantine-z-index-max); padding: 8px 12px; background: var(--mantine-color-body); color: var(--mantine-color-text); border: 1px solid var(--mantine-color-default-border); border-radius: var(--mantine-radius-sm); }
+.lasabro-skip:focus { left: 8px; }
+@media print { .lasabro-skip { display: none !important; } }
