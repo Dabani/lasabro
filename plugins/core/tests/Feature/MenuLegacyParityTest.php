@@ -17,6 +17,15 @@ class MenuLegacyParityTest extends TestCase
 
     private const FIXTURE = __DIR__.'/../fixtures/menu-legacy.v1.0.0.json';
 
+    /**
+     * Menu items added on purpose after 1.0.0, parent code => child codes. The 1.0.0 fixture is never edited: a new item is listed here,
+     * with the bundle that adds it. Anything else that appears, disappears or moves still fails this test.
+     * N-09: the Navigation Studio screen.
+     */
+    private const ADDED_SINCE_1_0_0 = [
+        'admin.system' => ['admin.navigation'],
+    ];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -34,9 +43,11 @@ class MenuLegacyParityTest extends TestCase
 
         $this->assertEqualsCanonicalizing(array_keys($expected), array_keys($actual), 'The set of parents changed.');
         foreach ($expected as $parent => $spec) {
-            $this->assertEqualsCanonicalizing($spec['children'], $actual[$parent], "Children of '{$parent}' changed.");
+            $added = self::ADDED_SINCE_1_0_0[$parent] ?? [];
+            $this->assertEqualsCanonicalizing(array_merge($spec['children'], $added), $actual[$parent], "Children of '{$parent}' changed.");
             if ($spec['order'] !== null) {
-                $this->assertSame($spec['order'], $actual[$parent], "Order under '{$parent}' changed.");
+                // the 1.0.0 items keep their 1.0.0 order; the items added since are left out of this comparison
+                $this->assertSame($spec['order'], array_values(array_diff($actual[$parent], $added)), "Order under '{$parent}' changed.");
             }
         }
     }

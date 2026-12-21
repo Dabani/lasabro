@@ -28,6 +28,7 @@ class MenuAndWidgetSeeder extends Seeder
             ['admin.system', 'admin', 'IconAdjustments', null, null, 3],
             ['admin.lookups', 'admin.system', 'IconListDetails', '/admin/lookups', 'lookup.view', 1],
             ['admin.audit', 'admin.system', 'IconHistory', '/admin/audit-log', 'audit_log.view', 2],
+            ['admin.navigation', 'admin.system', 'IconLayoutSidebar', '/admin/navigation', 'navigation.view', 8],
         ];
         foreach ($menu as [$code, $parent, $icon, $route, $p, $order]) {
             MenuItem::updateOrCreate(['code' => $code], [

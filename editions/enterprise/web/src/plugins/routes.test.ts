@@ -24,6 +24,14 @@ describe('web plugins', () => {
     expect([...actual].sort(byPath)).toEqual(snapshot.map((s) => ({ path: s.path, permission: s.permission })).sort(byPath));
   });
 
+  it('serves Navigation Studio at /admin/navigation, only to those who may view navigation (T-43)', () => {
+    const studio = resolved.routes.filter((r) => r.path === '/admin/navigation');
+    expect(studio).toHaveLength(1);
+    expect([studio[0].permission].flat()).toEqual(['navigation.view']);
+    const without = resolvePlugins(plugins, manifest(plugins.map((p) => p.id as string).filter((id) => id !== 'Lasabro.Core')));
+    expect(without.routes.some((r) => r.path === '/admin/navigation')).toBe(false);   // it belongs to Core and goes when Core does not serve screens
+  });
+
   it('every route has one owner (no path declared twice)', () => {
     const paths = resolved.routes.map((r) => r.path);
     expect(new Set(paths).size).toBe(paths.length);

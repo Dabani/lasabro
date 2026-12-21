@@ -17,6 +17,7 @@
     "./pages/DepartmentsPage": "./src/pages/DepartmentsPage.tsx",
     "./pages/LocationsPage": "./src/pages/LocationsPage.tsx",
     "./pages/LookupsPage": "./src/pages/LookupsPage.tsx",
+    "./pages/NavigationStudioPage": "./src/pages/NavigationStudioPage.tsx",
     "./pages/OrganizationPage": "./src/pages/OrganizationPage.tsx",
     "./pages/ProfilePage": "./src/pages/ProfilePage.tsx",
     "./pages/RolesPage": "./src/pages/RolesPage.tsx",
@@ -39,6 +40,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
     "@lasabro/kit": "^1.0.2",
     "@lasabro/kit-react": "^1.0.2",
     "@lasabro/ui": "^1.0.2"

@@ -3,6 +3,14 @@
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Added
+- Fix Menu Parity Test
+
+### Added
+- Navigation Studio (Core, `/admin/navigation`, permission `navigation.view`; changes need `navigation.manage`): organize the menu per role. A profile selector, a keyboard- and mouse-operable tree (move, indent, outdent, hide, rename, change icon, reset), custom groups and links, roles and the organization default, and a preview of what a role sees. Adds `@dnd-kit/core` 6.3.1 and `@dnd-kit/sortable` 10.0.0, loaded only with the Studio screen. A migration (`2026_12_20_000004`) adds its entry to the Administration menu of existing installations.
+- Web shell: the `rail` layout (module rail, panel, drawer on small screens, skip link), a command palette (`Ctrl`/`Cmd` + `K`), breadcrumbs, favorites and recent pages. Choose it with the organization setting `appearance.layout = rail`; the accordion sidebar stays the default. The Plugin Manager now refreshes the menu after a plugin is switched on or off.
+
 ### Added
 - Web: pure navigation helpers in `@lasabro/kit` (active trail, labels, search, quick access) and a `NavigationProvider` with optimistic favorites in `@lasabro/ui/navigation`. Icon registry gains 40 icons and `ICON_NAMES`. Not used by any screen yet.
 

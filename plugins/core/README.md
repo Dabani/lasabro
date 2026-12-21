@@ -16,6 +16,10 @@ Upgrading an installation that already holds this module's data (it predates the
 
 Deactivating hides the menu and unloads the routes; data are kept. `php artisan lasabro:plugin:uninstall Lasabro.Core --purge` is the only command that deletes data.
 
+## Navigation Studio
+
+`@lasabro/core-react` ships Navigation Studio at `/admin/navigation` (`src/pages/NavigationStudioPage.tsx`, helpers in `src/navigation-studio/`). It edits navigation profiles through the `/api/v1/navigation` endpoints: moving, hiding, renaming and re-iconing items per profile, custom groups and links, role assignment, the organization default, and a preview by role. The tree rules (three levels, a node is a group or a link) live in `treeOps.ts` and are the same for keyboard, menu and drag-and-drop; the server stays the authority. Hiding an item never changes what a role may do.
+
 ## Layout
 
 `src/` models, controllers, services, provider - `routes/` - `database/migrations` and `database/seeders` - `resources/lang` and declarations - `tests/`.

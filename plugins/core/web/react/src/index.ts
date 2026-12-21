@@ -7,6 +7,7 @@ const pg = page;
 const DashboardPage = pg(() => import('./pages/DashboardPage'), 'DashboardPage');
 const UsersPage = pg(() => import('./pages/UsersPage'), 'UsersPage');
 const RolesPage = pg(() => import('./pages/RolesPage'), 'RolesPage');
+const NavigationStudioPage = pg(() => import('./pages/NavigationStudioPage'), 'NavigationStudioPage');
 const OrganizationPage = pg(() => import('./pages/OrganizationPage'), 'OrganizationPage');
 const DepartmentsPage = pg(() => import('./pages/DepartmentsPage'), 'DepartmentsPage');
 const LocationsPage = pg(() => import('./pages/LocationsPage'), 'LocationsPage');
@@ -27,6 +28,7 @@ export default definePlugin<ComponentType<any>>({
     { path: '/admin/departments', component: DepartmentsPage, permission: 'department.view' },
     { path: '/admin/locations', component: LocationsPage, permission: 'location.view' },
     { path: '/admin/lookups', component: LookupsPage, permission: 'lookup.view' },
+    { path: '/admin/navigation', component: NavigationStudioPage, permission: 'navigation.view' },
     { path: '/admin/audit-log', component: AuditLogPage, permission: 'audit_log.view' },
     { path: '/admin/department-access', component: DepartmentAccessPage, permission: 'scope.manage' },
     { path: '/profile', component: ProfilePage },
