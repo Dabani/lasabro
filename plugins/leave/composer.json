@@ -43,7 +43,7 @@
             },
             "declares": [
                 "seeders",
-                "menu"
+                "navigation"
             ]
         }
     }

@@ -44,7 +44,7 @@
             },
             "declares": [
                 "seeders",
-                "menu"
+                "navigation"
             ]
         }
     }

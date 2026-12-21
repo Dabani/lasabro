@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -55,7 +54,6 @@ class HrLeaveSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -74,19 +72,6 @@ class HrLeaveSeeder extends Seeder
                     'day_basis_id' => Lookup::id('leave_day_basis', $basis), 'uses_balance' => $bal, 'accrues' => $acc, 'is_paid' => $paid, 'requires_document' => $doc,
                     'allow_retroactive' => $retro, 'ignores_blackout' => $blackout, 'allow_half_days' => true, 'is_requestable' => true, 'is_active' => true]);
             }
-        }
-    }
-
-    private function menu(): void
-    {
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        foreach ([
-            ['people.leave_me', 'IconBeach', '/leave/me', 'hr.leave.request', 13],
-            ['people.leave_team', 'IconUsers', '/leave/team', 'hr.leave.view', 14],
-            ['people.leave_setup', 'IconAdjustmentsHorizontal', '/leave/setup', 'hr.leave.manage', 15],
-        ] as [$code, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => MenuItem::where('code', 'people')->value('id'), 'label_key' => "menu.$code", 'icon' => $icon,
-                'route' => $route, 'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
         }
     }
 

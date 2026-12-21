@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -36,9 +35,6 @@ class HrPayrollRunSeeder extends Seeder
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
         $p = fn ($c) => Permission::where('code', $c)->value('id');
-        $parent = MenuItem::where('code', 'people')->value('id');
-        MenuItem::updateOrCreate(['code' => 'people.payroll_runs'], ['parent_id' => $parent, 'label_key' => 'menu.people.payroll_runs', 'icon' => 'IconCoins', 'route' => '/payroll/runs', 'permission_id' => $p('hr.payroll.view'), 'sort_order' => 20, 'is_active' => true]);
-        MenuItem::updateOrCreate(['code' => 'people.my_payslips'], ['parent_id' => $parent, 'label_key' => 'menu.people.my_payslips', 'icon' => 'IconReceipt2', 'route' => '/payroll/me', 'permission_id' => $p('hr.payslip.own'), 'sort_order' => 21, 'is_active' => true]);
         $all = Permission::whereIn('code', array_keys(self::PERMS))->pluck('id')->all();
         $own = [$p('hr.payslip.own')];
         foreach (Organization::all() as $org) {

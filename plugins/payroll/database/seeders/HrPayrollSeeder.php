@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -33,8 +32,6 @@ class HrPayrollSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
-        MenuItem::updateOrCreate(['code' => 'people.payroll_setup'], ['parent_id' => MenuItem::where('code', 'people')->value('id'), 'label_key' => 'menu.people.payroll_setup', 'icon' => 'IconCoins',
-            'route' => '/payroll/setup', 'permission_id' => Permission::where('code', 'hr.payroll.view')->value('id'), 'sort_order' => 19, 'is_active' => true]);
         $ids = Permission::whereIn('code', array_keys(self::PERMS))->pluck('id')->all();
         foreach (Organization::all() as $org) {
             Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', 'admin')->first()?->permissions()->syncWithoutDetaching($ids);

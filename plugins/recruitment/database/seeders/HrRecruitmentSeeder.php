@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -42,7 +41,6 @@ class HrRecruitmentSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -63,20 +61,6 @@ class HrRecruitmentSeeder extends Seeder
                     OnboardingTemplateItem::withoutGlobalScopes()->create(['organization_id' => $org->id, 'title' => $title, 'offset_days' => $offset, 'sort_order' => $i + 1, 'is_active' => true]);
                 }
             }
-        }
-    }
-
-    /** Menu entries (the screens ship with web bundle 15). */
-    private function menu(): void
-    {
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        foreach ([
-            ['people.requisitions', 'IconClipboardList', '/hr/requisitions', 'hr.requisition.create', 6],
-            ['people.recruitment', 'IconUserSearch', '/hr/recruitment', 'hr.recruitment.manage', 7],
-            ['people.interviews', 'IconCalendarEvent', '/hr/interviews', 'hr.interview.score', 8],
-        ] as [$code, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => MenuItem::where('code', 'people')->value('id'), 'label_key' => "menu.$code", 'icon' => $icon,
-                'route' => $route, 'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
         }
     }
 

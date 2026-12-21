@@ -8,7 +8,6 @@ use Lasabro\Attendance\Models\AttendanceImportProfile;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -44,7 +43,6 @@ class HrAttendanceSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -57,21 +55,6 @@ class HrAttendanceSeeder extends Seeder
                 ->steps()->withoutGlobalScopes()->updateOrCreate(['step_order' => 1], ['organization_id' => $org->id, 'label' => 'Line manager',
                     'step_type_id' => Lookup::id('approval_step_type', 'line_manager'), 'role_id' => null, 'escalate_after_hours' => 72]);
             $this->profiles($org->id);
-        }
-    }
-
-    /** Menu entries (the screens ship with web bundle 16). Created after the permissions exist. */
-    private function menu(): void
-    {
-        $perm = fn (string $c) => Permission::where('code', $c)->value('id');
-        foreach ([
-            ['people.attendance_clock', 'IconClockHour4', '/attendance/clock', 'hr.attendance.clock', 9],
-            ['people.attendance_team', 'IconCalendarStats', '/attendance/team', 'hr.attendance.view', 10],
-            ['people.attendance_setup', 'IconAdjustmentsHorizontal', '/attendance/setup', 'hr.attendance.manage', 11],
-            ['people.attendance_import', 'IconFileImport', '/attendance/import', 'hr.attendance.manage', 12],
-        ] as [$code, $icon, $route, $permission, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => MenuItem::where('code', 'people')->value('id'), 'label_key' => "menu.$code", 'icon' => $icon,
-                'route' => $route, 'permission_id' => $perm($permission), 'sort_order' => $order, 'is_active' => true]);
         }
     }
 

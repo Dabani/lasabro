@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -40,11 +39,6 @@ class HrTripSeeder extends Seeder
         $this->lookups();
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
-        }
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        foreach ([['people.trips', 'IconPlane', '/trips', 'hr.trip.request', 16], ['people.trips_finance', 'IconReceipt2', '/trips/finance', 'hr.trip.finance', 17], ['people.trip_rates', 'IconAdjustmentsHorizontal', '/trips/rates', 'hr.trip.configure', 18]] as [$code, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => MenuItem::where('code', 'people')->value('id'), 'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route,
-                'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
         }
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
