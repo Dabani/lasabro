@@ -152,6 +152,9 @@ class NavigationDeclarationTest extends TestCase
     public function test_declaring_the_shipped_menu_leaves_the_fingerprint_unchanged(): void
     {
         $menu = fn () => app(FingerprintCollector::class)->collect()['sections']['menu'];
+        // Seeding writes the rows through the plugins' own declarations, so they are owned. Release them to get the rows of an
+        // installation that predates the declarations, which is the situation this test is about.
+        MenuItem::query()->update(['plugin_id' => null]);
         $before = $menu();
         $rows = MenuItem::with('permission')->get()->keyBy('id');
         $tuples = $rows->map(fn (MenuItem $i) => [$i->code, $i->parent_id ? $rows[$i->parent_id]->code : null, $i->icon, $i->route, $i->permission?->code, (int) $i->sort_order])->values()->all();

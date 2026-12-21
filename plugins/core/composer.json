@@ -41,7 +41,8 @@
             "declares": [
                 "lookups",
                 "permissions",
-                "seeders"
+                "seeders",
+                "navigation"
             ]
         }
     }

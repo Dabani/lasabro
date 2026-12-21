@@ -9,10 +9,12 @@ use Lasabro\Attendance\Database\Seeders\HrAttendanceSeeder;
 use Lasabro\Billing\Database\Seeders\BillingSeeder;
 use Lasabro\Clients\Database\Seeders\ClientsSeeder;
 use Lasabro\Compliance\Database\Seeders\ComplianceSeeder;
+use Lasabro\Core\Database\Seeders\CoreNavigationSeeder;
 use Lasabro\Core\Database\Seeders\DepartmentScopeSeeder;
 use Lasabro\Core\Database\Seeders\LanguageSeeder;
 use Lasabro\Core\Database\Seeders\LookupSeeder;
 use Lasabro\Core\Database\Seeders\MenuAndWidgetSeeder;
+use Lasabro\Core\Database\Seeders\NavigationDeclarationSeeder;
 use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Lasabro\Files\Database\Seeders\FilesSeeder;
 use Lasabro\Hr\Database\Seeders\HrEmployeeSeeder;
@@ -57,6 +59,7 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             LookupSeeder::class,
             PermissionSeeder::class,
+            CoreNavigationSeeder::class,     // the Core menu rows, before the other seeders add rows under them
             MenuAndWidgetSeeder::class,
             ServiceDeskSeeder::class,        // Case/chat lookups, bot knowledge, menu, widgets
             DemoOrganizationSeeder::class,   // generic demo tenant; remove for production installs
@@ -101,6 +104,7 @@ class DatabaseSeeder extends Seeder
             MeetingBaselineAccessSeeder::class, // Every role may open its own meetings and decide its approvals
             PluginManagerSeeder::class,      // plugin manager permissions and menu
             PolishSeeder::class,             // currency list and menu icons
+            NavigationDeclarationSeeder::class, // menu rows the plugins declare in resources/navigation.php; last, after every permission exists
         ]);
     }
 }
