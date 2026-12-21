@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -46,7 +45,6 @@ class HrSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'hr'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -69,20 +67,6 @@ class HrSeeder extends Seeder
                 'step_type_id' => Lookup::id('approval_step_type', 'role'), 'role_id' => $hr->id, 'escalate_after_hours' => 72]);
         }
         $this->backfill();
-    }
-
-    private function menu(): void
-    {
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        foreach ([
-            ['people.positions', 'people', 'IconSitemap', '/hr/positions', 'employee.view', 2],
-            ['people.employment_changes', 'people', 'IconTimeline', '/hr/employment-changes', 'hr.history.manage', 3],
-            ['people.reviews', 'people', 'IconStars', '/hr/reviews', 'hr.self.view', 4],
-            ['people.my_employment', 'people', 'IconUser', '/me/employment', 'hr.self.view', 5],
-        ] as [$code, $parent, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => MenuItem::where('code', $parent)->value('id'), 'label_key' => "menu.$code", 'icon' => $icon,
-                'route' => $route, 'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
-        }
     }
 
     private function backfill(): void
