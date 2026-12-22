@@ -8,7 +8,6 @@ use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
 use Lasabro\Core\Support\Lookup;
@@ -81,15 +80,6 @@ class FilesSeeder extends Seeder
     private function menuAndWidgets(): void
     {
         $perm = fn(?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        MenuItem::updateOrCreate(['code' => 'files'], [
-            'parent_id' => null,
-            'label_key' => 'menu.files',
-            'icon' => 'IconFiles',
-            'route' => '/files',
-            'permission_id' => $perm('file.view'),
-            'sort_order' => 20,
-            'is_active' => true
-        ]);
 
         foreach (
             [

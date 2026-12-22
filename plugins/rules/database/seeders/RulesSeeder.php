@@ -10,9 +10,6 @@ class RulesSeeder extends Seeder
 {
     public function run(): void
     {
-        Declared::menu([
-            ['admin.rules', 'admin.system', 'IconScale', '/admin/rules', 'rules.view', 3],
-        ]);
         Declared::grant([
             'manager' => ['rules.view', 'rules.approve'],
             'admin' => ['rules.view', 'rules.configure', 'rules.approve', 'rules.signoff'],

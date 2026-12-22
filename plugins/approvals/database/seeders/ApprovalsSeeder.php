@@ -14,10 +14,6 @@ class ApprovalsSeeder extends Seeder
 {
     public function run(): void
     {
-        Declared::menu([
-            ['approvals', null, 'IconChecklist', '/approvals', 'approval.view', 12],
-            ['admin.approval_flows', 'admin.system', 'IconRoute', '/admin/approval-flows', 'approval.configure', 4],
-        ]);
         Declared::grant([
             'staff' => ['approval.view'],
             'team_leader' => ['approval.view', 'approval.act'],
