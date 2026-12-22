@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -35,11 +34,6 @@ class BillingSeeder extends Seeder
         $this->lookups();
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'billing'), 'name' => $name]);
-        }
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        foreach ([['invoices', null, 'IconFileInvoice', '/invoices', 'billing.view', 14], ['admin.tax_rates', 'admin.system', 'IconPercentage', '/admin/tax-rates', 'billing.configure', 6]] as [$code, $parent, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => $parent ? MenuItem::where('code', $parent)->value('id') : null, 'label_key' => "menu.$code", 'icon' => $icon,
-                'route' => $route, 'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
         }
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {

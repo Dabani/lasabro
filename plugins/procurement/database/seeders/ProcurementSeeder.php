@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -39,7 +38,6 @@ class ProcurementSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'procurement'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -48,15 +46,6 @@ class ProcurementSeeder extends Seeder
             }
             $role('admin')?->permissions()->syncWithoutDetaching(collect(array_keys(self::PERMS))->map(fn ($c) => $ids[$c])->all());
             $this->flows($org, $role('admin')?->id);
-        }
-    }
-
-    private function menu(): void
-    {
-        $p = fn ($c) => Permission::where('code', $c)->value('id');
-        $parent = MenuItem::updateOrCreate(['code' => 'procurement'], ['parent_id' => null, 'label_key' => 'menu.procurement', 'icon' => 'IconShoppingCart', 'route' => null, 'permission_id' => $p('procurement.view'), 'sort_order' => 16, 'is_active' => true]);
-        foreach ([['procurement.requisitions', 'IconClipboardList', '/requisitions', 'procurement.requisition.create', 1], ['procurement.suppliers', 'IconBuildingStore', '/suppliers', 'procurement.view', 2]] as [$code, $icon, $route, $perm, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => $parent->id, 'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route, 'permission_id' => $p($perm), 'sort_order' => $order, 'is_active' => true]);
         }
     }
 

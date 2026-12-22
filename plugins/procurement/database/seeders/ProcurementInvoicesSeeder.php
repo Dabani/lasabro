@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -27,11 +26,6 @@ class ProcurementInvoicesSeeder extends Seeder
         $this->lookups();
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'procurement'), 'name' => $name]);
-        }
-        $parent = MenuItem::where('code', 'procurement')->first();      // created by ProcurementSeeder
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'procurement.invoices'], ['parent_id' => $parent->id, 'label_key' => 'menu.procurement.invoices', 'icon' => 'IconFileInvoice', 'route' => '/supplier-invoices',
-                'permission_id' => Permission::where('code', 'procurement.invoice')->value('id'), 'sort_order' => 4, 'is_active' => true]);
         }
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {

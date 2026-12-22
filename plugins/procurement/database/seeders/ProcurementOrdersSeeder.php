@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -22,11 +21,6 @@ class ProcurementOrdersSeeder extends Seeder
     {
         $this->lookups();
         Permission::updateOrCreate(['code' => 'procurement.receive'], ['group_id' => Lookup::id('permission_group', 'procurement'), 'name' => 'Follow purchase orders for my requisitions and record goods receipts (never on an order I raised myself)']);
-        $parent = MenuItem::where('code', 'procurement')->first();      // created by ProcurementSeeder
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'procurement.orders'], ['parent_id' => $parent->id, 'label_key' => 'menu.procurement.orders', 'icon' => 'IconTruckDelivery', 'route' => '/purchase-orders',
-                'permission_id' => Permission::where('code', 'procurement.receive')->value('id'), 'sort_order' => 3, 'is_active' => true]);
-        }
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();

@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -18,11 +17,6 @@ class ProcurementRfqSeeder extends Seeder
     public function run(): void
     {
         $this->lookups();
-        $parent = MenuItem::where('code', 'procurement')->first();      // created by ProcurementSeeder
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'procurement.rfqs'], ['parent_id' => $parent->id, 'label_key' => 'menu.procurement.rfqs', 'icon' => 'IconScale', 'route' => '/rfqs',
-                'permission_id' => Permission::where('code', 'procurement.manage')->value('id'), 'sort_order' => 2, 'is_active' => true]);
-        }
     }
 
     private function lookups(): void

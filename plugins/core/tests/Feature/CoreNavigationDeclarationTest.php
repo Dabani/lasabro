@@ -21,7 +21,10 @@ class CoreNavigationDeclarationTest extends TestCase
     private const BASELINE = __DIR__.'/../../../../baseline/after-v1.0.0.json';
 
     /** Differences from the 1.0.0 menu that this bundle intends: none. */
-    private const INTENDED = [];
+    /** Differences from 1.0.0 that a later bundle makes on purpose (N-12: the five procurement children get distinct orders). */
+    private const INTENDED = [
+        'procurement.rfqs' => 'procurement.rfqs | parent:procurement | icon:IconScale | route:/rfqs | perm:procurement.manage | order:5 | label:menu.procurement.rfqs | active:1',
+    ];
 
     /** Rows added on purpose after 1.0.0 (N-09: the Navigation Studio screen), now declared by Core: code => fingerprint line. */
     private const ADDED_SINCE_1_0_0 = [

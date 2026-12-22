@@ -7,7 +7,6 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -29,8 +28,6 @@ class ProjectsSeeder extends Seeder
         foreach (self::PERMS as $code => [$group, $name]) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', $group), 'name' => $name]);
         }
-        MenuItem::updateOrCreate(['code' => 'projects'], ['parent_id' => null, 'label_key' => 'menu.projects', 'icon' => 'IconLayoutKanban', 'route' => '/projects',
-            'permission_id' => Permission::where('code', 'project.view')->value('id'), 'sort_order' => 11, 'is_active' => true]);
         foreach (Organization::all() as $org) {
             $this->grants($org);
             $this->flow($org);
