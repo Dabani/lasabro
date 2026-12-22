@@ -7,9 +7,7 @@ use Lasabro\Approvals\Models\ApprovalFlow;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
-use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Support\Lookup;
 
 /** Minutes statuses and visibilities, approval subject/step types, the chair-approval flow. rw / sw are first-pass labels. */
@@ -47,11 +45,6 @@ class MeetingsMinutesSeeder extends Seeder
             }
         }
         Lookup::flush();
-        $parent = MenuItem::where('code', 'meetings')->first();
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'meetings.minutes'], ['parent_id' => $parent->id, 'label_key' => 'menu.meetings.minutes', 'icon' => 'IconFileText', 'route' => '/minutes',
-                'permission_id' => Permission::where('code', 'meeting.view')->value('id'), 'sort_order' => 3, 'is_active' => true]);
-        }
         foreach (Organization::all() as $org) {
             $this->flow($org);
         }

@@ -4,7 +4,6 @@ namespace Lasabro\Reports\Database\Seeders;
 
 use Lasabro\Core\Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Seeder;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -23,12 +22,6 @@ class ReportsSeeder extends Seeder
     public function run(): void
     {
         $this->call(PermissionSeeder::class);
-
-        $perm = fn (string $c) => Permission::where('code', $c)->value('id');
-        MenuItem::updateOrCreate(['code' => 'reports'], [
-            'parent_id' => null, 'label_key' => 'menu.reports', 'icon' => 'IconChartBar', 'route' => '/reports',
-            'permission_id' => $perm('report.view'), 'sort_order' => 30, 'is_active' => true,
-        ]);
 
         $all = Permission::pluck('id', 'code');
         $ids = fn (array $codes) => collect($codes)->map(fn ($c) => $all[$c])->all();

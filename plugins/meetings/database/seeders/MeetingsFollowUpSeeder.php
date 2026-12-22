@@ -6,8 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
-use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Support\Lookup;
 
 /** Minutes statuses and visibilities, approval subject/step types, the chair-approval flow. rw / sw are first-pass labels. */
@@ -46,10 +44,5 @@ class MeetingsFollowUpSeeder extends Seeder
             }
         }
         Lookup::flush();
-        $parent = MenuItem::where('code', 'meetings')->first();
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'meetings.followups'], ['parent_id' => $parent->id, 'label_key' => 'menu.meetings.followups', 'icon' => 'IconChecklist', 'route' => '/follow-ups',
-                'permission_id' => Permission::where('code', 'meeting.view')->value('id'), 'sort_order' => 4, 'is_active' => true]);
-        }
     }
 }

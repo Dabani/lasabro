@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -37,7 +36,6 @@ class EventsSeeder extends Seeder
         foreach (self::PERMS as $code => $name) {
             Permission::updateOrCreate(['code' => $code], ['group_id' => Lookup::id('permission_group', 'events'), 'name' => $name]);
         }
-        $this->menu();
         $ids = Permission::pluck('id', 'code');
         foreach (Organization::all() as $org) {
             $role = fn (string $c) => Role::withoutGlobalScopes()->where('organization_id', $org->id)->where('code', $c)->first();
@@ -45,15 +43,6 @@ class EventsSeeder extends Seeder
                 $role($roleCode)?->permissions()->syncWithoutDetaching(collect($codes)->map(fn ($c) => $ids[$c])->all());
             }
             $role('admin')?->permissions()->syncWithoutDetaching(collect(array_keys(self::PERMS))->map(fn ($c) => $ids[$c])->all());
-        }
-    }
-
-    private function menu(): void
-    {
-        $parent = MenuItem::where('code', 'meetings')->first();      // the Meetings group is created by the Phase 7a seeder
-        if ($parent) {
-            MenuItem::updateOrCreate(['code' => 'meetings.events'], ['parent_id' => $parent->id, 'label_key' => 'menu.meetings.events', 'icon' => 'IconConfetti', 'route' => '/events',
-                'permission_id' => Permission::where('code', 'event.view')->value('id'), 'sort_order' => 5, 'is_active' => true]);
         }
     }
 
