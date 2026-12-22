@@ -10,7 +10,6 @@ use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -102,16 +101,6 @@ class ComplianceSeeder extends Seeder
     private function menuAndWidgets(): void
     {
         $perm = fn (?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        $parent = MenuItem::where('code', 'compliance')->value('id');
-        foreach ([
-            ['compliance.calendar', 'IconCalendarEvent', '/compliance/calendar', 'compliance.view', 0],
-            ['compliance.backups', 'IconDatabase', '/compliance/backups', 'compliance.view', 2],
-            ['compliance.training', 'IconSchool', '/compliance/training', 'training.view', 3],
-            ['compliance.audits', 'IconChecklist', '/compliance/audits', 'compliance.view', 4],
-            ['compliance.reports', 'IconReportAnalytics', '/compliance/reports', 'compliance.view', 5],
-        ] as [$code, $icon, $route, $p, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => $parent, 'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route, 'permission_id' => $perm($p), 'sort_order' => $order, 'is_active' => true]);
-        }
 
         foreach ([
             ['stat_obligations_overdue', 'stat_card', 'compliance.view', 3, 'IconCalendarEvent', 'red'],

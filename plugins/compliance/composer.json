@@ -43,7 +43,7 @@
             "declares": [
                 "permissions",
                 "seeders",
-                "menu",
+                "navigation",
                 "widgets"
             ]
         }

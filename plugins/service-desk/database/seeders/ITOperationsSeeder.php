@@ -9,7 +9,6 @@ use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -125,18 +124,6 @@ class ITOperationsSeeder extends Seeder
     private function menuAndWidgets(): void
     {
         $perm = fn (?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        // [code, parent, icon, route, permission, order]  label_key = menu.<code>
-        foreach ([
-            ['it', null, 'IconServer2', null, null, 15],
-            ['it.assets', 'it', 'IconDeviceLaptop', null, null, 1],
-            ['it.assets.register', 'it.assets', 'IconListDetails', '/assets', 'asset.view', 1],
-            ['it.assets.movements', 'it.assets', 'IconTruckDelivery', '/assets/movements', 'asset.request_movement', 2],
-            ['it.access', 'it', 'IconUserShield', '/access-register', 'access.view', 2],
-            ['it.incidents', 'it', 'IconAlertTriangle', '/incidents', 'case.view_own', 3],
-        ] as [$code, $parent, $icon, $route, $p, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => $parent ? MenuItem::where('code', $parent)->value('id') : null,
-                'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route, 'permission_id' => $perm($p), 'sort_order' => $order, 'is_active' => true]);
-        }
 
         foreach ([
             ['stat_assets', 'stat_card', 'asset.manage', 3, 'IconDeviceLaptop', 'teal'],

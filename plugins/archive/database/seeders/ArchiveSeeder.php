@@ -9,7 +9,6 @@ use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Organization;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Models\Role;
@@ -125,19 +124,6 @@ class ArchiveSeeder extends Seeder
     private function menuAndWidgets(): void
     {
         $perm = fn (?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        foreach ([
-            ['archive', null, 'IconArchive', null, null, 12],
-            ['archive.records', 'archive', 'IconFolders', '/archive/records', 'archive.view', 1],
-            ['archive.access', 'archive', 'IconDoorEnter', '/archive/access', 'archive.view', 2],
-            ['archive.inventory', 'archive', 'IconClipboardCheck', '/archive/inventory', 'archive.manage', 3],
-            ['archive.disposal', 'archive', 'IconTrashX', '/archive/disposal', 'archive.view', 4],
-            ['archive.retention', 'archive', 'IconCalendarTime', '/archive/retention', 'archive.view', 5],
-            ['compliance', null, 'IconShieldCheck', null, null, 18],
-            ['compliance.legal', 'compliance', 'IconScale', '/compliance/legal', 'archive.view', 1],
-        ] as [$code, $parent, $icon, $route, $p, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], ['parent_id' => $parent ? MenuItem::where('code', $parent)->value('id') : null,
-                'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route, 'permission_id' => $perm($p), 'sort_order' => $order, 'is_active' => true]);
-        }
 
         foreach ([
             ['stat_transfer_due', 'stat_card', 'archive.manage', 3, 'IconDoorEnter', 'yellow'],

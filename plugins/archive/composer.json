@@ -46,7 +46,7 @@
                 "lookups",
                 "permissions",
                 "seeders",
-                "menu",
+                "navigation",
                 "widgets"
             ]
         }

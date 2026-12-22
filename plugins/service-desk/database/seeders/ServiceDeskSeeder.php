@@ -8,7 +8,6 @@ use Lasabro\Core\Models\DashboardWidget;
 use Lasabro\Core\Models\Language;
 use Lasabro\Core\Models\LookupType;
 use Lasabro\Core\Models\LookupValue;
-use Lasabro\Core\Models\MenuItem;
 use Lasabro\Core\Models\Permission;
 use Lasabro\Core\Support\Lookup;
 use Lasabro\ServiceDesk\Models\BotIntent;
@@ -104,16 +103,6 @@ class ServiceDeskSeeder extends Seeder
     private function menuAndWidgets(): void
     {
         $perm = fn (?string $c) => $c ? Permission::where('code', $c)->value('id') : null;
-        foreach ([
-            ['desk', null, 'IconHeadset', null, null, 10],
-            ['desk.cases', 'desk', 'IconTicket', '/cases', 'case.view_own', 1],
-            ['desk.chats', 'desk', 'IconMessages', '/support/chats', 'chat.moderate', 2],
-        ] as [$code, $parent, $icon, $route, $p, $order]) {
-            MenuItem::updateOrCreate(['code' => $code], [
-                'parent_id' => $parent ? MenuItem::where('code', $parent)->value('id') : null,
-                'label_key' => "menu.$code", 'icon' => $icon, 'route' => $route, 'permission_id' => $perm($p), 'sort_order' => $order, 'is_active' => true,
-            ]);
-        }
 
         foreach ([
             ['stat_my_cases', 'stat_card', 'case.view_own', 3, 'IconTicket', 'blue'],
