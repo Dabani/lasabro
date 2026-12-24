@@ -230,8 +230,8 @@ describe('searchLinks', () => {
   it('searches 500 links quickly', () => {
     const big = Array.from({ length: 500 }, (_, i) => link(`big.item${i}`, `/big/${i}`, { label_key: null, label: `Big item number ${i}` }));
     const leaves = flattenLinks(big);
-    const start = performance.now();
+    const start = Date.now();
     for (let i = 0; i < 5; i++) searchLinks(leaves, 'item num 4', ctx());
-    expect((performance.now() - start) / 5).toBeLessThan(50);
+    expect((Date.now() - start) / 5).toBeLessThan(50);
   });
 });

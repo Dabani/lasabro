@@ -2178,7 +2178,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/approvals",
-                "reference": "e1df785c6cf7046ca053bc4e2385fe638f835aa8"
+                "reference": "c7abb2cc92d3f1be1c67da69f1a1c56a7c776e6e"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2205,7 +2205,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2237,7 +2237,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/archive",
-                "reference": "026c4e218f2451cb315363c242626d0489a691ea"
+                "reference": "d889fe2e741143871484332c5343441dc6badfa3"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -2270,7 +2270,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu",
+                        "navigation",
                         "widgets"
                     ]
                 }
@@ -2303,7 +2303,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/attendance",
-                "reference": "67889ca76c7e1a17a1668c3d68ef9fb649904afa"
+                "reference": "92412b8fc1664422363b44a0b90d6e5ad81abc58"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2330,7 +2330,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2362,7 +2362,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/billing",
-                "reference": "e3a8ad7f0023b2f762a9f7c6d2a643ebc25aa7d1"
+                "reference": "cc18bdaef6927bb85d9672bd8ac6d3f1fe2e6a2f"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -2394,7 +2394,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2426,7 +2426,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/clients",
-                "reference": "adeb53e96f1e8e19e261da69cd0be6d72369ac8f"
+                "reference": "e16691df44c04e6cdb0cca344757ac8f58ef2259"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2453,7 +2453,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2485,7 +2485,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/compliance",
-                "reference": "8fe93acf544daad51d4323d8a9cdc0b832aeed62"
+                "reference": "1c502f7d43b65c2a81f157b8a7a5f443f2ca2241"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2515,7 +2515,7 @@
                     "declares": [
                         "permissions",
                         "seeders",
-                        "menu",
+                        "navigation",
                         "widgets"
                     ]
                 }
@@ -2548,7 +2548,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/core",
-                "reference": "c2d284a4567495ea4b9ea4aa0a5af7e292e89fab"
+                "reference": "fbc126da535fe11b93b4e1760dca9aff46c7259c"
             },
             "require": {
                 "laravel/sanctum": "^4.0",
@@ -2575,7 +2575,8 @@
                     "declares": [
                         "lookups",
                         "permissions",
-                        "seeders"
+                        "seeders",
+                        "navigation"
                     ]
                 }
             },
@@ -2608,7 +2609,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/files",
-                "reference": "472e05f7689da9259f26f42af84d47909915896e"
+                "reference": "cd947f1b115d9d9092ff185867cc96049743c8f1"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2635,7 +2636,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu",
+                        "navigation",
                         "widgets"
                     ]
                 }
@@ -2724,7 +2725,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/hr",
-                "reference": "b881a9e2978404e2422736f0a0f6e4659c1d75b5"
+                "reference": "cca29b09eaf620d91ab4a35279e87a372c68ac54"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2752,7 +2753,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2784,7 +2785,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/leave",
-                "reference": "6a14a2bdf39ee336feb8d078ddc4a8b4d782444c"
+                "reference": "fe3d71123dc9d0aac00ba2bec89e7d13ca518934"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2814,7 +2815,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2846,7 +2847,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/meetings",
-                "reference": "fc78bdb00b77e89b91eacc5680c5256d4afeb7f1"
+                "reference": "593ab962b1e631f6e9d32eff94dc08c078dee41c"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -2879,7 +2880,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2911,7 +2912,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/payroll",
-                "reference": "1cb0a93b470cebb419f60223b479e5323790f435"
+                "reference": "c6cfd1126bfc27d7ef2276c2d07c0685ee4d64f2"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -2939,7 +2940,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -2971,7 +2972,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/plugin-manager",
-                "reference": "e45eb30603e5fcfb1cfe49f1beed69800a703da3"
+                "reference": "c893763e8bf7c4a5ce2ef9674c9641307d84f9fe"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -2996,7 +2997,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3028,7 +3029,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/portal",
-                "reference": "6810c641d94b405f190de7b64fdab036699319a3"
+                "reference": "7294bc8d60bf1f2167af2f138df4dd1129dd6058"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3058,7 +3059,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3090,7 +3091,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/procurement",
-                "reference": "9b6c545093a56056c65731d1a6e6cee02baa6fff"
+                "reference": "e7abfeea8370cb8bfbf5313d48ec0051416f854a"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3120,7 +3121,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3152,7 +3153,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/projects",
-                "reference": "ee524372eac55014c01b56ebd63bc2bbc1ea14c3"
+                "reference": "392b6eb94e58893a213ded6ce1dd94aabab6d205"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3180,7 +3181,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3212,7 +3213,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/recruitment",
-                "reference": "61add88bc92b897de9ca20a8dc0c1c731b03602b"
+                "reference": "ebf8a85a400ac792bfe20525acc564f079e47998"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -3240,7 +3241,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3272,7 +3273,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/reports",
-                "reference": "3ee09975312cbadf7ea3e37684023eb2c67e9d06"
+                "reference": "99ddd066a15ca14e08796dc89e3c9b3a65f2de8a"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3303,7 +3304,7 @@
                     "declares": [
                         "permissions",
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3335,7 +3336,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/rules",
-                "reference": "a56262100e5a128e7d236afc18de37cb4d39a05a"
+                "reference": "220b8d574f4c46b8f41dd5714b5a472f62077a00"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3363,7 +3364,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3395,7 +3396,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/service-desk",
-                "reference": "e5a46d47d482320726065ea7a7ce35b2d17a0b24"
+                "reference": "cd99f134f27b5715e304e3ce5e41a3098cd00a28"
             },
             "require": {
                 "dompdf/dompdf": "^3.1",
@@ -3427,7 +3428,7 @@
                         "lookups",
                         "permissions",
                         "seeders",
-                        "menu",
+                        "navigation",
                         "widgets"
                     ]
                 }
@@ -3460,7 +3461,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/time-tracking",
-                "reference": "5a7fd2bb1eb5cb96ee1b8e1ce4fb7f086c575094"
+                "reference": "f6d2383d38cc7fa29f3d802d908c1561f34d2182"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3488,7 +3489,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3520,7 +3521,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../../plugins/trips",
-                "reference": "cc34181fbb8a1dbccb3cb9e50ebbb52fcc3773a9"
+                "reference": "4a9234f3b7be67912337340fa94bb1ac2867b70a"
             },
             "require": {
                 "lasabro/framework": "^1.0",
@@ -3551,7 +3552,7 @@
                     },
                     "declares": [
                         "seeders",
-                        "menu"
+                        "navigation"
                     ]
                 }
             },
@@ -3579,16 +3580,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.12",
+            "version": "2.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -3625,7 +3626,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -3676,13 +3677,9 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T23:24:15+00:00"
+            "time": "2026-12-22T01:44:06+00:00"
         },
         {
             "name": "league/config",

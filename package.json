@@ -19,5 +19,13 @@
     "editions/enterprise/web",
     "kit/ui",
     "plugins/*/web/react"
-  ]
+  ],
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.9"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }
