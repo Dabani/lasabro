@@ -64,3 +64,19 @@ describe('resolveTheme', () => {
     expect(v['--lasabro-navbar-width']).toBe('280px');
   });
 });
+
+describe('layout default (N-15)', () => {
+  it('is the rail in both presets', () => {
+    expect(resolveTheme('lasabro', {}).tokens.layout).toBe('rail');
+    expect(resolveTheme('cops-classic', {}).tokens.layout).toBe('rail');
+    expect(resolveTheme('does-not-exist', {}).tokens.layout).toBe('rail');   // an unknown preset uses the default preset
+  });
+  it('can be set back to the sidebar by the organization, which is the rollback', () => {
+    expect(resolveTheme('lasabro', { layout: 'sidebar' }).tokens.layout).toBe('sidebar');
+    expect(resolveTheme('cops-classic', { layout: 'sidebar' }).tokens.layout).toBe('sidebar');
+  });
+  it('does not touch the other tokens of the presets', () => {
+    expect(resolveTheme('lasabro', {}).tokens).toMatchObject({ primary: '#177306', navbarWidth: 280, headerHeight: 60, radius: 'md' });
+    expect(resolveTheme('cops-classic', {}).tokens).toMatchObject({ primary: '#3773b8', navbarWidth: 280, headerHeight: 60 });
+  });
+});

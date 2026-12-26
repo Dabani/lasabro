@@ -12,6 +12,7 @@ use Lasabro\Framework\Console\PluginInfoCommand;
 use Lasabro\Framework\Console\PluginInstallCommand;
 use Lasabro\Framework\Console\PluginListCommand;
 use Lasabro\Framework\Console\EditionNewCommand;
+use Lasabro\Framework\Console\NavigationSyncCommand;
 use Lasabro\Framework\Console\PackageAddCommand;
 use Lasabro\Framework\Console\PackageAuditCommand;
 use Lasabro\Framework\Console\PackageListCommand;
@@ -50,14 +51,14 @@ class FrameworkServiceProvider extends ServiceProvider
 
         $this->app->singleton(DeclarationRegistry::class);
         $this->app->singleton(PluginCache::class);
-        $this->app->singleton(ManifestSource::class, fn ($app) => new ComposerManifestSource(
+        $this->app->singleton(ManifestSource::class, fn($app) => new ComposerManifestSource(
             (string) $app['config']->get('lasabro.package_type', 'lasabro-plugin'),
             (array) $app['config']->get('lasabro.plugin_paths', []),
         ));
         $this->app->singleton(StateStore::class, DatabaseStateStore::class);
         $this->app->singleton(ResourceLedger::class, DatabaseResourceLedger::class);
         $this->app->singleton(MigrationRunner::class, ArtisanMigrationRunner::class);
-        $this->app->singleton(PluginManager::class, fn ($app) => new PluginManager(
+        $this->app->singleton(PluginManager::class, fn($app) => new PluginManager(
             $app->make(ManifestSource::class),
             $app->make(StateStore::class),
             $app->make(ResourceLedger::class),
@@ -76,19 +77,25 @@ class FrameworkServiceProvider extends ServiceProvider
             }
 
             return new PackageManager(
-                $app->make(ProcessRunner::class), base_path(), $web ?: null, (string) ($c['mode'] ?? 'cli'),
-                (string) ($c['composer_binary'] ?? 'composer'), (string) ($c['npm_binary'] ?? 'npm'),
-                (array) ($c['allowed_vendors'] ?? ['lasabro', '@lasabro']), (bool) ($c['allow_third_party'] ?? false), (int) ($c['timeout'] ?? 900),
+                $app->make(ProcessRunner::class),
+                base_path(),
+                $web ?: null,
+                (string) ($c['mode'] ?? 'cli'),
+                (string) ($c['composer_binary'] ?? 'composer'),
+                (string) ($c['npm_binary'] ?? 'npm'),
+                (array) ($c['allowed_vendors'] ?? ['lasabro', '@lasabro']),
+                (bool) ($c['allow_third_party'] ?? false),
+                (int) ($c['timeout'] ?? 900),
             );
         });
-        $this->app->singleton(PluginInstaller::class, fn ($app) => new PluginInstaller($app->make(PackageManager::class), function (string $package): ?array {
+        $this->app->singleton(PluginInstaller::class, fn($app) => new PluginInstaller($app->make(PackageManager::class), function (string $package): ?array {
             $file = base_path('vendor/' . $package . '/composer.json');
             $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
 
             return is_array($data) && isset($data['extra']['lasabro']['id']) ? $data['extra']['lasabro'] : null;
         }));
-        $this->app->singleton(SeederDeclarationHandler::class, fn ($app) => new SeederDeclarationHandler($app->make(ResourceLedger::class)));
-        $this->app->afterResolving(DeclarationRegistry::class, fn (DeclarationRegistry $r, $app) => $r->register($app->make(SeederDeclarationHandler::class)));
+        $this->app->singleton(SeederDeclarationHandler::class, fn($app) => new SeederDeclarationHandler($app->make(ResourceLedger::class)));
+        $this->app->afterResolving(DeclarationRegistry::class, fn(DeclarationRegistry $r, $app) => $r->register($app->make(SeederDeclarationHandler::class)));
 
         $this->registerActivePlugins();
     }
@@ -101,9 +108,22 @@ class FrameworkServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
-                PluginListCommand::class, PluginInfoCommand::class, PluginInstallCommand::class, PluginActivateCommand::class,
-                PluginDeactivateCommand::class, PluginUninstallCommand::class, PluginDiscoverCommand::class, PluginDocsCommand::class,
-                PackageAddCommand::class, PackageRemoveCommand::class, PackageListCommand::class, PackageAuditCommand::class, PluginRequireCommand::class, PluginRemoveCommand::class, EditionNewCommand::class,
+                PluginListCommand::class,
+                PluginInfoCommand::class,
+                PluginInstallCommand::class,
+                PluginActivateCommand::class,
+                PluginDeactivateCommand::class,
+                PluginUninstallCommand::class,
+                PluginDiscoverCommand::class,
+                PluginDocsCommand::class,
+                PackageAddCommand::class,
+                PackageRemoveCommand::class,
+                PackageListCommand::class,
+                PackageAuditCommand::class,
+                PluginRequireCommand::class,
+                PluginRemoveCommand::class,
+                EditionNewCommand::class,
+                NavigationSyncCommand::class,
             ]);
         }
     }

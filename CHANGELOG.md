@@ -7,15 +7,30 @@ All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelo
 ### Added
 - Fix Menu Parity Test
 - Navigation Studio (Core, `/admin/navigation`, permission `navigation.view`; changes need `navigation.manage`): organize the menu per role. A profile selector, a keyboard- and mouse-operable tree (move, indent, outdent, hide, rename, change icon, reset), custom groups and links, roles and the organization default, and a preview of what a role sees. Adds `@dnd-kit/core` 6.3.1 and `@dnd-kit/sortable` 10.0.0, loaded only with the Studio screen. A migration (`2026_12_20_000004`) adds its entry to the Administration menu of existing installations.
-- Web shell: the `rail` layout (module rail, panel, drawer on small screens, skip link), a command palette (`Ctrl`/`Cmd` + `K`), breadcrumbs, favorites and recent pages. Choose it with the organization setting `appearance.layout = rail`; the accordion sidebar stays the default. The Plugin Manager now refreshes the menu after a plugin is switched on or off.
-- Web: pure navigation helpers in `@lasabro/kit` (active trail, labels, search, quick access) and a `NavigationProvider` with optimistic favorites in `@lasabro/ui/navigation`. Icon registry gains 40 icons and `ICON_NAMES`. Not used by any screen yet.
-- Personal navigation API: `PUT /api/v1/me/navigation/preferences`, `PUT /api/v1/me/navigation/favorites`, `POST` and `DELETE /api/v1/me/navigation/recents`.
+- Web shell: the `rail` layout (module rail, panel, drawer on small screens, skip link), a command palette (`Ctrl`/`Cmd` + `K`), breadcrumbs, favorites and recent pages. The Plugin Manager now refreshes the menu after a plugin is switched on or off.
+- Web: pure navigation helpers in `@lasabro/kit` (active trail, labels, search, quick access) and a `NavigationProvider` with optimistic favorites in `@lasabro/ui/navigation`. Icon registry gains 40 icons and `ICON_NAMES`. Integrated into the Enterprise and starter rail layouts through NavigationProvider, providing shared navigation state and interactions.
+- Personal navigation API: `PUT /api/v1/me/navigation/preferences`, `PUT /api/v1/me/navigation/favorites`, `POST` and `DELETE` `/api/v1/me/navigation/recents`.
 - Navigation administration API under `/api/v1/navigation`: profiles, the editable tree, bulk save of overrides, role assignment, the organization default, preview, and custom items. Needs `navigation.view` or `navigation.manage`. Changes are audited.
 - Plugin declaration `resources/navigation.php`: a plugin creates and owns its menu items.
 - `GET /api/v1/navigation`: the signed-in person's navigation tree, profile, favorites, recent pages and preferences.
+- `docs/NAVIGATION.md`: a guide for administrators (Navigation Studio, profiles, roles, custom items, rollback), for users (rail, palette, favorites) and for plugin authors (`resources/navigation.php`, the API).
 
 ### Changed
 - `GET /api/v1/menu` keeps its shape and is now built by the navigation resolver: equal sort orders follow creation order, a navigation profile is honoured where one applies, and external links are left out.
+- **The default layout is now `rail`** (both theme presets): the module rail with a panel, a drawer on small screens, the command palette (`Ctrl`/`Cmd` + `K`), favorites, recent pages and breadcrumbs. The accordion sidebar is unchanged and stays available: set the organization setting `appearance.layout` to `sidebar` to go back, no deployment needed. Before this, `rail` had to be switched on by setting `appearance.layout` to `rail`.
+- `docs/AUTHORIZATION.md` explains the two navigation permissions and why hiding a menu item never changes access; `docs/WEB-KIT.md` and `baseline/README.md` are brought up to date.
+
+### Upgrade
+After updating packages, run database migrations and synchronize navigation declarations:
+
+```
+php artisan migrate
+php artisan lasabro:navigation:sync
+```
+
+This synchronizes menu declarations for already-active plugins. No plugin reactivation or plugin seeding is required.
+
+Afterward, every person sees the rail layout on their next visit, except in an organization whose appearance.layout is already set (that value is kept). Organizations that want to retain the accordion sidebar should set appearance.layout to sidebar.
 
 ## [1.0.2] - 2026-12-17
 

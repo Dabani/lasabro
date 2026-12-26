@@ -45,7 +45,7 @@ class SettingsService
         'appearance.secondary' => ['string', ''],   // secondary colour #rrggbb; empty = the preset colour
         'appearance.font_family' => ['string', ''],   // CSS font family; empty = the preset font
         'appearance.radius' => ['string', ''],   // corner radius xs|sm|md|lg|xl; empty = the preset radius
-        'appearance.layout' => ['string', ''],   // layout id (sidebar); empty = the preset layout
+        'appearance.layout' => ['string', ''],   // layout id (rail or sidebar); empty = the preset layout (rail)
         'appearance.navbar_width' => ['integer', 0],   // sidebar width in px (220-360); 0 = the preset width
         'appearance.header_height' => ['integer', 0],   // top bar height in px (48-80); 0 = the preset height
     ];

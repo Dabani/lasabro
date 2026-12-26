@@ -7,14 +7,18 @@ const FONT = 'Verdana, Geneva, Tahoma, sans-serif';
 /** Explicit colour ramps (shade 0 lightest ... 9 darkest, shade 6 is the base colour) for presets that must stay pixel-identical. */
 export interface PresetRamps { primary?: readonly string[]; secondary?: readonly string[] }
 
+/**
+ * Both presets use the `rail` layout (before this, `rail` was opt-in through `appearance.layout`). An organization that wants the accordion sidebar back sets `appearance.layout` to `sidebar`
+ * (the documented rollback, no deployment needed); the `sidebar` layout stays registered and unchanged.
+ */
 export const PRESETS: Record<string, { tokens: ThemeTokens; ramps?: PresetRamps }> = {
   /** LASABRO brand: green from the logo, with the logo's red-brown as secondary. */
   lasabro: {
-    tokens: { primary: '#177306', secondary: '#731706', fontFamily: FONT, radius: 'md', layout: 'sidebar', navbarWidth: 280, headerHeight: 60 },
+    tokens: { primary: '#177306', secondary: '#731706', fontFamily: FONT, radius: 'md', layout: 'rail', navbarWidth: 280, headerHeight: 60 },
   },
   /** The look COPS had before LASABRO: lets an existing installation keep its colours with one setting. */
   'cops-classic': {
-    tokens: { primary: '#3773b8', secondary: '#1c9d67', fontFamily: FONT, radius: 'md', layout: 'sidebar', navbarWidth: 280, headerHeight: 60 },
+    tokens: { primary: '#3773b8', secondary: '#1c9d67', fontFamily: FONT, radius: 'md', layout: 'rail', navbarWidth: 280, headerHeight: 60 },
     ramps: {
       primary: ['#eef4fb', '#dbe7f5', '#b6cfeb', '#8fb5e0', '#6d9fd6', '#5089c8', '#3773b8', '#2d6099', '#244d7b', '#1b3a5d'],
       secondary: ['#e8f7f0', '#cdeedf', '#9bddc0', '#66cba0', '#3dbb88', '#25ab77', '#1c9d67', '#168054', '#116441', '#0b482e'],

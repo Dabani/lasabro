@@ -15,17 +15,24 @@ describe('layout registry (T-46)', () => {
     expect(layouts.sidebar).toBe(AppLayout);
     expect(layouts.rail).toBe(RailLayout);
   });
-  it('keeps `sidebar` as the default of both presets', () => {
-    expect(pick('lasabro', {})).toBe(AppLayout);
-    expect(pick('cops-classic', {})).toBe(AppLayout);
+  it('makes `rail` the default of both presets (N-15)', () => {
+    expect(pick('lasabro', {})).toBe(RailLayout);
+    expect(pick('cops-classic', {})).toBe(RailLayout);
   });
-  it('selects the rail when the manifest says layout: rail', () => {
+  it('keeps `sidebar` one setting away: appearance.layout = sidebar is the documented rollback', () => {
+    expect(pick('lasabro', { layout: 'sidebar' })).toBe(AppLayout);
+    expect(pick('cops-classic', { layout: 'sidebar' })).toBe(AppLayout);
+  });
+  it('selects the rail explicitly as well', () => {
     expect(pick('lasabro', { layout: 'rail' })).toBe(RailLayout);
     expect(pick('cops-classic', { layout: 'rail' })).toBe(RailLayout);
   });
-  it('falls back to the sidebar for an id nobody registered, and for an unsafe one', () => {
+  it('falls back to the sidebar for an id nobody registered (a typo must not break the menu)', () => {
     expect(pick('lasabro', { layout: 'hologram' })).toBe(AppLayout);
-    expect(pick('lasabro', { layout: '../rail' })).toBe(AppLayout);
+  });
+  it('ignores an unsafe id and uses the preset default', () => {
+    expect(pick('lasabro', { layout: '../rail' })).toBe(RailLayout);
+    expect(pick('lasabro', { layout: 42 })).toBe(RailLayout);
   });
 });
 

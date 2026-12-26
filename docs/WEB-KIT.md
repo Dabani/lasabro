@@ -47,10 +47,10 @@ The server chooses the preset and may override tokens, in this order of preceden
 The client validates every value again (colours are `#rrggbb`, widths are clamped, font names cannot contain CSS syntax).
 `cssVariables()` exposes the same tokens as `--lasabro-*` custom properties for non-Mantine shells.
 
-Layouts are registered by id in `src/layouts/index.ts` (`sidebar` and `rail`); the token `layout` selects one, an unknown id falls back to `sidebar`.
+Layouts are registered by id in `src/layouts/index.ts` (`sidebar` and `rail`); the token `layout` selects one. A well-formed id nobody registered falls back to `sidebar`; a malformed value is ignored and the preset's layout (`rail`) is used. See [NAVIGATION.md](NAVIGATION.md).
 
-* `sidebar` (default): the accordion sidebar fed by `GET /api/v1/menu`.
-* `rail`: a 72 px strip of module icons plus a panel listing the selected module's destinations, fed by `GET /api/v1/navigation`. Below the `md` breakpoint both give way to a drawer. The panel can be collapsed per user; when collapsed, choosing a module opens it as an overlay. Select it with the organization setting `appearance.layout = rail`; set it back to `sidebar` to roll back.
+* `sidebar`: the accordion sidebar fed by `GET /api/v1/menu`. It was the default until 1.0 and is the documented rollback: set the organization setting `appearance.layout` to `sidebar`.
+* `rail` (the default of both presets): a 72 px strip of module icons plus a panel listing the selected module's destinations, fed by `GET /api/v1/navigation`. Below the `md` breakpoint both give way to a drawer. The panel can be collapsed per user; when collapsed, choosing a module opens it as an overlay. Select it with the organization setting `appearance.layout = rail`; set it back to `sidebar` to roll back.
 * Both layouts share `ShellHeader` (`src/components/ShellHeader.tsx`). The `rail` layout renders the slot `sidebar.top` above the rail (it was declared but never rendered by `sidebar`) and `sidebar.bottom` at the bottom of the docked panel (not of the overlay).
 * The `rail` layout also mounts a command palette (`Ctrl`/`Cmd` + `K` from anywhere, or the header search button; it searches only the pages of the user's own resolved navigation), breadcrumbs above the page, and records each page visited in the user's recent list. After a plugin is activated or deactivated the Plugin Manager refreshes both `['navigation']` and `['menu']` (`invalidateNavigation` from `@lasabro/ui/navigation`).
 * The components live in `@lasabro/ui/navigation` (`NavigationProvider`, `NavRail`, `NavPanel`, `NavDrawer`, `QuickAccess`, `CommandPalette`, `NavBreadcrumbs`), the pure logic in `@lasabro/kit` (`navigation.ts`). Shell texts are the `nav.*` keys of `src/i18n/features/app.ts`.

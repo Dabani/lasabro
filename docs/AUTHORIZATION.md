@@ -27,6 +27,23 @@ public function approve(User $user, ExpenseClaim $claim): bool
 }
 ```
 
+## Navigation permissions, and hiding is not authorization
+Since 1.1 two permissions, both in the `organization` group and granted to the `admin` role only, control the menu editor
+([NAVIGATION.md](NAVIGATION.md)):
+
+| Code | Allows |
+|---|---|
+| `navigation.view` | Open Navigation Studio, list and read profiles, preview a role. |
+| `navigation.manage` | Create, change and delete profiles and custom links, assign roles to profiles, set the default profile. |
+
+Every `/api/v1/navigation/*` management route carries its own `perm:` middleware; reading one's own navigation (`GET /navigation`) and
+one's favorites and recent pages needs only a signed-in member.
+
+**A menu item that is hidden, renamed, moved or missing from someone's menu grants and removes nothing.** The menu is a convenience.
+Access is decided by the layers above: the route's `perm:` middleware on the API and `RequirePermission` on the web route, then the
+data boundary. A person who knows the address of a hidden page is still refused without the permission, and still allowed with it.
+A custom link may name a permission, which only decides whether the *link is shown*.
+
 ## Adding a policy to a plugin
 1. `src/Policies/ExpenseClaimPolicy.php`, methods named after the action (`view`, `update`, `delete`, or a verb such as `approve`). Take the permission check first.
 2. Register it in the plugin provider:
