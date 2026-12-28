@@ -39,19 +39,35 @@ export default defineConfig({
   base,
   cleanUrls: false,
   lastUpdated: true,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}brand/favicon.svg` }]],
   themeConfig: {
     logo: {
-      light: '/brand/logo-horizontal-light.svg',
-      dark: '/brand/logo-horizontal-dark.svg',
+      light: `${base}brand/logo-horizontal-light.svg`,
+      dark: `${base}brand/logo-horizontal-dark.svg`,
       alt: 'LASABRO',
     },
     search: {
       provider: 'local',
       options: {
         locales: {
-          fr: { translations: { button: { buttonText: 'Rechercher', buttonAriaLabel: 'Rechercher' }, modal: { noResultsText: 'Aucun résultat', resetButtonTitle: 'Effacer', footer: { selectText: 'sélectionner', navigateText: 'naviguer', closeText: 'fermer' } } },
-          rw: { translations: { button: { buttonText: 'Shakisha', buttonAriaLabel: 'Shakisha' }, modal: { noResultsText: 'Nta bisubizo', resetButtonTitle: 'Siba', footer: { selectText: 'hitamo', navigateText: 'genda', closeText: 'funga' } } },
-          sw: { translations: { button: { buttonText: 'Tafuta', buttonAriaLabel: 'Tafuta' }, modal: { noResultsText: 'Hakuna matokeo', resetButtonTitle: 'Futa', footer: { selectText: 'chagua', navigateText: 'navigasi', closeText: 'funga' } } },
+          fr: {
+            translations: {
+              button: { buttonText: 'Rechercher', buttonAriaLabel: 'Rechercher' },
+              modal: { noResultsText: 'Aucun résultat', resetButtonTitle: 'Effacer', footer: { selectText: 'sélectionner', navigateText: 'naviguer', closeText: 'fermer' } },
+            },
+          },
+          rw: {
+            translations: {
+              button: { buttonText: 'Shakisha', buttonAriaLabel: 'Shakisha' },
+              modal: { noResultsText: 'Nta bisubizo', resetButtonTitle: 'Siba', footer: { selectText: 'hitamo', navigateText: 'genda', closeText: 'funga' } },
+            },
+          },
+          sw: {
+            translations: {
+              button: { buttonText: 'Tafuta', buttonAriaLabel: 'Tafuta' },
+              modal: { noResultsText: 'Hakuna matokeo', resetButtonTitle: 'Futa', footer: { selectText: 'chagua', navigateText: 'navigasi', closeText: 'funga' } },
+            },
+          },
         },
       },
     },
@@ -60,17 +76,12 @@ export default defineConfig({
       pattern: 'https://github.com/Dabani/lasabro/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/Dabani/lasabro' },
-    ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/Dabani/lasabro' }],
     footer: {
       message: 'Open-source platform · Built for adaptable organizations',
       copyright: 'Copyright © LASABRO contributors',
     },
-    docFooter: {
-      prev: 'Previous page',
-      next: 'Next page',
-    },
+    docFooter: { prev: 'Previous page', next: 'Next page' },
   },
   locales: {
     root: {
@@ -91,25 +102,19 @@ export default defineConfig({
       label: 'Français',
       lang: 'fr',
       link: '/fr/',
-      themeConfig: {
-        nav: [{ text: 'Accueil', link: '/fr/' }],
-      },
+      themeConfig: { nav: [{ text: 'Accueil', link: '/fr/' }] },
     },
     rw: {
       label: 'Kinyarwanda',
       lang: 'rw',
       link: '/rw/',
-      themeConfig: {
-        nav: [{ text: 'Ahabanza', link: '/rw/' }],
-      },
+      themeConfig: { nav: [{ text: 'Ahabanza', link: '/rw/' }] },
     },
     sw: {
       label: 'Kiswahili',
       lang: 'sw',
       link: '/sw/',
-      themeConfig: {
-        nav: [{ text: 'Mwanzo', link: '/sw/' }],
-      },
+      themeConfig: { nav: [{ text: 'Mwanzo', link: '/sw/' }] },
     },
   },
 })
