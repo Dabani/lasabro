@@ -47,6 +47,6 @@ Verified against the repository default branch `main` during the foundation scan
 - The current edition directory is `editions/enterprise/`.
 - The existing guides under `docs/` are retained and integrated into the portal.
 - The release guide describes 23 Composer split packages: framework plus 22 plugins.
-- The published GitHub Releases list contains `v1.0.0`, `v1.0.1` and `v1.0.2`.
+- The annotated Git tag `v1.1.0` exists and points to commit `657ac725832f3049de5cd134c48b07c1aa8067c0` (tagged 26 December 2026). The GitHub Releases endpoint still lists published release entries only through `v1.0.2`; no GitHub Release entry for `v1.1.0` was found at the time of this scan. The `main` branch has a subsequent commit (`a24881e`, Carbon security advisory fix) after the `v1.1.0` tag. Documentation must therefore treat `v1.1.0` as the latest tagged release baseline, while separately identifying any post-tag `main` changes and the GitHub Release publication status.
 
 This baseline will change as the monorepo evolves. Re-scan before finalizing each technical bundle.
