@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "copy:brand": "node scripts/copy-brand.mjs",
+    "predev": "npm run copy:brand",
     "dev": "vitepress dev .",
+    "prebuild": "npm run copy:brand",
     "build": "vitepress build .",
     "preview": "vitepress preview ."
   },
