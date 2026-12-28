@@ -31,7 +31,8 @@ Configure Trusted Publishing separately for every package in the release plan, i
    - Repository: `lasabro`
    - Workflow filename: `release.yml`
    - Environment: leave unset (this workflow does not use a GitHub environment).
-4. Save, then repeat for every package returned by `node kit/tools/release.mjs plan`.
+4. Allow **`npm publish`** for this trusted publisher (the workflow uses direct publishing, not staged publishing).
+5. Save, then repeat for every package returned by `node kit/tools/release.mjs plan`.
 
 Important:
 
@@ -40,6 +41,7 @@ Important:
 - Keep package repository metadata pointing to `https://github.com/Dabani/lasabro`.
 - Do not disable account two-factor authentication or put OTP values in GitHub Actions.
 - After configuring all packages and verifying a successful OIDC release, remove any old `NPM_TOKEN` repository secret. The workflow no longer references it.
+- npm requires the first successful publish from a newly configured trusted publisher within 2 days; otherwise that trust configuration expires and must be recreated. Coordinate the setup across all packages with the next patch release so the first successful OIDC publish happens promptly.
 - Existing published versions, including `1.1.0`, do not need to be republished.
 
 ### 3. Packagist (optional)
