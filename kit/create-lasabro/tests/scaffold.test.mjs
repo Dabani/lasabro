@@ -54,6 +54,9 @@ test('a monorepo edition points Composer at the checkout', () => {
   const composer = JSON.parse(readFileSync(join(t, 'api/composer.json'), 'utf8'));
   assert.equal(composer.require['lasabro/framework'], '@dev');
   assert.deepEqual(composer.repositories.map((r) => r.url), ['../../../kit/framework', '../../../plugins/*']);
+  assert.deepEqual(composer.repositories[0].options.versions, {
+    'lasabro/framework': '1.x-dev',
+  });
   assert.equal(JSON.parse(readFileSync(join(t, 'web/package.json'), 'utf8')).dependencies['@lasabro/ui'], '*');
 });
 
