@@ -1,72 +1,102 @@
 # Releasing
 
-A release is a tag `vX.Y.Z` on `main`. The tag starts `.github/workflows/release.yml`: it verifies, splits every Composer package into its own read-only repository, publishes the npm packages and creates the GitHub release.
+A release is a tag `vX.Y.Z` on `main`. The tag starts `.github/workflows/release.yml`: it verifies the monorepo, splits every Composer package into its own read-only repository, publishes npm packages, and creates the GitHub release.
 
-## Setup, once
+The npm publishing job is retryable. It checks each exact package version first, skips versions already published, treats only an npm `E404` as an absent version, and records authentication, network, or other registry errors as failures. It continues through the package list and fails at the end if any package could not be verified or published. Rerunning the same workflow resumes safely.
 
-Four things must exist before the first tag. Scripts do the repetitive parts; every script is a dry run until you add `--yes`. Examples use Windows PowerShell.
+## One-time setup
 
-### 1. The split repositories on GitHub (23 of them)
+### 1. Composer split repositories
 
-Each Composer package (`lasabro/framework` and the 22 plugins) is published from its own repository, because Composer installs from a repository root. They are copies produced by the workflow: nobody edits them.
+Each Composer package is published from its own read-only repository. The release workflow requires a fine-grained GitHub token named `SPLIT_TOKEN`:
 
-1. GitHub > your avatar > Settings > Developer settings > Personal access tokens > **Tokens (classic)** > Generate new token (classic). Name it `lasabro-setup`, expiration 7 days, tick only **`public_repo`**. Copy the token (`ghp_...`). You delete it when step 1 is done.
-2. In the repository root:
-   ```powershell
-   $env:GITHUB_TOKEN = "ghp_..."
-   node kit/tools/setup-release.mjs check            # who you are, which repositories exist, which npm names are free
-   node kit/tools/setup-release.mjs repos            # dry run: lists what would be created
-   node kit/tools/setup-release.mjs repos --yes      # creates lasabro-framework, lasabro-core, lasabro-hr ... (public, empty)
-   ```
-3. Delete the `lasabro-setup` token (same page).
+- Resource owner: `Dabani`.
+- Repository access: only the `lasabro-*` split repositories.
+- Repository permission: **Contents: Read and write**.
+- Store it at **Dabani/lasabro > Settings > Secrets and variables > Actions** as `SPLIT_TOKEN`.
 
-The names follow `kit/tools/release.config.json` (`owner`, `repoPrefix`). Change them there before running if you prefer another owner or prefix.
+The workflow uses it only for pushing split commits and tags. Do not grant it access to unrelated repositories.
 
-### 2. The tokens the workflow uses, stored as secrets
+### 2. npm Trusted Publishing (OIDC)
 
-| Secret | What it is | Where to get it |
-|---|---|---|
-| `SPLIT_TOKEN` | lets the workflow push to the 23 split repositories | GitHub > Settings > Developer settings > Personal access tokens > **Fine-grained tokens** > Generate new token. Resource owner: you (`Dabani`). Expiration: the longest offered. Repository access: **Only select repositories** > the 23 `lasabro-*` repositories (not `lasabro` itself). Permissions > Repository permissions > **Contents: Read and write**. Copy the token (`github_pat_...`). |
-| `NPM_TOKEN` | lets the workflow publish to npm | Create the account and the organization first (step 3), then npmjs.com > avatar > **Access Tokens** > Generate New Token > **Granular Access Token**. Permissions: **Read and write**. Packages and scopes: **All packages** (the packages do not exist yet, so they cannot be picked one by one). Tick **Bypass two-factor authentication** (a CI run cannot type a code). Granular tokens expire (npm's maximum is 90 days): put the date in your calendar, create a new token and update the secret. |
-| `PACKAGIST_USERNAME`, `PACKAGIST_TOKEN` | optional: tells Packagist about new tags | packagist.org > your profile > **Show API Token** (your user name is the first secret, the token is the second). |
+**Do not create or store an `NPM_TOKEN` for this workflow.** npm Trusted Publishing lets GitHub Actions authenticate with short-lived OIDC credentials instead of a long-lived publishing token or an interactive one-time password.
 
-Store each one in the monorepo: github.com/Dabani/lasabro > Settings > **Secrets and variables > Actions > New repository secret**, one secret per row above, the name exactly as written. With the GitHub CLI installed, `gh secret set SPLIT_TOKEN --repo Dabani/lasabro` asks for the value and does the same.
+Configure Trusted Publishing separately for every package in the release plan, including the unscoped `create-lasabro` package:
 
-### 3. npm
+1. Sign in to [npmjs.com](https://www.npmjs.com/).
+2. Open a package page and go to its **Settings** / **Publishing access** section.
+3. Add a **Trusted Publisher** with:
+   - Provider: **GitHub Actions**
+   - Owner: `Dabani`
+   - Repository: `lasabro`
+   - Workflow filename: `release.yml`
+   - Environment: leave unset (this workflow does not use a GitHub environment).
+4. Allow **`npm publish`** for this trusted publisher (the workflow uses direct publishing, not staged publishing).
+5. Save, then repeat for every package returned by `node kit/tools/release.mjs plan`.
 
-1. Create an account at npmjs.com and turn on two-factor authentication.
-2. Create the organization **lasabro** (avatar > Add Organization; the free plan is enough for public packages). The scope `@lasabro/...` belongs to it. If the name is taken, change the scope in every `package.json` and in `kit/starter`, which is a larger job: decide now.
-3. `create-lasabro` has no scope: `node kit/tools/setup-release.mjs check` shows whether the name is free.
+Important:
 
-### 4. Packagist (after the first split)
+- The workflow grants `id-token: write`, uses Node 24, and checks that npm is at least 11.5.1.
+- Keep the workflow filename `release.yml` stable. If renamed, update the Trusted Publisher configuration on every package.
+- Keep package repository metadata pointing to `https://github.com/Dabani/lasabro`.
+- Do not disable account two-factor authentication or put OTP values in GitHub Actions.
+- After configuring all packages and verifying a successful OIDC release, remove any old `NPM_TOKEN` repository secret. The workflow no longer references it.
+- npm requires the first successful publish from a newly configured trusted publisher within 2 days; otherwise that trust configuration expires and must be recreated. Coordinate the setup across all packages with the next patch release so the first successful OIDC publish happens promptly.
+- Existing published versions, including `1.1.0`, do not need to be republished.
 
-Packagist can only read a repository that holds a commit, so this step comes after the first release has pushed the splits (or after `$env:SPLIT_TOKEN=...; node kit/tools/release.mjs split v1.0.0 --push` once by hand).
+### 3. Packagist (optional)
 
-1. Create an account at packagist.org (log in with GitHub). The first package you submit under `lasabro/` claims the vendor name.
-2. With the API token from your profile:
-   ```powershell
-   $env:PACKAGIST_USERNAME = "your-user"; $env:PACKAGIST_TOKEN = "..."
-   node kit/tools/setup-release.mjs packagist            # dry run
-   node kit/tools/setup-release.mjs packagist --yes      # submits the 23 repositories
-   ```
-3. From then on the release workflow tells Packagist about each new tag when the two Packagist secrets exist.
+To notify Packagist automatically, store these repository secrets:
+
+- `PACKAGIST_USERNAME`
+- `PACKAGIST_TOKEN`
+
+Without them, Composer splitting still succeeds; only automatic Packagist notification is skipped.
 
 ## Every release
 
+Run from the repository root in PowerShell. Replace the example version with the next intended semantic version.
+
 ```powershell
-node kit/tools/release.mjs metadata              # once: repository/homepage/public access in every package.json (npm provenance needs them)
-node kit/tools/release.mjs plan --strict         # what will be split and published; must end with "versions and ranges agree"
-node kit/tools/release.mjs set-version 1.0.0     # npm versions and the ^1.0.0 ranges between packages
-# edit CHANGELOG.md: replace "Unreleased" by the date; the section title must be "## [1.0.0]"
-npm install                                      # refresh package-lock.json
-git add -A; git commit -m "Release 1.0.0"; git tag v1.0.0; git push origin main v1.0.0
+node kit/tools/release.mjs plan --strict
+node kit/tools/release.mjs set-version 1.2.0
+# Update CHANGELOG.md with a dated "## [1.2.0]" section and release notes.
+npm install
+git diff --check
+node kit/tools/release.mjs plan --strict
+npm run typecheck
+npm test
+npm run build:check --workspace editions/enterprise/web
+git add -A
+git commit -m "Release 1.2.0"
+git tag v1.2.0
+git push origin main v1.2.0
 ```
 
-The workflow stops before publishing when the tag, the package versions and the changelog disagree, or when typecheck, web tests or the build fail. Composer versions come from the tags of the split repositories, so nothing in a `composer.json` is edited.
+The tag must point to the release commit on `main`. The workflow stops before publication if the tag, package versions, changelog, package metadata, tests, or build do not agree. Composer versions come from tags of the split repositories; do not edit their versions manually.
+
+## Monitoring and recovery
+
+1. Open the repository's **Actions > Release** workflow and inspect the failed job and package name.
+2. Fix the cause (for example, missing npm Trusted Publisher configuration, registry outage, or a Composer split permission).
+3. Rerun the failed workflow run from GitHub Actions. Do not create another tag just to retry the same release.
+4. The npm job checks `npm view package@version version` before publishing:
+   - If the exact version exists, it skips it.
+   - If npm returns `E404`, it attempts to publish.
+   - If npm returns an authentication, network, or other registry error, it records a failure and does not assume the package is absent.
+   - It continues through remaining packages, then fails the job if any package failed.
+5. On rerun, successfully published versions are skipped. Only missing versions are attempted again. npm versions are immutable; never try to overwrite an existing version.
+6. The GitHub Release job runs only after both Composer splitting and npm publication succeed, so a partially published release is not marked complete.
+
+If the Composer split job fails, inspect which split repositories received the tag before retrying. The split operation pushes each package branch and version tag; do not assume a failed job left every repository untouched.
+
+## Package scope and editions
+
+The current release configuration covers the shared LASABRO kit and plugin React packages. Editions consume those shared packages; an edition-specific application release should document its own compatibility requirements and deployment steps. Keep shared package versions aligned through `kit/tools/release.mjs set-version` and the central release tag.
 
 ## Notes
 
 - The npm packages ship TypeScript source (`main` is `./src/index.ts`), which Vite compiles in the application. Applications on another bundler must transpile `@lasabro/*`.
 - `@lasabro/ui` is published because every plugin screen package depends on it.
-- A dry run of the split: `node kit/tools/release.mjs split v1.0.0`.
-- If a publish fails halfway, fix the cause and push the next patch tag: npm does not allow republishing a version.
+- A dry run of the Composer split: `node kit/tools/release.mjs split v1.2.0`.
+- Avoid manual package publication except for an exceptional recovery; use the workflow so provenance and package order remain consistent.

@@ -125,9 +125,18 @@ export function scaffold(o) {
   if (mode === 'monorepo') {
     const up = relative(join(o.target, 'api'), o.repoRoot ?? '').split('\\').join('/');
     composer.repositories = [
-      { type: 'path', url: `${up}/kit/framework`, options: { symlink: true } },
-      { type: 'path', url: `${up}/plugins/*`, options: { symlink: true } },
-    ];
+        {
+          type: 'path',
+          url: `${up}/kit/framework`,
+          options: {
+            symlink: true,
+            versions: {
+              'lasabro/framework': '1.x-dev',
+            },
+          },
+        },
+        { type: 'path', url: `${up}/plugins/*`, options: { symlink: true } },
+      ];
   }
   writeFileSync(composerFile, JSON.stringify(composer, null, 4) + '\n'); written.push('api/composer.json');
 
