@@ -2,6 +2,20 @@
 
 All notable changes to LASABRO. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-31
+
+### Security
+- Update Enterprise API dependencies to address reported security advisories, including fixes for Carbon-related security advisories.
+
+### Fixed
+- Fix Composer dependency resolution when generating new LASABRO editions, including detached-checkout environments.
+
+### Changed
+- Harden the release workflow with npm Trusted Publishing through GitHub Actions OIDC.
+- Improve npm publishing safeguards, registry-state verification and recovery after partial releases.
+- Restrict OIDC token permissions to the npm publishing job.
+- Update release documentation with Trusted Publisher configuration and recovery procedures.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
